@@ -1,0 +1,76 @@
+@if ((activeFilters$ | async).length > 0 && (appliedFilters$ | async).length === 0) {
+  <div class="row">
+    <div class="col-12">
+      <div class="filters-badge-skeleton-container">
+        <div class="filter-badge-skeleton">
+          <ngx-skeleton-loader [count]="(activeFilters$ | async).length" />
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Con una búsqueda alrededor, la cabecera (título y exportaciones) la dibuja la propia búsqueda, encima de los filtros -->
+@if (!searchHost) {
+  <ds-oscris-search-header
+    [configuration]="configuration"
+    [searchConfig]="searchConfig"
+    [total]="searchResults?.payload?.totalElements"
+    [showCsvExport]="showCsvExport"
+    [showTitle]="!disableHeader"></ds-oscris-search-header>
+}
+@if (searchResults && searchResults?.hasSucceeded && !searchResults?.isLoading && searchResults?.payload?.page.length > 0) {
+  <div @fadeIn class="oscris-results-body">
+    <!-- Herramientas de la esquina superior derecha: orden, RSS y, en la esquina, el selector de lista/mosaico -->
+    <div class="oscris-results-tools">
+      @if (showSort) {
+        <ds-oscris-sort-select [sortOptionsList]="searchHost.sortOptionsList$ | async"
+                               [currentSortOption]="searchHost.currentSortOptions$ | async"></ds-oscris-sort-select>
+      }
+      <ds-rss></ds-rss>
+      @if (showViewSwitch) {
+        <ds-view-mode-switch class="oscris-view-switch d-none d-md-flex"
+                             [viewModeList]="searchHost.viewModeList"
+                             [inPlaceSearch]="searchHost.inPlaceSearch"></ds-view-mode-switch>
+      }
+    </div>
+    <ds-viewable-collection
+      [config]="searchConfig.pagination"
+      [sortConfig]="searchConfig.sort"
+      [objects]="searchResults"
+      [hideGear]="true"
+      [showRSS]="false"
+      [selectable]="selectable"
+      [selectionConfig]="selectionConfig"
+      [linkType]="linkType"
+      [context]="context"
+      [hidePaginationDetail]="hidePaginationDetail"
+      [showThumbnails]="showThumbnails"
+      (contentChange)="contentChange.emit($event)"
+      (deselectObject)="deselectObject.emit($event)"
+      (selectObject)="selectObject.emit($event)">
+    </ds-viewable-collection>
+  </div>
+}
+
+@if (isLoading()) {
+  <ds-search-results-skeleton
+    [showThumbnails]="showThumbnails"
+    [numberOfResults]="searchConfig.pagination.pageSize"
+  ></ds-search-results-skeleton>
+}
+
+@if (showError()) {
+  <ds-error
+  message="{{errorMessageLabel() | translate}}"></ds-error>
+}
+@if (searchResults?.payload?.page.length === 0 || searchResults?.statusCode === 400) {
+  <div>
+    {{ 'search.results.no-results' | translate }}
+    <a [routerLink]="['/search']"
+      [queryParams]="{ query: surroundStringWithQuotes(searchConfig?.query) }"
+      queryParamsHandling="merge" role="link" tabindex="0">
+      {{"search.results.no-results-link" | translate}}
+    </a>
+  </div>
+}

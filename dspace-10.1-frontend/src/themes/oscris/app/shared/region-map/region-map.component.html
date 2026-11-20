@@ -1,0 +1,123 @@
+<section class="oscris-map" aria-labelledby="oscris-map-title">
+  <!-- Sin título visible: el mapa va a todo el ancho bajo las tarjetas. Se conserva para los lectores de pantalla -->
+  <h2 id="oscris-map-title" class="visually-hidden">{{ 'oscris.map.title' | translate }}</h2>
+
+  @let model = model$ | async;
+  <div #canvas class="oscris-map-canvas" [class.zoomed]="zoom().k > 1" [style.--oscris-map-scale]="scale"
+         (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
+         (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)" (mouseleave)="hovered.set(null)">
+    <!-- Zoom: solo con los botones (o el pellizco en pantallas táctiles); la rueda del ratón desplaza la página -->
+    <div class="oscris-map-controls">
+      <div class="oscris-map-zoom" role="group" [attr.aria-label]="'oscris.map.zoom' | translate">
+        <button type="button" class="oscris-map-zoom-button" (click)="zoomIn()"
+                [attr.aria-label]="'oscris.map.zoom-in' | translate" [title]="'oscris.map.zoom-in' | translate">
+          <span class="fas fa-plus" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="oscris-map-zoom-button" (click)="zoomOut()"
+                [attr.aria-label]="'oscris.map.zoom-out' | translate" [title]="'oscris.map.zoom-out' | translate">
+          <span class="fas fa-minus" aria-hidden="true"></span>
+        </button>
+        @if (zoom().k > 1) {
+          <button type="button" class="oscris-map-zoom-button" (click)="resetZoom()"
+                  [attr.aria-label]="'oscris.map.zoom-reset' | translate" [title]="'oscris.map.zoom-reset' | translate">
+            <span class="fas fa-rotate-left" aria-hidden="true"></span>
+          </button>
+        }
+      </div>
+
+      <!-- Leyenda de tamaños, bajo el zoom: círculos del mismo tamaño que los nodos. Decorativa para lectores de pantalla (el dato va en el nombre accesible de cada país) -->
+      @if (model?.legend?.length) {
+        <div class="oscris-map-legend" aria-hidden="true">
+          @for (item of model?.legend; track item.value) {
+            <div class="oscris-map-legend-item">
+              <span class="oscris-map-legend-dot" [style.--r]="item.radius"></span>
+              <span class="oscris-map-legend-value">{{ formatCount(item.value) }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+    <svg class="oscris-map-svg" [attr.viewBox]="'0 0 ' + width + ' ' + height" preserveAspectRatio="xMidYMid slice" role="group"
+         [attr.aria-label]="'oscris.map.label' | translate">
+      <g class="oscris-map-viewport" [attr.transform]="viewportTransform()">
+      @for (shape of shapes; track shape.id) {
+        <path class="oscris-map-shape" [class.has-data]="model?.intensity?.has(shape.id)"
+              [style.--map-intensity]="model?.intensity?.get(shape.id)" [attr.d]="shape.path">
+          <title>{{ shapeName(shape) }}</title>
+        </path>
+      }
+
+      <!-- Países que comparten documentos: decorativo para lectores de pantalla (el dato va en el nombre accesible de cada país) -->
+      @for (link of model?.links; track key(link)) {
+        <g class="oscris-map-link" aria-hidden="true" [class.active]="isLinkActive(link)" [class.dimmed]="isLinkDimmed(link)"
+           (mouseenter)="hoveredLink.set(key(link))" (mouseleave)="hoveredLink.set(null)" (click)="openLink(link)">
+          <path class="line" [attr.d]="link.path" [attr.stroke-width]="link.width"></path>
+          <path class="hit" [attr.d]="link.path"></path>
+        </g>
+      }
+
+      @for (node of model?.nodes; track node.country.iso2) {
+        <g class="oscris-map-node" [attr.transform]="nodeTransform(node)" [class.empty]="node.empty" [attr.role]="node.empty ? 'img' : 'link'"
+           [attr.tabindex]="node.empty ? null : 0"
+           [attr.aria-label]="name(node.country) + ': ' + (node.empty ? ('oscris.map.no-data' | translate) : node.documents + ' ' + ('oscris.map.documents' | translate) + ', ' + node.count + ' ' + ('oscris.map.institutions' | translate)) + (node.connections ? ', ' + node.connections + ' ' + ('oscris.map.connections' | translate) : '')"
+           [class.active]="hovered() === node.country.iso2"
+           (mouseenter)="hovered.set(node.country.iso2)" (focus)="hovered.set(node.country.iso2)"
+           (blur)="hovered.set(null)"
+           (click)="node.empty || open(node.value)" (keydown.enter)="node.empty || open(node.value)">
+          @if (!node.empty) {
+            <circle class="pulse" [attr.cx]="node.x" [attr.cy]="node.y" [attr.r]="node.radius * 1.6"></circle>
+          }
+          <circle class="dot" [attr.cx]="node.x" [attr.cy]="node.y" [attr.r]="node.radius"></circle>
+          @if (node.labelled || hovered() === node.country.iso2) {
+            <text class="label" [class.left]="node.labelLeft" [attr.x]="node.labelLeft ? node.x - node.radius - 3 : node.x + node.radius + 3"
+                [attr.y]="node.y" dy="0.32em">{{ name(node.country) }}</text>
+          }
+        </g>
+      }
+      </g>
+    </svg>
+
+    @for (node of model?.nodes; track node.country.iso2) {
+      @if (hovered() === node.country.iso2) {
+        <div class="oscris-map-tooltip" role="presentation"
+             [style.left]="anchorX(node.x)" [style.top]="anchorY(node.y, node.radius)">
+          <strong>{{ name(node.country) }}</strong>
+          @if (node.empty) {
+            <span>{{ 'oscris.map.no-data' | translate }}</span>
+          } @else {
+            <span>{{ 'oscris.map.documents' | translate }}: <strong>{{ node.documents }}</strong></span>
+            <span>{{ 'oscris.map.institutions' | translate }}: <strong>{{ node.count }}</strong></span>
+          }
+          @if (node.connections) {
+            <span>{{ 'oscris.map.connections' | translate }}: <strong>{{ node.connections }}</strong></span>
+          }
+        </div>
+      }
+    }
+
+    @for (link of model?.links; track key(link)) {
+      @if (hoveredLink() === key(link)) {
+        <div class="oscris-map-tooltip" role="presentation"
+             [style.left]="anchorX(link.x)" [style.top]="anchorY(link.y)">
+          <strong>{{ name(link.a) }} – {{ name(link.b) }}</strong>
+          <span>{{ 'oscris.map.shared' | translate }}: <strong>{{ link.count }}</strong></span>
+        </div>
+      }
+    }
+
+    @if (model && !model.hasData) {
+      <p class="oscris-map-empty">{{ 'oscris.map.empty' | translate }}</p>
+    }
+  </div>
+
+  @if (model?.others?.length) {
+    <div class="oscris-map-others">
+      <span class="oscris-map-others-label">{{ 'oscris.map.others' | translate }}</span>
+      @for (other of model.others; track other.label) {
+        <button type="button" class="oscris-map-chip" (click)="open(other.label)">
+          {{ other.label }} <strong>{{ other.count }}</strong>
+        </button>
+      }
+    </div>
+  }
+</section>

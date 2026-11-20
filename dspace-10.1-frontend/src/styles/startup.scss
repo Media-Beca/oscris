@@ -1,0 +1,22 @@
+.ds-full-screen-loader {
+  height: 100vh;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/*
+ * OSCRIS: puntos de corte para HostWindowService.
+ * DSpace lee --bs-sm/md/lg/xl de las hojas de estilo presentes cuando arranca AppComponent. Estas variables viven en
+ * la hoja del tema, que en las páginas que no se renderizan en servidor (búsqueda, lista de comunidades...) se
+ * añade después del arranque; si llega tarde, los puntos de corte quedan vacíos y el header se ve como en escritorio
+ * también en el móvil. Aquí van siempre disponibles (son los puntos de corte estándar de Bootstrap).
+ */
+:root {
+  --bs-sm: 576px;
+  --bs-md: 768px;
+  --bs-lg: 992px;
+  --bs-xl: 1200px;
+}

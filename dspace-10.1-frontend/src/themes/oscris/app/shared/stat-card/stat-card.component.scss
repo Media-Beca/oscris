@@ -1,0 +1,78 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.oscris-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  overflow: hidden;
+  background-color: var(--oscris-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+
+  &.dark {
+    color: #fff;
+    background-color: #0f172a;
+    border-color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.15);
+
+    // Trama de puntos del diseño original
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.1;
+    }
+
+    .oscris-stat-label {
+      color: #cbd5e1;
+    }
+  }
+}
+
+.oscris-stat-label {
+  position: relative;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+
+.oscris-stat-value {
+  position: relative;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+
+  &.text {
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+  }
+}
+
+.oscris-stat-value-icon {
+  margin-right: 0.5rem;
+  color: var(--bs-danger);
+}
+
+.dark .oscris-stat-value {
+  font-size: 2.25rem;
+}
+
+.oscris-stat-icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-50%);
+}

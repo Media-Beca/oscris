@@ -1,0 +1,40 @@
+@let chart = model();
+<div class="oscris-chart-canvas" (mouseleave)="hovered.set(null)">
+  <svg class="oscris-chart-svg" [attr.viewBox]="'0 0 ' + chart.size.width + ' ' + chart.size.height"
+       role="img" [attr.aria-label]="description()">
+    @for (tick of chart.yTicks; track tick.position) {
+      <line class="grid-line" [attr.x1]="chart.size.margin.left" [attr.x2]="chart.size.width - chart.size.margin.right"
+            [attr.y1]="tick.position" [attr.y2]="tick.position"></line>
+      <text class="axis-label" text-anchor="end" [attr.x]="chart.size.margin.left - 8" [attr.y]="tick.position" dy="0.32em">{{ tick.label }}</text>
+    }
+    @for (column of chart.columns; track $index; let i = $index) {
+      <rect class="column" [class.dim]="hovered() !== null && hovered() !== i"
+            [attr.x]="column.x" [attr.y]="column.y" [attr.width]="column.width" [attr.height]="column.height" rx="4"
+            (mouseenter)="hovered.set(i)"></rect>
+      <text class="axis-label" text-anchor="middle" [attr.x]="column.x + column.width / 2"
+            [attr.y]="chart.size.height - chart.size.margin.bottom + 18">{{ column.label }}</text>
+    }
+  </svg>
+
+  @let index = hovered();
+  @if (index !== null) {
+    @let active = chart.columns[index];
+    <div class="oscris-chart-tooltip" role="presentation"
+         [style.left.%]="percent(active.x + active.width / 2, chart.size.width)" [style.top.%]="percent(active.y, chart.size.height)">
+      <strong>{{ active.label }}</strong>
+      <span>{{ valueKey() | translate }}: <strong>{{ active.count }}</strong></span>
+    </div>
+  }
+
+  <table class="visually-hidden">
+    <caption>{{ description() }}</caption>
+    <tbody>
+      @for (column of chart.columns; track $index) {
+        <tr><th scope="row">{{ column.label }}</th><td>{{ column.count }}</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (legend()) {
+  <ds-oscris-chart-legend [items]="legendItems()"></ds-oscris-chart-legend>
+}

@@ -1,0 +1,44 @@
+.oscris-explore-toggle {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: var(--ds-navbar-item-padding);
+  background: transparent;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ds-navbar-link-color);
+
+  &:hover, &:focus-visible, &[aria-expanded="true"] {
+    color: var(--ds-navbar-link-color-hover);
+  }
+}
+
+.oscris-explore-menu {
+  min-width: 12rem;
+  margin-top: 0;
+  padding: 0.5rem 0;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+}
+
+.oscris-explore-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary);
+
+  .fas {
+    margin-right: 0.5rem;
+    color: var(--bs-secondary-color);
+  }
+
+  &:hover, &:focus-visible {
+    color: var(--bs-primary);
+    background-color: var(--bs-light);
+
+    .fas {
+      color: var(--bs-primary);
+    }
+  }
+}

@@ -1,0 +1,108 @@
+@if (showBackButton$ | async) {
+  <div class="mb-3">
+    <ds-results-back-button [back]="back"></ds-results-back-button>
+  </div>
+}
+
+<div class="oscris-profile">
+  <!-- Cabecera -->
+  <header class="oscris-profile-header">
+    <div class="oscris-avatar">
+      <ds-thumbnail [thumbnail]="object?.thumbnail | async"
+                    [defaultImage]="'assets/images/oscris-person-placeholder.svg'"
+                    [alt]="'thumbnail.person.alt'"
+                    [placeholder]="'thumbnail.person.placeholder'">
+      </ds-thumbnail>
+    </div>
+
+    <div class="oscris-profile-summary">
+      <h1 class="oscris-profile-name dont-break-out">{{ name }}</h1>
+      @if (jobTitle || affiliation) {
+        <p class="oscris-profile-job">{{ jobTitle }}@if (jobTitle && affiliation) {, }{{ affiliation }}</p>
+      }
+      <div class="oscris-profile-links">
+        @if (orcid) {
+          <a class="oscris-link-chip" [href]="'https://orcid.org/' + orcid" target="_blank" rel="noopener">
+            <img src="assets/images/orcid.logo.icon.svg" width="16" height="16" alt="" aria-hidden="true"> ORCID: {{ orcid }}
+          </a>
+        }
+        <!-- Perfil de Google Scholar si consta su identificador; si no, una búsqueda del autor por su nombre -->
+        @if (scholarUrl) {
+          <a class="oscris-link-chip" [href]="scholarUrl" target="_blank" rel="noopener">
+            <img src="assets/images/google-scholar.logo.icon.png" width="16" height="16" alt="" aria-hidden="true">
+            {{ (scholarId ? 'oscris.person.scholar.profile' : 'oscris.person.scholar.search') | translate }}
+          </a>
+        }
+        @if (email) {
+          <a class="oscris-link-chip" [href]="'mailto:' + email">
+            <span class="fas fa-envelope" aria-hidden="true"></span> {{ email }}
+          </a>
+        }
+      </div>
+    </div>
+
+    <ds-dso-edit-menu></ds-dso-edit-menu>
+  </header>
+
+  <div class="row gx-lg-5 gy-5">
+    <!-- Columna lateral -->
+    <aside class="col-lg-4 d-flex flex-column gap-5">
+      @if (description || keywords.length) {
+        <section>
+          <h2 class="oscris-section-heading">
+            <span class="fas fa-circle-info" aria-hidden="true"></span> {{ 'oscris.person.about' | translate }}
+          </h2>
+          @if (description) {
+            <p class="oscris-about">{{ description }}</p>
+          }
+          @if (keywords.length) {
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              @for (keyword of keywords; track keyword) {
+                <span class="oscris-tag">{{ keyword }}</span>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <section>
+        <h2 class="oscris-section-heading">
+          <span class="fas fa-chart-line" aria-hidden="true"></span> {{ 'oscris.person.metrics' | translate }}
+        </h2>
+        <div class="oscris-stats-grid">
+          <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
+          <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
+          <div class="oscris-stats-wide">
+            <ds-oscris-stat-card [label]="'oscris.stat.institutions' | translate" [value]="institutionsCount"
+                                 [dark]="true" icon="fa-building-columns"></ds-oscris-stat-card>
+          </div>
+        </div>
+      </section>
+
+      @if (projectsCount) {
+        <section>
+          <h2 class="oscris-section-heading">
+            <span class="fas fa-diagram-project" aria-hidden="true"></span> {{ 'oscris.person.projects' | translate }}
+          </h2>
+          <ds-oscris-related-list configuration="project-relationships" filterName="isPersonOfProject"
+                                  layout="projects" [uuid]="object.uuid" [size]="3"></ds-oscris-related-list>
+        </section>
+      }
+    </aside>
+
+    <!-- Documentos -->
+    <section class="col-lg-8">
+      <h2 class="oscris-section-heading large">
+        <span class="fas fa-file-lines" aria-hidden="true"></span> {{ 'oscris.person.documents' | translate }}
+      </h2>
+      <ds-oscris-related-list configuration="default-relationships" filterName="isAuthorOfPublication"
+                              layout="documents" [uuid]="object.uuid" [size]="5"></ds-oscris-related-list>
+    </section>
+  </div>
+
+  <div class="mt-5">
+    <a class="btn btn-outline-primary" role="button" [routerLink]="[itemPageRoute + '/full']" tabindex="0">
+      <span class="fas fa-circle-info me-2" aria-hidden="true"></span>{{ 'item.page.link.full' | translate }}
+    </a>
+  </div>
+</div>

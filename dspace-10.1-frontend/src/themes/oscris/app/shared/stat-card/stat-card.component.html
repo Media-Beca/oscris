@@ -1,0 +1,16 @@
+<div class="oscris-stat" [class.dark]="dark">
+  <span class="oscris-stat-label">{{ label }}</span>
+  <span class="oscris-stat-value" [class.text]="text">
+    @if (icon && !dark) {
+      <span class="fas {{ icon }} oscris-stat-value-icon" aria-hidden="true"></span>
+    }
+    @if (count !== null) {
+      <ds-oscris-count-up [value]="count"></ds-oscris-count-up>
+    } @else {
+      {{ value ?? '–' }}
+    }
+  </span>
+  @if (icon && dark) {
+    <span class="fas {{ icon }} oscris-stat-icon" aria-hidden="true"></span>
+  }
+</div>

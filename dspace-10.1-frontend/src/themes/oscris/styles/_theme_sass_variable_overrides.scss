@@ -1,0 +1,76 @@
+// Tokens de diseño de OSCRIS, traducidos desde oscris-react (Tailwind v4: src/index.css).
+// DSpace trabaja con variables CSS para sus propios componentes, y mapea las variables Sass de Bootstrap
+// a variables CSS (ver src/styles/_bootstrap_variables_mapping.scss). Bootstrap sigue usando Sass
+// internamente, así que los colores y tipografía base se sobrescriben aquí.
+//
+// Paleta slate de Tailwind usada por el diseño original:
+//   50 #f8fafc | 100 #f1f5f9 | 200 #e2e8f0 | 300 #cbd5e1 | 400 #94a3b8
+//   500 #64748b | 600 #475569 | 700 #334155 | 800 #1e293b | 900 #0f172a
+
+
+/*** FONT FAMILIES ***/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+$font-family-sans-serif: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+
+/*** SEMANTIC COLOR SCHEME ***/
+
+$primary:   #059994;  // OSCRIS teal (blue-700 del diseño)
+$secondary: #475569;  // slate-600
+$success:   #059669;  // emerald-600
+$info:      #52709f;  // azul "Instituciones", algo más oscuro que #5978ab para que el texto blanco de las insignias llegue a 4,5:1 (AA)
+$warning:   #dd6102;  // naranja "Documentos"
+$danger:    #e11d48;  // rose-600
+$light:     #f1f5f9;  // slate-100
+$dark:      #0f172a;  // slate-900
+
+// Colores por entidad del diseño. Generan utilidades .bg-documents, .text-researchers, .btn-groups, etc.
+$theme-custom-semantic-colors: (
+  "documents":    #dd6102,
+  "institutions": #5978ab,
+  "researchers":  #747780,
+  "groups":       #059994
+);
+
+
+/*** OTHER BOOTSTRAP VARIABLES ***/
+
+$min-contrast-ratio: 2.06 !default;
+
+$body-color: #0f172a;
+$body-bg: #f8fafc;
+$border-color: #e2e8f0;
+
+// Los enlaces usan un teal más oscuro que $primary para cumplir contraste AA sobre fondo claro
+// (#059994 sobre blanco da ~3.7:1; #047a76 da ~5.4:1).
+$link-color: #047a76;
+$link-decoration: none;
+$link-hover-color: #035c59;
+$link-hover-decoration: underline;
+
+$border-radius: 0.5rem;     // rounded-lg
+$border-radius-lg: 0.75rem; // rounded-xl
+
+$table-accent-bg: #f8fafc;
+$table-hover-bg: #e2e8f0;
+
+$navbar-dark-color: #fff;
+
+
+/*** CUSTOM DSPACE VARIABLES ***/
+
+$ds-home-news-link-color: #6fcfcb;
+$ds-header-navbar-border-bottom-color: #e2e8f0;
+$ds-header-bg: #fff;
+$ds-header-icon-color: #475569;
+$ds-header-icon-color-hover: #059994;
+$ds-navbar-bg: #fff;
+$ds-expandable-navbar-bg: #fff;
+$ds-navbar-link-color: #475569;
+$ds-navbar-link-color-hover: #059994;
+
+// Sobre el gris de las migas de pan (#e9ecef) #047a76 solo da 4,37:1; este da 6,4:1
+$ds-breadcrumb-link-color: #035e5b !default;
+$ds-breadcrumb-link-active-color: #035c59 !default;

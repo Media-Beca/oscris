@@ -1,0 +1,19 @@
+<div class="oscris-search-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end gap-3">
+  @if (showTitle) {
+    <div>
+      @if (sharedTitleKey) {
+        <h1>{{ sharedTitleKey | translate: { a: shared.scopeName, b: shared.withName, name: shared.withName } }}</h1>
+      } @else {
+        <h1>{{ (configuration ? configuration + '.search.results.head' : 'search.results.head') | translate }}</h1>
+      }
+      @if (subtitleKey) {
+        <p class="oscris-search-subtitle">{{ subtitleKey | translate }}</p>
+      }
+    </div>
+  }
+  <ds-oscris-search-export
+    [searchConfig]="searchConfig"
+    [total]="total"
+    [showCsv]="showCsvExport"
+    [citations]="showCitations"></ds-oscris-search-export>
+</div>

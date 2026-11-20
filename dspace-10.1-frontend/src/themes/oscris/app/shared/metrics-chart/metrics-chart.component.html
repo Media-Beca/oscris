@@ -1,0 +1,177 @@
+<!-- El mismo gráfico se dibuja en la página (compacto) y, ampliado, dentro de la ventana flotante -->
+<ng-template #chart let-inDialog>
+  <div class="oscris-chart-header">
+    <div class="oscris-chart-heading">
+      <!-- En la página el título va fuera de la tarjeta, como el de las demás secciones; en la ventana ampliada va dentro -->
+      @if (inDialog) {
+        <h2 id="oscris-chart-dialog-title" class="oscris-chart-title">{{ 'oscris.chart.title' | translate }}</h2>
+      }
+      <p class="oscris-chart-subtitle">
+        {{ (view() === 'growth' ? 'oscris.chart.growth.subtitle' : 'oscris.chart.volume.subtitle') | translate }}
+      </p>
+    </div>
+    <div class="oscris-segmented" role="group" [attr.aria-label]="'oscris.chart.view' | translate">
+      <button type="button" class="oscris-segmented-item growth" [class.active]="view() === 'growth'"
+              [attr.aria-pressed]="view() === 'growth'" (click)="view.set('growth')">
+        {{ 'oscris.chart.growth.tab' | translate }}
+      </button>
+      <button type="button" class="oscris-segmented-item volume" [class.active]="view() === 'volume'"
+              [attr.aria-pressed]="view() === 'volume'" (click)="view.set('volume')">
+        {{ 'oscris.chart.volume.tab' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (view() === 'growth') {
+    @let model = (inDialog ? growthLarge$ : growth$) | async;
+    @if (!model) {
+      <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+    } @else if (model.empty) {
+      <p class="oscris-chart-message">{{ 'oscris.chart.empty' | translate }}</p>
+    } @else {
+      <div class="oscris-chart-canvas" (mouseleave)="hovered.set(null)">
+        <svg class="oscris-chart-svg" [attr.viewBox]="'0 0 ' + model.size.width + ' ' + model.size.height"
+             role="img" [attr.aria-label]="'oscris.chart.growth.subtitle' | translate">
+          <defs>
+            @for (series of model.series; track series.key) {
+              <linearGradient [attr.id]="gradientId(series.key, inDialog)" x1="0" y1="0" x2="0" y2="1">
+                <stop class="gradient-start series-{{ series.key }}" offset="5%"></stop>
+                <stop class="gradient-end series-{{ series.key }}" offset="95%"></stop>
+              </linearGradient>
+            }
+          </defs>
+
+          @for (tick of model.yTicks; track tick.position) {
+            <line class="grid-line" [attr.x1]="model.size.margin.left" [attr.x2]="model.size.width - model.size.margin.right"
+                  [attr.y1]="tick.position" [attr.y2]="tick.position"></line>
+            <text class="axis-label" text-anchor="end" [attr.x]="model.size.margin.left - 8" [attr.y]="tick.position" dy="0.32em">{{ tick.label }}</text>
+          }
+          <!-- En el gráfico compacto cada dos años, para que las etiquetas no se pisen; el último año siempre sale -->
+          @for (tick of model.xTicks; track tick.position; let i = $index) {
+            @if (inDialog || (model.xTicks.length - 1 - i) % 2 === 0) {
+              <text class="axis-label" text-anchor="middle" [attr.x]="tick.position" [attr.y]="model.size.height - model.size.margin.bottom + 18">{{ tick.label }}</text>
+            }
+          }
+
+          @for (series of model.series; track series.key) {
+            <path class="area series-{{ series.key }}" [attr.d]="series.areaPath" [attr.fill]="'url(#' + gradientId(series.key, inDialog) + ')'"></path>
+            <path class="line series-{{ series.key }}" [attr.d]="series.linePath"></path>
+          }
+
+          @for (point of model.series[0].points; track point.year; let i = $index) {
+            @if (hovered() === i) {
+              <line class="cursor-line" [attr.x1]="point.x" [attr.x2]="point.x"
+                    [attr.y1]="model.size.margin.top" [attr.y2]="model.size.height - model.size.margin.bottom"></line>
+              @for (series of model.series; track series.key) {
+                <circle class="point series-{{ series.key }}" [attr.cx]="series.points[i].x" [attr.cy]="series.points[i].y" r="4"></circle>
+              }
+            }
+            <rect class="hover-band" [attr.x]="point.x - model.bandWidth / 2" [attr.width]="model.bandWidth"
+                  [attr.y]="model.size.margin.top" [attr.height]="model.size.height - model.size.margin.top - model.size.margin.bottom"
+                  (mouseenter)="hovered.set(i)"></rect>
+          }
+        </svg>
+
+        @let index = hovered();
+        @if (index !== null) {
+          <div class="oscris-chart-tooltip" role="presentation"
+               [style.left.%]="percent(model.series[0].points[index].x, model.size.width)"
+               [style.top.%]="percent(tooltipY(model, index), model.size.height)">
+            <strong>{{ model.series[0].points[index].year }}</strong>
+            @for (series of model.series; track series.key; let i = $index) {
+              <span>{{ growthLegend[i].labelKey | translate }}: <strong>{{ series.points[index].count }}</strong></span>
+            }
+          </div>
+        }
+
+        <table class="visually-hidden">
+          <caption>{{ 'oscris.chart.growth.subtitle' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'oscris.chart.year' | translate }}</th>
+              @for (item of growthLegend; track item.labelKey) {
+                <th scope="col">{{ item.labelKey | translate }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (point of model.series[0].points; track point.year; let i = $index) {
+              <tr>
+                <th scope="row">{{ point.year }}</th>
+                @for (series of model.series; track series.key) {
+                  <td>{{ series.points[i].count }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <ds-oscris-chart-legend [items]="growthLegend"></ds-oscris-chart-legend>
+    }
+  } @else {
+    @let model = (inDialog ? volumeLarge$ : volume$) | async;
+    @if (!model) {
+      <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+    } @else if (model.empty) {
+      <p class="oscris-chart-message">{{ 'oscris.chart.empty' | translate }}</p>
+    } @else {
+      <div class="oscris-chart-canvas">
+        <svg class="oscris-chart-svg" [attr.viewBox]="'0 0 ' + model.size.width + ' ' + model.size.height"
+             role="img" [attr.aria-label]="'oscris.chart.volume.subtitle' | translate">
+          @for (tick of model.xTicks; track tick.position) {
+            <line class="grid-line" [attr.x1]="tick.position" [attr.x2]="tick.position"
+                  [attr.y1]="model.size.margin.top" [attr.y2]="model.size.height - model.size.margin.bottom"></line>
+            <text class="axis-label" text-anchor="middle" [attr.x]="tick.position" [attr.y]="model.size.height - model.size.margin.bottom + 16">{{ tick.label }}</text>
+          }
+          @for (bar of model.bars; track bar.label) {
+            <g>
+              <title>{{ bar.label }}: {{ bar.count }}</title>
+              <text class="axis-label" text-anchor="end" [attr.x]="model.size.margin.left - 8"
+                    [attr.y]="bar.y + model.barHeight / 2" dy="0.32em">{{ bar.shortLabel }}</text>
+              <rect class="bar" [attr.x]="model.size.margin.left" [attr.y]="bar.y"
+                    [attr.width]="bar.width" [attr.height]="model.barHeight" rx="4"></rect>
+              <text class="bar-value" [attr.x]="model.size.margin.left + bar.width + 6"
+                    [attr.y]="bar.y + model.barHeight / 2" dy="0.32em">{{ bar.count }}</text>
+            </g>
+          }
+        </svg>
+
+        <table class="visually-hidden">
+          <caption>{{ 'oscris.chart.volume.subtitle' | translate }}</caption>
+          <thead><tr><th scope="col">{{ 'oscris.chart.subject' | translate }}</th><th scope="col">{{ 'oscris.chart.documents' | translate }}</th></tr></thead>
+          <tbody>
+            @for (bar of model.bars; track bar.label) {
+              <tr><th scope="row">{{ bar.label }}</th><td>{{ bar.count }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <ds-oscris-chart-legend [items]="volumeLegend"></ds-oscris-chart-legend>
+    }
+  }
+</ng-template>
+
+<section class="oscris-chart-section" aria-labelledby="oscris-chart-title">
+  <h2 id="oscris-chart-title" class="oscris-section-title">{{ 'oscris.chart.title' | translate }}</h2>
+  <div class="oscris-chart">
+    <button type="button" class="oscris-chart-expand" (click)="expand()"
+            [attr.aria-label]="'oscris.chart.expand' | translate" [title]="'oscris.chart.expand' | translate">
+      <span class="fas fa-expand" aria-hidden="true"></span>
+    </button>
+    <ng-container *ngTemplateOutlet="chart; context: { $implicit: false }"></ng-container>
+  </div>
+</section>
+
+<!-- Ventana flotante nativa: da el fondo oscuro, la tecla Esc, el foco atrapado y deja inerte el resto de la página -->
+<dialog #dialog class="oscris-chart-dialog" aria-labelledby="oscris-chart-dialog-title"
+        (click)="onDialogClick($event)" (close)="onClosed()">
+  @if (expanded()) {
+    <div class="oscris-chart-dialog-card">
+      <button type="button" class="oscris-chart-close" autofocus (click)="close()"
+              [attr.aria-label]="'oscris.chart.close' | translate" [title]="'oscris.chart.close' | translate">
+        <span class="fas fa-xmark" aria-hidden="true"></span>
+      </button>
+      <ng-container *ngTemplateOutlet="chart; context: { $implicit: true }"></ng-container>
+    </div>
+  }
+</dialog>

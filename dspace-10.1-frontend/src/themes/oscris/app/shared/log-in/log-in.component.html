@@ -1,0 +1,16 @@
+@if ((loading | async) || (isAuthenticated | async)) {
+  <ds-loading class="m-5"></ds-loading>
+}
+@if ((loading | async) !== true && (isAuthenticated | async) !== true) {
+  <div class="px-4 py-3 mx-auto login-container">
+    @for (authMethod of (authMethods | async); track authMethod; let last = $last) {
+      <ds-log-in-container [authMethod]="authMethod" [isStandalonePage]="isStandalonePage"></ds-log-in-container>
+      @if (!last) {
+        <!-- Separador entre métodos de acceso: "O continuar con" del diseño -->
+        <div class="oscris-login-divider" role="separator">
+          <span>{{ 'oscris.login.or' | translate }}</span>
+        </div>
+      }
+    }
+  </div>
+}

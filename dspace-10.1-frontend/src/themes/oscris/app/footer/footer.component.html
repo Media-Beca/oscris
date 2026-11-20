@@ -1,0 +1,38 @@
+<footer class="oscris-footer">
+  @if (showTopFooter) {
+    <div class="top-footer">
+      @if (footerMetadataValue$ | async; as footerMetadataValue) {
+        <ds-markdown-viewer [value]="footerMetadataValue"></ds-markdown-viewer>
+      }
+    </div>
+  }
+
+  <div class="oscris-footer-inner container d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+    <div class="oscris-footer-brand d-flex flex-column align-items-center align-items-md-start text-center text-md-start">
+      <span class="oscris-footer-name">OCRIS</span>
+      <span class="oscris-footer-copyright">{{ 'oscris.footer.copyright' | translate:{year: dateObj | date:'y'} }}</span>
+      <a class="oscris-footer-powered" href="https://www.dspace.org/" target="_blank" rel="noopener">{{ 'oscris.footer.powered-by' | translate }}</a>
+    </div>
+
+    <nav class="oscris-footer-links d-flex flex-wrap justify-content-center gap-4" [attr.aria-label]="'oscris.footer.nav' | translate">
+      @if (showCookieSettings) {
+        <button class="btn btn-link p-0" type="button" (click)="openCookieSettings()">
+          {{ 'footer.link.cookies' | translate }}
+        </button>
+      }
+      <a routerLink="info/accessibility">{{ 'footer.link.accessibility' | translate }}</a>
+      @if (showPrivacyPolicy) {
+        <a routerLink="info/privacy">{{ 'footer.link.privacy-policy' | translate }}</a>
+      }
+      @if (showEndUserAgreement) {
+        <a routerLink="info/end-user-agreement">{{ 'footer.link.end-user-agreement' | translate }}</a>
+      }
+      @if (showSendFeedback$ | async) {
+        <a routerLink="info/feedback">{{ 'footer.link.feedback' | translate }}</a>
+      }
+      @if (coarLdnEnabled$ | async) {
+        <a routerLink="info/coar-notify-support">{{ 'footer.link.coar-notify-support' | translate }}</a>
+      }
+    </nav>
+  </div>
+</footer>

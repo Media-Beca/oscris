@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.oscris-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: var(--oscris-legend-margin-top, 1rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oscris-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--oscris-legend-font-size, 0.8125rem);
+  color: var(--bs-body-color);
+}
+
+.oscris-chart-legend-swatch {
+  flex-shrink: 0;
+  width: var(--oscris-legend-swatch-size, 0.75rem);
+  height: var(--oscris-legend-swatch-size, 0.75rem);
+  border-radius: 50%;
+}

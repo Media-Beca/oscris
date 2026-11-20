@@ -1,0 +1,53 @@
+@let items = items$ | async;
+@if (items === null) {
+  <p class="oscris-related-list-message">{{ 'loading.default' | translate }}</p>
+} @else if (!items.length) {
+  <p class="oscris-related-list-message">{{ emptyKey | translate }}</p>
+} @else {
+  @switch (layout) {
+    @case ('documents') {
+      <div class="oscris-related-documents">
+        @for (item of items; track item.uuid) {
+          <ds-oscris-document-card [item]="asItem(item)"></ds-oscris-document-card>
+        }
+      </div>
+    }
+    @case ('projects') {
+      <ul class="oscris-related-projects">
+        @for (item of items; track item.uuid) {
+          <li>
+            <a class="oscris-project-card" [routerLink]="route(item)">
+              <h3 class="oscris-project-title">{{ name(item) }}</h3>
+              @if (description(item)) {
+                <p class="oscris-project-description">{{ description(item) }}</p>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+    @case ('people') {
+      <ul class="oscris-related-people">
+        @for (item of items; track item.uuid) {
+          <li>
+            <a class="oscris-person-row" [routerLink]="route(item)">
+              <span class="oscris-person-avatar fas fa-user" aria-hidden="true"></span>
+              <span>
+                <span class="oscris-person-name">{{ name(item) }}</span>
+                @if (jobTitle(item)) {
+                  <span class="oscris-person-job">{{ jobTitle(item) }}</span>
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+  <div class="oscris-related-list-footer">
+    <a class="btn btn-outline-secondary" routerLink="/search" [queryParams]="viewAllParams">
+      {{ 'oscris.related-list.view-all' | translate }}
+      <span class="fas fa-arrow-right ms-2" aria-hidden="true"></span>
+    </a>
+  </div>
+}

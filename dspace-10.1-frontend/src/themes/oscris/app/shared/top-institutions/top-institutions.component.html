@@ -1,0 +1,27 @@
+<section class="oscris-top-institutions">
+  <h2 class="oscris-section-title">{{ 'oscris.top-institutions.title' | translate }}</h2>
+  <div class="oscris-panel">
+    @let institutions = institutions$ | async;
+    @if (institutions?.length) {
+      <ol class="list-unstyled m-0 d-flex flex-column gap-4">
+        @for (institution of institutions; track institution.uuid; let i = $index) {
+          <li class="d-flex align-items-start gap-3">
+            <span class="oscris-rank" aria-hidden="true">{{ i + 1 }}</span>
+            <div class="min-w-0">
+              <a class="oscris-institution-name" [routerLink]="route(institution)">{{ name(institution) }}</a>
+              @if (country(institution)) {
+                <p class="oscris-institution-meta">{{ country(institution) }}</p>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    } @else if (institutions) {
+      <p class="m-0 text-body-secondary">{{ 'oscris.top-institutions.empty' | translate }}</p>
+    }
+    <a class="btn btn-outline-secondary w-100 mt-4" routerLink="/search" [queryParams]="{ configuration: 'orgunit' }">
+      {{ 'oscris.top-institutions.explore' | translate }}
+      <span class="fas fa-arrow-right ms-2" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>

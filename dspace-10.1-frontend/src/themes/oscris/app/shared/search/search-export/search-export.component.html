@@ -1,0 +1,29 @@
+@let csv = showCsv && (shouldShowButton$ | async);
+@if (csv || citations) {
+  <div ngbDropdown placement="bottom-end bottom-start" class="oscris-export-menu oscris-no-print">
+    <button type="button" class="btn btn-primary" id="oscris-search-export" ngbDropdownToggle [dsBtnDisabled]="exporting()">
+      <span class="fas me-2" [class.fa-download]="!exporting()" [class.fa-spinner]="exporting()" [class.fa-spin]="exporting()" aria-hidden="true"></span>{{ 'oscris.search.export' | translate }}
+    </button>
+    <div ngbDropdownMenu aria-labelledby="oscris-search-export">
+      <p class="oscris-export-heading">{{ 'oscris.search.export.heading' | translate }}</p>
+      @if (exportLimit$ | async; as limit) {
+        <p class="oscris-export-limit" role="note">
+          <span class="fas fa-triangle-exclamation me-1" aria-hidden="true"></span>{{ 'oscris.search.export.limit' | translate: { limit: limit } }}
+        </p>
+      }
+      @if (csv) {
+        <button type="button" ngbDropdownItem (click)="export()">
+          <span class="fas fa-fw fa-table me-2" aria-hidden="true"></span>{{ 'oscris.search.export.csv' | translate }}
+        </button>
+      }
+      @if (citations) {
+        <button type="button" ngbDropdownItem (click)="download('ris')">
+          <span class="fas fa-fw fa-book-bookmark me-2" aria-hidden="true"></span>{{ 'oscris.search.export.ris' | translate }}
+        </button>
+        <button type="button" ngbDropdownItem (click)="download('bibtex')">
+          <span class="fas fa-fw fa-quote-right me-2" aria-hidden="true"></span>{{ 'oscris.search.export.bibtex' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+}

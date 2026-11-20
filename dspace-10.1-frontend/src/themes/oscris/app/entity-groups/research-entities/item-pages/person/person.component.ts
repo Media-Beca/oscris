@@ -1,0 +1,87 @@
+import { AsyncPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
+import { Context } from '@dspace/core/shared/context.model';
+import { ViewMode } from '@dspace/core/shared/view-mode.model';
+import { TranslateModule } from '@ngx-translate/core';
+
+import { PersonComponent as BaseComponent } from '../../../../../../../app/entity-groups/research-entities/item-pages/person/person.component';
+import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
+import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
+import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
+import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
+import { OscrisRelatedListComponent } from '../../../../shared/related-list/related-list.component';
+import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.component';
+
+/**
+ * Ficha de investigador de OSCRIS: cabecera con foto, cargo y enlaces (ORCID, correo); columna lateral con
+ * descripción, conteos, proyectos e instituciones; y los documentos del investigador como tarjetas.
+ * Los conteos salen de las relaciones del propio ítem; no hay métricas de citas porque DSpace no las tiene.
+ */
+@listableObjectComponent('Person', ViewMode.StandalonePage, Context.Any, 'oscris')
+@Component({
+  selector: 'ds-person',
+  styleUrls: ['./person.component.scss'],
+  templateUrl: './person.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    AsyncPipe,
+    DsoEditMenuComponent,
+    OscrisRelatedListComponent,
+    OscrisStatCardComponent,
+    RouterLink,
+    ThemedResultsBackButtonComponent,
+    ThemedThumbnailComponent,
+    TranslateModule,
+  ],
+})
+export class PersonComponent extends BaseComponent implements OnInit {
+
+  protected nameService = inject(DSONameService);
+
+  name: string;
+  jobTitle: string | null;
+  /** Primera institución a la que está vinculado (person.affiliation.name), si consta */
+  affiliation: string | null;
+  description: string | null;
+  keywords: string[];
+  email: string | null;
+  /** Identificador ORCID limpio (0000-0000-0000-0000), o null */
+  orcid: string | null;
+  /** Identificador del perfil de Google Scholar (person.identifier.gsid, solo el código del parámetro `user`), o null */
+  scholarId: string | null;
+  /** Perfil de Google Scholar o, si no consta, la búsqueda del autor por su nombre */
+  scholarUrl: string | null;
+
+  documentsCount: number;
+  projectsCount: number;
+  institutionsCount: number;
+
+  ngOnInit(): void {
+    super.ngOnInit();
+    this.name = this.nameService.getName(this.object);
+    this.jobTitle = this.object.firstMetadataValue('person.jobTitle') ?? null;
+    this.affiliation = this.object.firstMetadataValue('person.affiliation.name') ?? null;
+    this.description = this.object.firstMetadataValue('dc.description') ?? null;
+    this.keywords = this.object.allMetadataValues('dc.subject');
+    this.email = this.object.firstMetadataValue('person.email') ?? null;
+    this.orcid = this.object.firstMetadataValue('person.identifier.orcid')?.match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/)?.[0] ?? null;
+    // Acepta el código solo o la dirección completa del perfil (…/citations?user=CÓDIGO)
+    const gsid = this.object.firstMetadataValue('person.identifier.gsid') ?? '';
+    this.scholarId = gsid.match(/user=([\w-]{12})/)?.[1] ?? gsid.match(/^\s*([\w-]{12})\s*$/)?.[1] ?? null;
+    this.scholarUrl = this.scholarId
+      ? `https://scholar.google.com/citations?user=${this.scholarId}`
+      // Sin el operador author:"…": con el nombre a secas Google Académico muestra arriba el bloque «Perfiles de usuario» si existe
+      : this.name ? `https://scholar.google.com/scholar?q=${encodeURIComponent(this.name)}` : null;
+
+    this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfAuthor').length;
+    this.projectsCount = this.object.allMetadataValues('relation.isProjectOfPerson').length;
+    this.institutionsCount = this.object.allMetadataValues('relation.isOrgUnitOfPerson').length;
+  }
+}

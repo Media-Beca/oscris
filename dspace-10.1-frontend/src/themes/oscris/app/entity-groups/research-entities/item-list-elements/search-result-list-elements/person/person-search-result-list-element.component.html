@@ -1,0 +1,28 @@
+<article class="oscris-result oscris-result-person">
+  <div class="oscris-result-person-head">
+    <div class="oscris-result-avatar">
+      <ds-thumbnail [thumbnail]="dso?.thumbnail | async"
+                    [defaultImage]="'assets/images/oscris-person-placeholder.svg'"
+                    [alt]="'thumbnail.person.alt'"
+                    [placeholder]="'thumbnail.person.placeholder'">
+      </ds-thumbnail>
+    </div>
+    <div class="min-w-0">
+      <h2 class="oscris-result-title">
+        <a [routerLink]="[itemPageRoute]" class="dont-break-out stretched-link" [dsMetadata]="dsoTitle"></a>
+      </h2>
+      @if (jobTitle) {
+        <p class="oscris-result-byline">
+          <span class="fas fa-briefcase" aria-hidden="true"></span>
+          <span>{{ jobTitle }}</span>
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="oscris-result-footer chips">
+    <span class="oscris-stat-chip">{{ 'oscris.stat.documents' | translate }} <strong>{{ documents }}</strong></span>
+    <span class="oscris-stat-chip">{{ 'oscris.stat.projects' | translate }} <strong>{{ projects }}</strong></span>
+    <span class="oscris-stat-chip">{{ 'oscris.stat.institutions' | translate }} <strong>{{ institutions }}</strong></span>
+  </div>
+</article>

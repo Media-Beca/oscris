@@ -1,0 +1,28 @@
+@if (related$ | async; as related) {
+  @if (related.documents.length) {
+    <section class="oscris-card" aria-labelledby="oscris-related-title">
+      <h2 id="oscris-related-title" class="oscris-card-title">
+        <span class="fas fa-file-lines" aria-hidden="true"></span>
+        {{ 'oscris.related.title' | translate }}
+      </h2>
+
+      <ul class="oscris-related-list">
+        @for (document of related.documents; track document.uuid) {
+          <li class="oscris-related-item">
+            <a [routerLink]="route(document)">
+              <h3 class="oscris-related-name">{{ name(document) }}</h3>
+              @if (source(document)) {
+                <p class="oscris-related-source">{{ source(document) }}</p>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+
+      <a class="btn btn-outline-secondary w-100 mt-4" routerLink="/search"
+         [queryParams]="{ configuration: 'publication', 'f.subject': related.subject + ',equals' }">
+        {{ 'oscris.related.all' | translate }}
+      </a>
+    </section>
+  }
+}

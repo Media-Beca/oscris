@@ -1,0 +1,48 @@
+<article class="oscris-result oscris-result-document">
+  <div class="oscris-result-meta">
+    @if (showLabel) {
+      <ds-badges [object]="dso" [context]="context" [showAccessStatus]="true"></ds-badges>
+    }
+    @if (year) {
+      <span class="oscris-year">{{ year }}</span>
+    }
+  </div>
+
+  <h2 class="oscris-result-title">
+    @if (linkType !== linkTypes.None) {
+      <a [routerLink]="[itemPageRoute]" class="dont-break-out stretched-link" [dsMetadata]="dsoTitle"
+         [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
+         [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"></a>
+    } @else {
+      <span class="dont-break-out" [dsMetadata]="dsoTitle"></span>
+    }
+  </h2>
+
+  @let authors = dso.limitedMetadata(authorMetadata, maxAuthors, placeholderFilter);
+  @if (authors.length) {
+    <p class="oscris-result-byline">
+      <span class="fas fa-user" aria-hidden="true"></span>
+      <span>
+        @for (author of authors; track author; let last = $last) {
+          <ds-metadata-link-view [metadata]="author"></ds-metadata-link-view>@if (!last) {<span>; </span>}
+        }
+        @if (authorCount > maxAuthors) {
+          <span> et al.</span>
+        }
+      </span>
+    </p>
+  }
+
+  @if (firstMetadataValue('dc.description.abstract')) {
+    <p class="oscris-result-text" [dsMetadata]="firstMetadata('dc.description.abstract')"></p>
+  }
+
+  <div class="oscris-result-footer">
+    <span class="oscris-result-source">
+      @if (source) {
+        <span class="fas fa-book-open" aria-hidden="true"></span> {{ source }}
+      }
+    </span>
+    <span class="oscris-result-more">View Details <span class="fas fa-arrow-right" aria-hidden="true"></span></span>
+  </div>
+</article>

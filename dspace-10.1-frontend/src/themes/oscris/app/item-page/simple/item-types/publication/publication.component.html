@@ -1,0 +1,172 @@
+@if (showBackButton$ | async) {
+  <div class="mb-3">
+    <ds-results-back-button [back]="back"></ds-results-back-button>
+  </div>
+}
+@if (iiifEnabled) {
+  <div class="mb-4">
+    <ds-mirador-viewer id="iiif-viewer"
+      [object]="object"
+      [searchable]="iiifSearchEnabled"
+      [query]="iiifQuery$ | async">
+    </ds-mirador-viewer>
+  </div>
+}
+
+<div class="row g-4 oscris-document">
+  <div class="col-lg-8 d-flex flex-column gap-4">
+
+    <!-- Cabecera: badges, título, autores, datos clave y acciones -->
+    <article class="oscris-card oscris-document-header">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+        <ds-badges [object]="object" [showAccessStatus]="true"></ds-badges>
+        <ds-dso-edit-menu></ds-dso-edit-menu>
+      </div>
+
+      <h1 class="oscris-document-title dont-break-out">{{ title }}</h1>
+
+      <ds-metadata-representation-list class="oscris-authors"
+        [parentItem]="object"
+        [itemType]="'Person'"
+        [metadataFields]="['dc.contributor.author', 'dc.creator']"
+        [separator]="'; '"
+        [label]="''">
+      </ds-metadata-representation-list>
+
+      @if (issued || doi || journal || publisher) {
+        <dl class="oscris-facts">
+          @if (issued) {
+            <div class="oscris-fact">
+              <dt>{{ 'oscris.document.published' | translate }}</dt>
+              <dd>{{ issued }}</dd>
+            </div>
+          }
+          @if (doi) {
+            <div class="oscris-fact">
+              <dt>DOI</dt>
+              <dd><a [href]="'https://doi.org/' + doi" target="_blank" rel="noopener">{{ doi }}</a></dd>
+            </div>
+          }
+          @if (journal) {
+            <div class="oscris-fact">
+              <dt>{{ 'oscris.document.journal' | translate }}</dt>
+              <dd class="fst-italic">{{ journal }}</dd>
+            </div>
+          }
+          @if (publisher) {
+            <div class="oscris-fact">
+              <dt>{{ 'oscris.document.publisher' | translate }}</dt>
+              <dd>{{ publisher }}</dd>
+            </div>
+          }
+        </dl>
+      }
+
+      <div class="oscris-actions">
+        @if (mainFile$ | async; as file) {
+          <ds-file-download-link [bitstream]="file" [item]="object" [cssClasses]="'btn btn-primary'"
+                                 [showAccessStatusBadge]="false" [showIcon]="true">
+            {{ 'oscris.document.download' | translate }}
+          </ds-file-download-link>
+        }
+        @if (citation) {
+          <button type="button" class="btn btn-outline-secondary" aria-controls="oscris-citation"
+                  [attr.aria-expanded]="showCitation()" (click)="showCitation.set(!showCitation())">
+            <span class="fas fa-quote-left me-2" aria-hidden="true"></span>{{ 'oscris.document.cite' | translate }}
+          </button>
+        }
+        <button type="button" class="btn btn-outline-secondary ms-auto" (click)="share()"
+                [attr.aria-label]="'oscris.document.share' | translate" [title]="'oscris.document.share' | translate">
+          <span class="fas fa-share-nodes" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      @if (citation && showCitation()) {
+        <blockquote id="oscris-citation" class="oscris-citation">{{ citation }}</blockquote>
+      }
+    </article>
+
+    <!-- Resumen y palabras clave -->
+    <section class="oscris-card oscris-abstract">
+      <ds-item-page-abstract-field [item]="object"></ds-item-page-abstract-field>
+      <ds-generic-item-page-field [item]="object"
+        [fields]="['dc.description']"
+        [label]="'publication.page.description'">
+      </ds-generic-item-page-field>
+
+      @if (keywords.length) {
+        <div class="oscris-keywords">
+          <h2 class="oscris-keywords-title">{{ 'oscris.document.keywords' | translate }}</h2>
+          <div class="d-flex flex-wrap gap-2">
+            @for (keyword of keywords; track keyword) {
+              <a class="oscris-chip" routerLink="/search"
+                 [queryParams]="{ configuration: 'publication', 'f.subject': keyword + ',equals' }">{{ keyword }}</a>
+            }
+          </div>
+        </div>
+      }
+    </section>
+
+    <!-- Ficheros, relaciones y resto de campos de DSpace -->
+    <section class="oscris-card oscris-details">
+      @if (mediaViewer.image || mediaViewer.video) {
+        <div class="mb-3">
+          <ds-media-viewer [item]="object"></ds-media-viewer>
+        </div>
+      }
+      @if (showDownloadLinkAsAttachment) {
+        <ds-item-page-attachment-section [item]="object"></ds-item-page-attachment-section>
+      } @else {
+        <ds-item-page-file-section [item]="object"></ds-item-page-file-section>
+      }
+      <ds-related-items
+        [parentItem]="object"
+        [relationType]="'isProjectOfPublication'"
+        [label]="'item.page.projects' | translate">
+      </ds-related-items>
+      <ds-related-items
+        [parentItem]="object"
+        [relationType]="'isOrgUnitOfPublication'"
+        [label]="'item.page.org-units' | translate">
+      </ds-related-items>
+      <ds-related-items
+        [parentItem]="object"
+        [relationType]="'isJournalIssueOfPublication'"
+        [label]="'item.page.journal-issue' | translate">
+      </ds-related-items>
+      <ds-generic-item-page-field [item]="object"
+        [fields]="['journal.identifier.issn']"
+        [label]="'publication.page.journal-issn'">
+      </ds-generic-item-page-field>
+      <ds-generic-item-page-field [item]="object"
+        [fields]="['journalvolume.identifier.name']"
+        [label]="'publication.page.volume-title'">
+      </ds-generic-item-page-field>
+      <ds-item-page-uri-field [item]="object"
+        [fields]="['dc.identifier.uri']"
+        [label]="'item.page.uri'">
+      </ds-item-page-uri-field>
+      <ds-item-page-collections [item]="object"></ds-item-page-collections>
+      <ds-item-page-license-field [item]="object"></ds-item-page-license-field>
+      @if (geospatialItemPageFieldsEnabled) {
+        <ds-geospatial-item-page-field [item]="object"
+          [label]="'item.page.places'"
+          [pointFields]="['dcterms.spatial']"
+          [bboxFields]="['dcterms.spatial']"
+          [cluster]="true">
+        </ds-geospatial-item-page-field>
+      }
+      <div class="mt-3">
+        <a class="btn btn-outline-primary" role="button" [routerLink]="[itemPageRoute + '/full']" tabindex="0">
+          <span class="fas fa-circle-info me-2" aria-hidden="true"></span>{{ 'item.page.link.full' | translate }}
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lateral: métricas de impacto y documentos relacionados -->
+  <aside class="col-lg-4 d-flex flex-column gap-4">
+    <ds-oscris-impact-metrics [item]="object"></ds-oscris-impact-metrics>
+    <ds-oscris-related-documents [item]="object"></ds-oscris-related-documents>
+  </aside>
+</div>

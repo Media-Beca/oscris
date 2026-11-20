@@ -1,0 +1,165 @@
+:host {
+  // Las sugerencias se colocan respecto a este recuadro, justo debajo del campo
+  position: relative;
+  display: block;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.oscris-hero-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--oscris-surface);
+  border: 1px solid var(--bs-border-color-translucent, #cbd5e1);
+  border-radius: 50rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: box-shadow 0.15s, border-color 0.15s;
+
+  &:focus-within {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 2px var(--bs-primary);
+  }
+}
+
+.oscris-hero-search-icon {
+  margin-left: 1.5rem;
+  font-size: 1.25rem;
+  color: var(--bs-secondary-color);
+
+  @include media-breakpoint-down(sm) {
+    margin-left: 1.125rem;
+    font-size: 1.125rem;
+  }
+}
+
+.oscris-hero-search-input {
+  flex: 1;
+  // El input tiene un ancho propio (atributo size) que, sin min-width: 0, impide que se encoja en pantallas estrechas
+  min-width: 0;
+  height: 4rem;
+  padding: 0 4rem 0 1rem;
+  font-size: 1.125rem;
+  background: transparent;
+  border: 0;
+  border-radius: 50rem;
+  outline: 0;
+  text-overflow: ellipsis;
+
+  @include media-breakpoint-down(sm) {
+    height: 3.5rem;
+    padding-right: 3.5rem;
+    font-size: 1rem;
+  }
+}
+
+.oscris-hero-search-button {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  color: #fff;
+  background-color: var(--bs-primary);
+  border: 0;
+  border-radius: 50%;
+  transition: background-color 0.15s;
+
+  &:hover, &:focus-visible {
+    background-color: var(--bs-link-color);
+  }
+}
+
+// Sugerencias bajo el campo: una lista flotante agrupada por tipo
+.oscris-suggest {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: min(26rem, 60vh);
+  padding: 0.5rem;
+  overflow-y: auto;
+  text-align: left;
+  background-color: var(--oscris-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+}
+
+// Cada tipo es un bloque con el color de su entidad (el mismo de las tarjetas de la home), en tono pálido: los títulos
+// de las sugerencias conservan el color del texto y así se distinguen del bloque. Vale en modo claro y oscuro porque
+// mezcla con el fondo de la superficie.
+.oscris-suggest-group {
+  padding: 0.25rem;
+  background-color: color-mix(in srgb, var(--suggest-color) 9%, var(--oscris-surface));
+  border-radius: 1rem;
+
+  & + & {
+    margin-top: 0.375rem;
+  }
+
+  &.publication {
+    --suggest-color: var(--oscris-color-documents);
+  }
+
+  &.person {
+    --suggest-color: var(--oscris-color-researchers);
+  }
+
+  &.orgunit {
+    --suggest-color: var(--oscris-color-institutions);
+  }
+}
+
+.oscris-suggest-heading {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  // El color del bloque, oscurecido hacia el del texto para que el encabezado tenga contraste suficiente
+  color: color-mix(in srgb, var(--suggest-color) 65%, var(--bs-body-color));
+}
+
+.oscris-suggest-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-radius: 0.75rem;
+
+  &.active {
+    background-color: color-mix(in srgb, var(--suggest-color) 20%, var(--oscris-surface));
+  }
+}
+
+// Icono pequeño del tipo (documento, investigador, institución), con el color del bloque y pegado al título
+.oscris-suggest-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  margin-right: -0.25rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--suggest-color) 65%, var(--bs-body-color));
+}
+
+.oscris-suggest-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  color: var(--bs-body-color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oscris-suggest-detail {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}

@@ -1,0 +1,152 @@
+// Cabecera de la ficha
+
+.oscris-document-header {
+  padding: 2rem;
+}
+
+.oscris-document-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+
+  @include media-breakpoint-up(md) {
+    font-size: 2.25rem;
+  }
+}
+
+// Autores: en línea, con el enlace al perfil cuando el autor es una entidad Person
+.oscris-authors {
+  display: block;
+  font-weight: 500;
+
+  ::ng-deep .simple-view-element {
+    margin-bottom: 0;
+  }
+}
+
+// Franja Published / DOI / Journal
+.oscris-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 2rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--bs-border-color);
+  border-bottom: 1px solid var(--bs-border-color);
+
+  .oscris-fact {
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: 0.375rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+// Botones de acción
+.oscris-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+
+  // ds-file-download-link pinta el <a> como bloque; aquí debe comportarse como un botón en línea
+  ::ng-deep ds-file-download-link a {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0 !important;
+  }
+}
+
+.oscris-citation {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary);
+  background-color: var(--bs-light);
+  border-left: 4px solid var(--bs-primary);
+  border-radius: var(--bs-border-radius);
+}
+
+// Resumen y palabras clave
+
+.oscris-abstract {
+  padding: 2rem;
+
+  ::ng-deep .simple-view-element-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+
+  ::ng-deep .simple-view-element-body {
+    line-height: 1.7;
+    color: var(--bs-secondary);
+  }
+
+  // Separación entre el resumen y los demás bloques de texto (p. ej. la descripción)
+  ::ng-deep ds-generic-item-page-field {
+    display: block;
+    margin-top: 2rem;
+  }
+}
+
+.oscris-keywords {
+  margin-top: 2.5rem;
+}
+
+.oscris-keywords-title {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.oscris-chip {
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bs-secondary);
+  text-decoration: none;
+  background-color: var(--bs-light);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 50rem;
+  transition: background-color 0.15s;
+
+  &:hover, &:focus-visible {
+    color: var(--bs-body-color);
+    text-decoration: none;
+    background-color: var(--bs-border-color);
+  }
+}
+
+// Ficheros, relaciones y resto de campos: encabezados más discretos que los del resumen
+
+.oscris-details {
+  ::ng-deep .simple-view-element-header {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+  }
+
+  ::ng-deep .simple-view-element {
+    margin-bottom: 1.25rem;
+  }
+}

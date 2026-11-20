@@ -1,0 +1,20 @@
+<article class="oscris-result oscris-result-orgunit">
+  @if (location) {
+    <div class="oscris-result-meta">
+      <span class="oscris-badge"><span class="fas fa-location-dot me-1" aria-hidden="true"></span>{{ location }}</span>
+    </div>
+  }
+
+  <h2 class="oscris-result-title">
+    <a [routerLink]="[itemPageRoute]" class="dont-break-out stretched-link" [dsMetadata]="dsoTitle"></a>
+  </h2>
+
+  @if (firstMetadataValue('dc.description')) {
+    <p class="oscris-result-text" [dsMetadata]="firstMetadata('dc.description')"></p>
+  }
+
+  <div class="oscris-result-footer chips">
+    <span class="oscris-stat-chip">{{ 'oscris.stat.documents' | translate }} <strong>{{ documents }}</strong></span>
+    <span class="oscris-stat-chip">{{ 'oscris.stat.researchers' | translate }} <strong>{{ researchers }}</strong></span>
+  </div>
+</article>

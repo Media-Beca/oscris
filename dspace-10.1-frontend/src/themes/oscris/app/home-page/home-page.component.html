@@ -1,0 +1,31 @@
+@if (homeHeaderMetadataValue$ | async; as homeHeaderMetadataValue) {
+  <div class="container home-header">
+    <ds-markdown-viewer [value]="homeHeaderMetadataValue"></ds-markdown-viewer>
+  </div>
+}
+
+<ds-home-coar></ds-home-coar>
+
+<div class="container oscris-home">
+  <!-- Hero: buscador principal -->
+  <section class="oscris-hero text-center mx-auto">
+    <h1 class="oscris-hero-title">{{ 'oscris.home.title' | translate }}</h1>
+    <ds-oscris-hero-search></ds-oscris-hero-search>
+  </section>
+
+  <ds-oscris-kpi-cards></ds-oscris-kpi-cards>
+
+  <!-- El mapa de la red regional ocupa todo el ancho, bajo las tarjetas de estadísticas -->
+  <ds-oscris-region-map></ds-oscris-region-map>
+
+  <div class="row gx-lg-5 gy-5 oscris-home-main">
+    <div class="col-12 oscris-home-content">
+      <ds-oscris-recent-documents></ds-oscris-recent-documents>
+    </div>
+    <aside class="col-12 oscris-home-aside d-flex flex-column gap-5">
+      <ds-oscris-metrics-chart></ds-oscris-metrics-chart>
+      <ds-oscris-top-institutions></ds-oscris-top-institutions>
+    </aside>
+  </div>
+</div>
+<ds-suggestions-popup></ds-suggestions-popup>

@@ -1,0 +1,101 @@
+// Estilos comunes de los gráficos SVG del panel de administración (D3 solo calcula la geometría)
+:host {
+  display: block;
+}
+
+.oscris-chart-canvas {
+  position: relative;
+  width: 100%;
+}
+
+.oscris-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  .grid-line {
+    stroke: var(--bs-border-color);
+    stroke-dasharray: 3 3;
+  }
+
+  .axis-label {
+    font-size: 12px;
+    fill: var(--bs-secondary-color);
+  }
+
+  .gradient-start {
+    stop-color: var(--oscris-color-groups);
+    stop-opacity: 0.6;
+  }
+
+  .gradient-end {
+    stop-color: var(--oscris-color-groups);
+    stop-opacity: 0;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--oscris-color-groups);
+    stroke-width: 2;
+  }
+
+  .cursor-line {
+    stroke: var(--bs-border-color);
+  }
+
+  .point {
+    fill: var(--oscris-color-groups);
+    stroke: var(--oscris-surface);
+    stroke-width: 2;
+  }
+
+  .hover-band {
+    fill: transparent;
+  }
+
+  // Columnas y barras con la paleta de entidades (naranja, azul, gris, verde azulado)
+  .column,
+  .bar {
+    fill: var(--oscris-color-institutions);
+    transition: opacity 0.15s;
+
+    &.c0 { fill: var(--oscris-color-documents); }
+    &.c1 { fill: var(--oscris-color-institutions); }
+    &.c2 { fill: var(--oscris-color-researchers); }
+    &.c3 { fill: var(--oscris-color-groups); }
+
+    &.dim {
+      opacity: 0.8;
+    }
+  }
+
+  .bar-value {
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--bs-body-color);
+  }
+}
+
+.oscris-chart-tooltip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: var(--oscris-surface);
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1);
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.oscris-chart-message {
+  margin: 0;
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--bs-secondary-color);
+}

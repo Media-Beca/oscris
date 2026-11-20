@@ -1,0 +1,7 @@
+<button type="button" class="badge bg-primary me-1 mb-1 border-0 oscris-shared-filter" (click)="remove()"
+        [attr.aria-label]="'oscris.search.shared.remove' | translate: { name: shared.withName }">
+  <span class="d-flex">
+    <span class="flex-grow-1 text-start">{{ 'oscris.search.shared.label' | translate }}: {{ shared.withName }}</span>
+    <span class="ps-1" aria-hidden="true">×</span>
+  </span>
+</button>

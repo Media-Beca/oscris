@@ -1,0 +1,94 @@
+// Dimensions, Altmetric y PlumX en una sola fila horizontal. Cada script inserta su widget dentro de estos elementos y,
+// si el documento no tiene datos en ese servicio, lo oculta: los vacíos/ocultos no se muestran (display: none), así que no
+// ocupan sitio ni dejan hueco, y si ninguno se ve la fila desaparece. Cada widget visible aporta su margen inferior.
+// Se reducen con `zoom` porque su tamaño lo fija el script del tercero; en pantallas estrechas se reducen un poco más
+// y, si aun así no caben, pasan a la línea siguiente.
+.oscris-metrics-widgets {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0 1rem;
+
+  > * {
+    flex: 0 0 auto;
+    margin-bottom: 1rem;
+    zoom: 0.8;
+  }
+
+  > :empty,
+  > .altmetric-hidden {
+    display: none;
+  }
+
+  // Línea divisoria entre los widgets y "Vistas"/"Descargas" (la pone el componente solo si algún widget se ve)
+  &.has-widgets {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+
+  @media (max-width: 575.98px) {
+    column-gap: 0.75rem;
+
+    > * {
+      zoom: 0.7;
+    }
+  }
+}
+
+.oscris-metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oscris-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--bs-border-color);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.oscris-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--bs-secondary);
+}
+
+.oscris-metric-icon {
+  &.views {
+    color: var(--bs-success);
+  }
+
+  &.downloads {
+    color: var(--bs-danger);
+  }
+}
+
+.oscris-metric-value {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.oscris-metrics-consent {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+  border-top: 1px solid var(--bs-border-color);
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+}

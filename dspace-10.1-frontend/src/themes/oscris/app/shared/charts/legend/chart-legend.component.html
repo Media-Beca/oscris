@@ -1,0 +1,8 @@
+<ul class="oscris-chart-legend" [attr.aria-label]="'oscris.chart.legend' | translate">
+  @for (item of items(); track item.labelKey) {
+    <li class="oscris-chart-legend-item">
+      <span class="oscris-chart-legend-swatch" [style.background-color]="item.color" aria-hidden="true"></span>
+      {{ item.labelKey | translate }}
+    </li>
+  }
+</ul>

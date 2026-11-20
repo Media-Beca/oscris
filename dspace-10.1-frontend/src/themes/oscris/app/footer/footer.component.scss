@@ -1,0 +1,45 @@
+:host {
+  footer.oscris-footer {
+    margin-top: auto;
+    padding: 3rem 0;
+    background-color: var(--ds-footer-bg);
+    border-top: var(--ds-footer-border);
+    z-index: var(--ds-footer-z-index);
+
+    .top-footer {
+      margin-bottom: 2rem;
+      background-color: var(--ds-top-footer-bg);
+    }
+
+    .oscris-footer-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--bs-body-color);
+    }
+
+    .oscris-footer-copyright,
+    .oscris-footer-powered {
+      font-size: 0.875rem;
+      color: var(--bs-secondary-color);
+    }
+
+    .oscris-footer-powered {
+      text-decoration: underline;
+    }
+
+    .oscris-footer-links {
+      font-size: 0.875rem;
+
+      a, .btn-link {
+        font-size: inherit;
+        color: var(--bs-secondary);
+        text-decoration: none;
+
+        &:hover, &:focus-visible {
+          color: var(--bs-primary);
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}

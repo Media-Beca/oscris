@@ -1,0 +1,13 @@
+<div ngbDropdown class="oscris-explore d-flex align-items-center h-100" placement="bottom-start">
+  <button type="button" id="oscris-explore-toggle" class="oscris-explore-toggle" role="menuitem" aria-haspopup="menu" ngbDropdownToggle>
+    {{ 'oscris.explore.title' | translate }}
+  </button>
+  <div ngbDropdownMenu class="oscris-explore-menu" role="menu" aria-labelledby="oscris-explore-toggle">
+    @for (link of links; track link.labelKey) {
+      <a ngbDropdownItem class="oscris-explore-item" role="menuitem" [routerLink]="link.route" [queryParams]="queryParams(link)">
+        <span class="fas {{ link.icon }} fa-fw" aria-hidden="true"></span>
+        {{ link.labelKey | translate }}
+      </a>
+    }
+  </div>
+</div>

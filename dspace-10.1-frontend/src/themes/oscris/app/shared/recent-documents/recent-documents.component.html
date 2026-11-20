@@ -1,0 +1,24 @@
+<section class="oscris-recent" aria-labelledby="oscris-recent-title">
+  <h2 id="oscris-recent-title" class="oscris-section-heading large">
+    {{ 'oscris.home.recent' | translate }}
+  </h2>
+
+  @let documents = documents$ | async;
+  @if (documents === null) {
+    <p class="oscris-recent-message">{{ 'loading.default' | translate }}</p>
+  } @else if (!documents.length) {
+    <p class="oscris-recent-message">{{ 'oscris.related-list.empty' | translate }}</p>
+  } @else {
+    <div class="oscris-recent-list">
+      @for (document of documents; track document.uuid) {
+        <ds-oscris-document-card [item]="asItem(document)"></ds-oscris-document-card>
+      }
+    </div>
+    <div class="oscris-recent-footer">
+      <a class="btn btn-outline-secondary" routerLink="/search" [queryParams]="{ configuration: 'publication' }">
+        {{ 'oscris.related-list.view-all' | translate }}
+        <span class="fas fa-arrow-right ms-2" aria-hidden="true"></span>
+      </a>
+    </div>
+  }
+</section>

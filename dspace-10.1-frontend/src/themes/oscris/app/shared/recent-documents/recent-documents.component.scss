@@ -1,0 +1,17 @@
+.oscris-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.oscris-recent-message {
+  margin: 0;
+  padding: 1rem 0;
+  color: var(--bs-secondary-color);
+}
+
+.oscris-recent-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}

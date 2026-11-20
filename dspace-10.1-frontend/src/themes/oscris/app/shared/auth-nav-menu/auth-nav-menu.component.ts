@@ -1,0 +1,34 @@
+import { AsyncPipe } from '@angular/common';
+import { Component } from '@angular/core';
+import {
+  RouterLink,
+  RouterLinkActive,
+} from '@angular/router';
+import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
+import { ThemedUserMenuComponent } from 'src/app/shared/auth-nav-menu/user-menu/themed-user-menu.component';
+
+import {
+  fadeInOut,
+  fadeOut,
+} from '../../../../../app/shared/animations/fade';
+import { AuthNavMenuComponent as BaseComponent } from '../../../../../app/shared/auth-nav-menu/auth-nav-menu.component';
+import { BrowserOnlyPipe } from '../../../../../app/shared/utils/browser-only.pipe';
+
+@Component({
+  selector: 'ds-themed-auth-nav-menu',
+  templateUrl: './auth-nav-menu.component.html',
+  styleUrls: ['./auth-nav-menu.component.scss'],
+  animations: [fadeInOut, fadeOut],
+  imports: [
+    AsyncPipe,
+    BrowserOnlyPipe,
+    NgbDropdownModule,
+    RouterLink,
+    RouterLinkActive,
+    ThemedUserMenuComponent,
+    TranslateModule,
+  ],
+})
+export class AuthNavMenuComponent extends BaseComponent {
+}

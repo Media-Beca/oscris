@@ -1,0 +1,189 @@
+<div class="oscris-dashboard container py-4">
+  <header class="oscris-dashboard-header">
+    <div>
+      <h1 class="oscris-dashboard-title">{{ 'oscris.admin.title' | translate }}</h1>
+      <p class="oscris-dashboard-subtitle">{{ 'oscris.admin.subtitle' | translate }}</p>
+    </div>
+    <div ngbDropdown placement="bottom-end" class="oscris-dashboard-export-menu">
+      <button type="button" class="oscris-dashboard-export" id="oscris-admin-export" ngbDropdownToggle>
+        <span class="fas fa-download" aria-hidden="true"></span>
+        {{ 'oscris.admin.export' | translate }}
+      </button>
+      <div ngbDropdownMenu aria-labelledby="oscris-admin-export">
+        <button type="button" ngbDropdownItem (click)="exportCsv()">
+          <span class="fas fa-fw fa-table me-2" aria-hidden="true"></span>{{ 'oscris.admin.export.csv' | translate }}
+        </button>
+        <button type="button" ngbDropdownItem [dsBtnDisabled]="!hasCharts()" (click)="exportImage()">
+          <span class="fas fa-fw fa-image me-2" aria-hidden="true"></span>{{ 'oscris.admin.export.jpg' | translate }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="oscris-dashboard-bar">
+    <div class="oscris-dashboard-tabs" role="tablist" [attr.aria-label]="'oscris.admin.tabs' | translate">
+      @for (item of tabs; track item) {
+        <button type="button" role="tab" class="oscris-dashboard-tab"
+                [id]="'oscris-admin-tab-' + item" [attr.aria-controls]="'oscris-admin-panel'"
+                [attr.aria-selected]="tab() === item" [class.active]="tab() === item"
+                (click)="tab.set(item)">
+          {{ 'oscris.admin.tab.' + item | translate }}
+        </button>
+      }
+    </div>
+
+    <div class="oscris-dashboard-filter">
+      <span class="fas fa-filter" aria-hidden="true"></span>
+      <label for="oscris-admin-period">{{ 'oscris.admin.period' | translate }}</label>
+      <select id="oscris-admin-period" class="form-select form-select-sm"
+              (change)="setPeriod($any($event.target).value)">
+        @for (months of periods; track months) {
+          <option [value]="months" [selected]="!hasRange() && period() === months">
+            {{ (months === 0 ? 'oscris.admin.period.all' : 'oscris.admin.period.months') | translate: { count: months } }}
+          </option>
+        }
+        @if (hasRange()) {
+          <option value="custom" selected disabled>{{ 'oscris.admin.period.custom' | translate }}</option>
+        }
+      </select>
+
+      <label for="oscris-admin-from">{{ 'oscris.admin.filter.from' | translate }}</label>
+      <input id="oscris-admin-from" type="date" class="form-control form-control-sm"
+             [value]="from()" [attr.max]="to() || null" [attr.aria-invalid]="rangeInvalid()"
+             aria-describedby="oscris-admin-range-help"
+             (change)="from.set($any($event.target).value)">
+      <label for="oscris-admin-to">{{ 'oscris.admin.filter.to' | translate }}</label>
+      <input id="oscris-admin-to" type="date" class="form-control form-control-sm"
+             [value]="to()" [attr.min]="from() || null" [attr.aria-invalid]="rangeInvalid()"
+             aria-describedby="oscris-admin-range-help"
+             (change)="to.set($any($event.target).value)">
+      @if (from() || to()) {
+        <button type="button" class="oscris-dashboard-clear" (click)="clearRange()">
+          <span class="fas fa-xmark" aria-hidden="true"></span>
+          {{ 'oscris.admin.filter.clear' | translate }}
+        </button>
+      }
+    </div>
+    <p id="oscris-admin-range-help" class="oscris-dashboard-range-help" [class.invalid]="rangeInvalid()"
+       [attr.role]="rangeInvalid() ? 'alert' : null">
+      {{ (rangeInvalid() ? 'oscris.admin.filter.invalid' : 'oscris.admin.filter.help') | translate }}
+    </p>
+  </div>
+
+  <div id="oscris-admin-panel" role="tabpanel" [attr.aria-labelledby]="'oscris-admin-tab-' + tab()">
+    <section class="row g-3 oscris-dashboard-cards" [attr.aria-label]="'oscris.admin.cards' | translate">
+      @for (card of cards(); track card.id) {
+        <div class="col-6 col-lg-3">
+          <div class="oscris-dashboard-card" [style.--card-color]="'var(--oscris-color-' + card.color + ')'">
+            <div class="oscris-dashboard-card-title">{{ 'oscris.admin.card.' + card.id + '.title' | translate }}</div>
+            <div class="oscris-dashboard-card-value">
+              @if (card.value === null) {
+                <span class="oscris-dashboard-placeholder">&ndash;</span>
+              } @else if (card.percent) {
+                {{ card.value > 0 ? '+' : '' }}{{ card.value | number: '1.0-1' }}%
+              } @else {
+                {{ card.value | number }}
+              }
+            </div>
+            <div class="oscris-dashboard-card-note">
+              <span class="fas {{ card.icon }}" aria-hidden="true"></span>
+              {{ (card.noteKey ?? 'oscris.admin.card.' + card.id + '.note') | translate }}
+            </div>
+          </div>
+        </div>
+      }
+    </section>
+
+    <div class="row g-4 mt-1">
+      @switch (tab()) {
+        @case ('visits') {
+          <div class="col-12">
+            <ng-container *ngTemplateOutlet="visitsPanel"></ng-container>
+          </div>
+          <div class="col-12 col-xl-6">
+            <section class="oscris-dashboard-panel" aria-labelledby="oscris-admin-countries">
+              <h2 id="oscris-admin-countries" class="oscris-dashboard-panel-title">{{ 'oscris.admin.chart.countries' | translate }}</h2>
+              @let countries = countriesChart();
+              @if (!countries) {
+                <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+              } @else if (countries.empty) {
+                <p class="oscris-chart-message">{{ 'oscris.admin.chart.empty-location' | translate }}</p>
+              } @else {
+                <ds-oscris-bar-chart [model]="countries" [description]="'oscris.admin.chart.countries' | translate" legend="oscris.admin.visits"></ds-oscris-bar-chart>
+              }
+            </section>
+          </div>
+          <div class="col-12 col-xl-6">
+            <section class="oscris-dashboard-panel" aria-labelledby="oscris-admin-cities">
+              <h2 id="oscris-admin-cities" class="oscris-dashboard-panel-title">{{ 'oscris.admin.chart.cities' | translate }}</h2>
+              @let cities = citiesChart();
+              @if (!cities) {
+                <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+              } @else if (cities.empty) {
+                <p class="oscris-chart-message">{{ 'oscris.admin.chart.empty-location' | translate }}</p>
+              } @else {
+                <ds-oscris-bar-chart [model]="cities" [description]="'oscris.admin.chart.cities' | translate" legend="oscris.admin.visits"></ds-oscris-bar-chart>
+              }
+            </section>
+          </div>
+        }
+        @case ('content') {
+          <div class="col-12 col-xl-6">
+            <section class="oscris-dashboard-panel" aria-labelledby="oscris-admin-subjects">
+              <h2 id="oscris-admin-subjects" class="oscris-dashboard-panel-title">{{ 'oscris.admin.chart.subjects' | translate }}</h2>
+              @let subjects = subjectsChart();
+              @if (!subjects) {
+                <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+              } @else if (subjects.empty) {
+                <p class="oscris-chart-message">{{ 'oscris.chart.empty' | translate }}</p>
+              } @else {
+                <ds-oscris-bar-chart [model]="subjects" [description]="'oscris.admin.chart.subjects' | translate" legend="oscris.chart.documents"></ds-oscris-bar-chart>
+              }
+            </section>
+          </div>
+          <div class="col-12 col-xl-6">
+            <ng-container *ngTemplateOutlet="documentsPanel"></ng-container>
+          </div>
+        }
+        @default {
+          <div class="col-12 col-xl-6">
+            <ng-container *ngTemplateOutlet="visitsPanel"></ng-container>
+          </div>
+          <div class="col-12 col-xl-6">
+            <ng-container *ngTemplateOutlet="documentsPanel"></ng-container>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #visitsPanel>
+  <section class="oscris-dashboard-panel" aria-labelledby="oscris-admin-visits">
+    <h2 id="oscris-admin-visits" class="oscris-dashboard-panel-title">{{ 'oscris.admin.chart.visits' | translate }}</h2>
+    @let visits = visitsChart();
+    @if (!visits) {
+      <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+    } @else if (visits.empty) {
+      <p class="oscris-chart-message">{{ 'oscris.admin.chart.empty-visits' | translate }}</p>
+    } @else {
+      <ds-oscris-column-chart [model]="visits" [description]="'oscris.admin.chart.visits' | translate"
+                              valueKey="oscris.admin.visits" legend="oscris.admin.visits"></ds-oscris-column-chart>
+    }
+  </section>
+</ng-template>
+
+<ng-template #documentsPanel>
+  <section class="oscris-dashboard-panel" aria-labelledby="oscris-admin-documents">
+    <h2 id="oscris-admin-documents" class="oscris-dashboard-panel-title">{{ 'oscris.admin.chart.documents' | translate }}</h2>
+    @let documents = documentsChart();
+    @if (!documents) {
+      <p class="oscris-chart-message">{{ 'loading.default' | translate }}</p>
+    } @else if (documents.empty) {
+      <p class="oscris-chart-message">{{ 'oscris.chart.empty' | translate }}</p>
+    } @else {
+      <ds-oscris-area-chart [model]="documents" [description]="'oscris.admin.chart.documents' | translate"
+                            valueKey="oscris.chart.documents" legend="oscris.chart.documents" gradientId="oscris-admin-gradient"></ds-oscris-area-chart>
+    }
+  </section>
+</ng-template>

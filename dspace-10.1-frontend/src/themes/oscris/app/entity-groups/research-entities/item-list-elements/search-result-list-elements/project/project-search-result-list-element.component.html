@@ -1,0 +1,33 @@
+<article class="oscris-result oscris-result-project">
+  @if (showLabel) {
+    <div class="oscris-result-meta">
+      <ds-badges [object]="dso" [context]="context"></ds-badges>
+    </div>
+  }
+
+  <h2 class="oscris-result-title">
+    <a [routerLink]="[itemPageRoute]" class="dont-break-out stretched-link" [dsMetadata]="dsoTitle"></a>
+  </h2>
+
+  @if (investigator || programme) {
+    <p class="oscris-result-byline">
+      <span class="fas fa-user" aria-hidden="true"></span>
+      <span>
+        {{ investigator }}
+        @if (investigator && programme) {
+          <span class="oscris-dot">•</span>
+        }
+        <span class="oscris-result-muted">{{ programme }}</span>
+      </span>
+    </p>
+  }
+
+  <div class="oscris-result-footer">
+    <span class="d-flex flex-wrap gap-2">
+      @for (subject of subjects; track subject) {
+        <span class="oscris-tag small">{{ subject }}</span>
+      }
+    </span>
+    <span class="oscris-result-more">View Details <span class="fas fa-chevron-right" aria-hidden="true"></span></span>
+  </div>
+</article>

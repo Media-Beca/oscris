@@ -1,0 +1,53 @@
+@let isAuthenticated = (isAuthenticated$ | async);
+@if ((isMobile$ | async) !== true) {
+  <div class="navbar-nav me-auto" data-test="auth-nav">
+    @let showAuth = (showAuth$ | async);
+    @if (isAuthenticated !== true && showAuth) {
+      <!-- Botón "Login" del diseño: lleva a la página de acceso en lugar de abrir un desplegable con el formulario -->
+      <div class="nav-item d-flex align-items-center">
+        <a class="btn btn-primary oscris-login-button" routerLink="/login" role="button" tabindex="0"
+           [attr.aria-label]="'nav.login' | translate" [attr.data-test]="'login-menu' | dsBrowserOnly">
+          {{ 'nav.login' | translate }}
+        </a>
+      </div>
+    }
+    @if (isAuthenticated && showAuth) {
+      <div class="nav-item">
+        <div ngbDropdown #loggedInDrop="ngbDropdown" display="dynamic" placement="bottom-right" class="d-inline-block" @fadeInOut>
+          <button
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'nav.user-profile-menu-and-logout' | translate"
+            aria-controls="user-menu-dropdown"
+            (click)="$event.preventDefault()" [title]="'nav.user-profile-menu-and-logout' | translate"
+            class="dropdownLogout btn btn-link px-0"
+            [attr.data-test]="'user-menu' | dsBrowserOnly"
+            ngbDropdownToggle>
+            <i class="fas fa-user-circle fa-lg fa-fw"></i>
+          </button>
+          <div id="logoutDropdownMenu" ngbDropdownMenu>
+            <ds-user-menu [inExpandableNavbar]="false" (changedRoute)="loggedInDrop.close()"></ds-user-menu>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <div data-test="auth-nav">
+    @if (isAuthenticated === true) {
+      <a [attr.aria-label]="'nav.logout' |translate" [title]="'nav.logout' | translate" routerLink="/logout" routerLinkActive="active" class="logoutLink px-0" role="link" tabindex="0">
+        <i class="fas fa-sign-out-alt fa-lg fa-fw"></i>
+        <span class="sr-only">(current)</span>
+      </a>
+    } @else {
+      <!-- Móvil: solo el icono (en tablet y escritorio es el botón teal) -->
+      <a routerLink="/login" routerLinkActive="active" class="loginLink px-0" role="link" tabindex="0"
+         [attr.aria-label]="'nav.login' | translate" [title]="'nav.login' | translate">
+        <i class="fas fa-user fa-lg fa-fw" aria-hidden="true"></i>
+        <span class="sr-only">(current)</span>
+      </a>
+    }
+  </div>
+}
+
+<!-- Do not use ul/li in this menu as it breaks e2e accessibility tests -->

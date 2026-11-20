@@ -1,0 +1,34 @@
+@let chart = model();
+<div class="oscris-chart-canvas">
+  <svg class="oscris-chart-svg" [attr.viewBox]="'0 0 ' + chart.size.width + ' ' + chart.size.height"
+       role="img" [attr.aria-label]="description()">
+    @for (tick of chart.xTicks; track tick.position) {
+      <line class="grid-line" [attr.x1]="tick.position" [attr.x2]="tick.position"
+            [attr.y1]="chart.size.margin.top" [attr.y2]="chart.size.height - chart.size.margin.bottom"></line>
+      <text class="axis-label" text-anchor="middle" [attr.x]="tick.position" [attr.y]="chart.size.height - chart.size.margin.bottom + 16">{{ tick.label }}</text>
+    }
+    @for (bar of chart.bars; track bar.label) {
+      <g>
+        <title>{{ bar.label }}: {{ bar.count }}</title>
+        <text class="axis-label" text-anchor="end" [attr.x]="chart.size.margin.left - 8"
+              [attr.y]="bar.y + chart.barHeight / 2" dy="0.32em">{{ bar.shortLabel }}</text>
+        <rect class="bar" [attr.x]="chart.size.margin.left" [attr.y]="bar.y"
+              [attr.width]="bar.width" [attr.height]="chart.barHeight" rx="4"></rect>
+        <text class="bar-value" [attr.x]="chart.size.margin.left + bar.width + 6"
+              [attr.y]="bar.y + chart.barHeight / 2" dy="0.32em">{{ bar.count }}</text>
+      </g>
+    }
+  </svg>
+
+  <table class="visually-hidden">
+    <caption>{{ description() }}</caption>
+    <tbody>
+      @for (bar of chart.bars; track bar.label) {
+        <tr><th scope="row">{{ bar.label }}</th><td>{{ bar.count }}</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (legend()) {
+  <ds-oscris-chart-legend [items]="legendItems()"></ds-oscris-chart-legend>
+}

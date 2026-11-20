@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Relleno de foto de perfil del tema OSCRIS: silueta cuadrada y sin fondo, para que quepa entera en el círculo del avatar
+     sin recortarse. El fondo lo pone el propio avatar (se adapta al modo claro y oscuro). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" focusable="false" aria-hidden="true">
+  <g fill="#64748b" fill-opacity="0.75">
+    <circle cx="100" cy="78" r="34"/>
+    <path d="M26 200c0-42 33-70 74-70s74 28 74 70z"/>
+  </g>
+</svg>

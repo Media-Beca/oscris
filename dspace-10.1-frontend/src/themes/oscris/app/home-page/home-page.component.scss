@@ -1,0 +1,56 @@
+// El mapa se sale del contenedor para ocupar de lado a lado de la pantalla (100vw incluye la barra de desplazamiento, que
+// de otro modo desbordaría unos píxeles)
+:host {
+  display: block;
+  overflow-x: clip;
+}
+
+.oscris-home {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+// Bajo el mapa (a todo el ancho): la columna lateral (gráfico de tendencia e instituciones) tiene un ancho fijo, el de la
+// tarjeta del gráfico (25,3 rem), y los documentos recientes ocupan todo el resto
+.oscris-home-main {
+  @include media-breakpoint-up(lg) {
+    > .oscris-home-content {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+
+    > .oscris-home-aside {
+      flex: 0 0 auto;
+      width: calc(25.3rem + var(--bs-gutter-x));
+    }
+  }
+}
+
+.oscris-hero {
+  // Elemento flex con márgenes automáticos: sin width ni min-width toma el ancho mínimo de su contenido (el input) y
+  // en el móvil se sale de la pantalla
+  width: 100%;
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.oscris-hero-title {
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+
+  @include media-breakpoint-down(sm) {
+    margin-bottom: 1.5rem;
+    font-size: 1.875rem;
+  }
+
+  @include media-breakpoint-up(md) {
+    font-size: 3rem;
+  }
+}

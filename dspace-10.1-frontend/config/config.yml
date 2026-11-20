@@ -1,0 +1,31 @@
+# Configuración local de desarrollo de OSCRIS.
+# Backend: stack Docker del proyecto "oscris" (ver ../../docker/docker-compose.oscris.yml).
+ui:
+  ssl: false
+  host: localhost
+  port: 4000
+  nameSpace: /
+
+rest:
+  ssl: false
+  host: localhost
+  port: 8080
+  nameSpace: /server
+
+themes:
+  # Tema OSCRIS: aplica a todas las rutas y hereda de 'dspace' los componentes que no sobrescribe.
+  - name: oscris
+    extends: dspace
+    headTags:
+    - tagName: link
+      attributes:
+        rel: icon
+        href: assets/dspace/images/favicons/favicon.ico
+        sizes: any
+    - tagName: link
+      attributes:
+        rel: icon
+        href: assets/dspace/images/favicons/favicon.svg
+        type: image/svg+xml
+  # Tema base, necesario como ancestro de 'oscris'
+  - name: dspace

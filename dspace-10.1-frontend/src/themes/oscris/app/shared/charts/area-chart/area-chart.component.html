@@ -1,0 +1,57 @@
+@let chart = model();
+<div class="oscris-chart-canvas" (mouseleave)="hovered.set(null)">
+  <svg class="oscris-chart-svg" [attr.viewBox]="'0 0 ' + chart.size.width + ' ' + chart.size.height"
+       role="img" [attr.aria-label]="description()">
+    <defs>
+      <linearGradient [attr.id]="gradientId()" x1="0" y1="0" x2="0" y2="1">
+        <stop class="gradient-start" offset="5%"></stop>
+        <stop class="gradient-end" offset="95%"></stop>
+      </linearGradient>
+    </defs>
+
+    @for (tick of chart.yTicks; track tick.position) {
+      <line class="grid-line" [attr.x1]="chart.size.margin.left" [attr.x2]="chart.size.width - chart.size.margin.right"
+            [attr.y1]="tick.position" [attr.y2]="tick.position"></line>
+      <text class="axis-label" text-anchor="end" [attr.x]="chart.size.margin.left - 8" [attr.y]="tick.position" dy="0.32em">{{ tick.label }}</text>
+    }
+    @for (tick of chart.xTicks; track tick.position) {
+      <text class="axis-label" text-anchor="middle" [attr.x]="tick.position" [attr.y]="chart.size.height - chart.size.margin.bottom + 18">{{ tick.label }}</text>
+    }
+
+    <path class="area" [attr.d]="chart.areaPath" [attr.fill]="'url(#' + gradientId() + ')'"></path>
+    <path class="line" [attr.d]="chart.linePath"></path>
+
+    @for (point of chart.points; track point.year; let i = $index) {
+      @if (hovered() === i) {
+        <line class="cursor-line" [attr.x1]="point.x" [attr.x2]="point.x"
+              [attr.y1]="chart.size.margin.top" [attr.y2]="chart.size.height - chart.size.margin.bottom"></line>
+        <circle class="point" [attr.cx]="point.x" [attr.cy]="point.y" r="4"></circle>
+      }
+      <rect class="hover-band" [attr.x]="point.x - chart.bandWidth / 2" [attr.width]="chart.bandWidth"
+            [attr.y]="chart.size.margin.top" [attr.height]="chart.size.height - chart.size.margin.top - chart.size.margin.bottom"
+            (mouseenter)="hovered.set(i)"></rect>
+    }
+  </svg>
+
+  @let index = hovered();
+  @if (index !== null) {
+    @let active = chart.points[index];
+    <div class="oscris-chart-tooltip" role="presentation"
+         [style.left.%]="percent(active.x, chart.size.width)" [style.top.%]="percent(active.y, chart.size.height)">
+      <strong>{{ active.year }}</strong>
+      <span>{{ valueKey() | translate }}: <strong>{{ active.count }}</strong></span>
+    </div>
+  }
+
+  <table class="visually-hidden">
+    <caption>{{ description() }}</caption>
+    <tbody>
+      @for (point of chart.points; track point.year) {
+        <tr><th scope="row">{{ point.year }}</th><td>{{ point.count }}</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (legend()) {
+  <ds-oscris-chart-legend [items]="legendItems()"></ds-oscris-chart-legend>
+}

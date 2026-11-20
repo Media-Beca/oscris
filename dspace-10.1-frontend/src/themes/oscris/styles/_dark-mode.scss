@@ -1,0 +1,235 @@
+// Modo oscuro del tema OSCRIS (paleta slate de Tailwind sobre el teal de la marca).
+//
+// Bootstrap 5.3 ya trae `[data-bs-theme=dark]`, pero con sus grises; aquí se sustituyen por la paleta del tema y se
+// añaden las variables --ds-* de DSpace y las propias del tema (--oscris-*).
+//
+// Se activa solo con el atributo `data-bs-theme="dark"` en <html>, que pone OscrisThemeModeService (botón del header).
+// No sigue la preferencia del sistema operativo: sin atributo (SSR, o antes de que Angular arranque) el tema es el claro.
+//
+// Paleta: 50 #f8fafc | 100 #f1f5f9 | 200 #e2e8f0 | 300 #cbd5e1 | 400 #94a3b8 | 500 #64748b | 600 #475569
+//         700 #334155 | 800 #1e293b | 900 #0f172a | 950 #020617      teal-300 #5eead4 | teal-200 #99f6e4
+
+@mixin oscris-dark-tokens {
+  color-scheme: dark;
+
+  // Superficies de tarjetas y paneles (en claro son blancas sobre el fondo de página)
+  --oscris-surface: #1e293b;
+  --oscris-edge-shadow: rgba(94, 234, 212, 0.28);
+  --oscris-color-documents-text: #fb923c;
+  --oscris-dot-color: #334155;
+
+  // Bootstrap
+  --bs-body-color: #e2e8f0;
+  --bs-body-color-rgb: 226, 232, 240;
+  --bs-body-bg: #0f172a;
+  --bs-body-bg-rgb: 15, 23, 42;
+  --bs-emphasis-color: #fff;
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: rgba(226, 232, 240, 0.75);
+  --bs-secondary-color-rgb: 226, 232, 240;
+  --bs-secondary-bg: #1e293b;
+  --bs-secondary-bg-rgb: 30, 41, 59;
+  --bs-tertiary-color: rgba(226, 232, 240, 0.5);
+  --bs-tertiary-color-rgb: 226, 232, 240;
+  --bs-tertiary-bg: #172033;
+  --bs-tertiary-bg-rgb: 23, 32, 51;
+  --bs-border-color: #334155;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.15);
+  --bs-heading-color: inherit;
+
+  // Enlaces: teal claro, para llegar a AA sobre el fondo oscuro
+  --bs-link-color: #5eead4;
+  --bs-link-color-rgb: 94, 234, 212;
+  --bs-link-hover-color: #99f6e4;
+  --bs-link-hover-color-rgb: 153, 246, 228;
+
+  // "light" y "secondary" se usan como fondo y texto suaves en todo el tema
+  --bs-light: #1e293b;
+  --bs-light-rgb: 30, 41, 59;
+  --bs-secondary: #94a3b8;
+  --bs-secondary-rgb: 148, 163, 184;
+
+  // Fondos, bordes y textos suaves (alertas, badges, chips)
+  --bs-primary-text-emphasis: #5eead4;
+  --bs-primary-bg-subtle: #0b3b39;
+  --bs-primary-border-subtle: #0b6b66;
+  --bs-secondary-text-emphasis: #cbd5e1;
+  --bs-secondary-bg-subtle: #1e293b;
+  --bs-secondary-border-subtle: #334155;
+  --bs-success-text-emphasis: #6ee7b7;
+  --bs-success-bg-subtle: #052e22;
+  --bs-success-border-subtle: #065f46;
+  --bs-info-text-emphasis: #a5b9dc;
+  --bs-info-bg-subtle: #172338;
+  --bs-info-border-subtle: #34496d;
+  --bs-warning-text-emphasis: #fdba74;
+  --bs-warning-bg-subtle: #381c07;
+  --bs-warning-border-subtle: #9a4a0b;
+  --bs-danger-text-emphasis: #fda4af;
+  --bs-danger-bg-subtle: #3d0b17;
+  --bs-danger-border-subtle: #9f1239;
+
+  // Variables de Bootstrap que DSpace fija en :root con valores de Sass
+  --bs-card-border-color: #334155;
+  --bs-table-accent-bg: transparent;
+  --bs-dropdown-link-hover-bg: #334155;
+  --bs-dropdown-link-hover-color: #fff;
+  --bs-input-border-color: #475569;
+
+  // Escala de grises de Bootstrap invertida: muchos componentes de DSpace (edición de metadatos, adjuntos, cargas)
+  // usan --bs-gray-* como fondo o borde "suave", que en oscuro tiene que ser oscuro
+  --bs-white: #1e293b;
+  --bs-gray-100: #1e293b;
+  --bs-gray-200: #273449;
+  --bs-gray-300: #334155;
+  --bs-gray-400: #475569;
+  --bs-gray-500: #64748b;
+  --bs-gray-600: #94a3b8;
+  --bs-gray-700: #cbd5e1;
+  --bs-gray-800: #e2e8f0;
+  --bs-gray-900: #f1f5f9;
+
+  // DSpace: header, navbar y pie
+  --ds-header-bg: #0f172a;
+  --ds-header-icon-color: #cbd5e1;
+  --ds-header-icon-color-hover: #5eead4;
+  --ds-header-navbar-border-bottom-color: #334155;
+  --ds-navbar-bg: #0f172a;
+  --ds-expandable-navbar-bg: #0f172a;
+  --ds-expandable-navbar-border-top-color: #0f172a;
+  --ds-navbar-link-color: #cbd5e1;
+  --ds-navbar-link-color-hover: #5eead4;
+  --ds-expandable-navbar-link-color: #cbd5e1;
+  --ds-expandable-navbar-link-color-hover: #5eead4;
+  --ds-user-menu-bg: #1e293b;
+  --ds-user-menu-dropdown-link-color: #cbd5e1;
+  --ds-user-menu-dropdown-link-color-hover: #5eead4;
+  --ds-footer-bg: #020617;
+  --ds-top-footer-bg: #020617;
+  --ds-footer-border: 1px solid #1e293b;
+
+  // DSpace: migas de pan, portada, miniaturas, selectores y notificaciones
+  --ds-breadcrumb-bg: #1e293b;
+  --ds-breadcrumb-link-color: #5eead4;
+  --ds-breadcrumb-link-active-color: #99f6e4;
+  --ds-home-news-background-color: #1e293b;
+  --ds-thumbnail-placeholder-background: #1e293b;
+  --ds-thumbnail-placeholder-border: 1px solid #334155;
+  --ds-thumbnail-placeholder-color: #94a3b8;
+  --ds-dso-selector-current-background-color: #1e293b;
+  --ds-dso-selector-current-background-hover-color: #334155;
+  --ds-primary-bg: var(--bs-primary-bg-subtle);
+  --ds-secondary-bg: var(--bs-secondary-bg-subtle);
+  --ds-success-bg: var(--bs-success-bg-subtle);
+  --ds-info-bg: var(--bs-info-bg-subtle);
+  --ds-warning-bg: var(--bs-warning-bg-subtle);
+  --ds-danger-bg: var(--bs-danger-bg-subtle);
+
+  // Componentes de Bootstrap cuyos colores salen de Sass (fijos) y no de variables del modo de color
+  .bg-white {
+    background-color: var(--oscris-surface) !important;
+  }
+
+  // Fondos blancos fijos en estilos de DSpace
+  .ds-value-row:not(.ds-warning):not(.ds-danger):not(.ds-success),
+  .white-background,
+  .tree-input[readonly] {
+    background-color: var(--oscris-surface);
+  }
+
+  // Envío de documentos: barra superior fija (con "Collection" y la zona de arrastre) y capa al arrastrar ficheros
+  .submission-form-header {
+    background-color: rgba(15, 23, 42, 0.97);
+  }
+
+  .ds-document-drop-zone-inner {
+    background-color: rgba(15, 23, 42, 0.8);
+  }
+
+  // Control deslizante del filtro de fechas (noUiSlider)
+  .noUi-target {
+    background: #334155;
+    border-color: #475569;
+    box-shadow: none;
+  }
+
+  .noUi-handle {
+    background: #e2e8f0;
+    border-color: #475569;
+    box-shadow: none;
+  }
+
+  .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+  }
+
+  // DSpace fija el texto de las alertas de éxito y de error (y con ellas el de las notificaciones) con un verde y un rojo
+  // oscuros de Sass, pensados para fondo claro: sobre el fondo suave oscuro no se leen
+  .alert-success {
+    color: var(--bs-success-text-emphasis);
+  }
+
+  .alert-danger {
+    color: var(--bs-danger-text-emphasis);
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: #cbd5e1;
+    --bs-btn-border-color: #475569;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #334155;
+    --bs-btn-hover-border-color: #475569;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #334155;
+    --bs-btn-active-border-color: #475569;
+    --bs-btn-disabled-color: #64748b;
+    --bs-btn-disabled-border-color: #334155;
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: #5eead4;
+    --bs-btn-border-color: #0b6b66;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #059994;
+    --bs-btn-hover-border-color: #059994;
+    --bs-btn-disabled-color: #64748b;
+    --bs-btn-disabled-border-color: #334155;
+  }
+
+  .btn-light {
+    --bs-btn-color: #e2e8f0;
+    --bs-btn-bg: #1e293b;
+    --bs-btn-border-color: #334155;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #334155;
+    --bs-btn-hover-border-color: #475569;
+  }
+
+  .pagination {
+    --bs-pagination-bg: transparent;
+    --bs-pagination-color: #5eead4;
+    --bs-pagination-border-color: #334155;
+    --bs-pagination-hover-bg: #334155;
+    --bs-pagination-hover-color: #99f6e4;
+    --bs-pagination-hover-border-color: #475569;
+    --bs-pagination-focus-bg: #334155;
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-color: #64748b;
+    --bs-pagination-disabled-border-color: #334155;
+  }
+
+  // DSpace fija estas variables con colores claros de Sass en las clases .accordion y .table
+  .accordion {
+    --bs-accordion-btn-bg: var(--bs-light);
+  }
+
+  .table {
+    --bs-table-accent-bg: transparent;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.06);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.04);
+  }
+}
+
+:root[data-bs-theme="dark"] {
+  @include oscris-dark-tokens;
+}

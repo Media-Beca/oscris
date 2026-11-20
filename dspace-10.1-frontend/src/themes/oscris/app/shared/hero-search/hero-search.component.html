@@ -1,0 +1,42 @@
+<form class="oscris-hero-search" role="search" (submit)="$event.preventDefault(); search(query.value)">
+  <span class="fas fa-magnifying-glass oscris-hero-search-icon" aria-hidden="true"></span>
+  <input #query type="search" name="query" class="oscris-hero-search-input" autocomplete="off"
+         role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="oscris-suggest-list"
+         [attr.aria-expanded]="expanded()"
+         [attr.aria-activedescendant]="active() >= 0 ? 'oscris-suggest-' + active() : null"
+         [attr.aria-label]="'oscris.home.search.label' | translate"
+         [placeholder]="'oscris.home.search.placeholder' | translate"
+         (input)="onInput(query.value)" (focus)="open.set(true)" (keydown)="onKeydown($event)">
+  <button type="submit" class="oscris-hero-search-button" [attr.aria-label]="'oscris.home.search.submit' | translate">
+    <span class="fas fa-arrow-right" aria-hidden="true"></span>
+  </button>
+</form>
+
+@if (expanded()) {
+  <div class="oscris-suggest" id="oscris-suggest-list" role="listbox" [attr.aria-label]="'oscris.suggest.label' | translate">
+    @for (entry of entries(); track entry.group.type) {
+      <div class="oscris-suggest-group" [class]="'oscris-suggest-group ' + entry.group.type" role="group" [attr.aria-labelledby]="'oscris-suggest-group-' + entry.group.type">
+        <div class="oscris-suggest-heading" [id]="'oscris-suggest-group-' + entry.group.type">{{ entry.group.labelKey | translate }}</div>
+        @for (item of entry.group.items; track item.route; let i = $index) {
+          <!-- mousedown no quita el foco del campo: se puede seguir escribiendo después de pasar el cursor por las sugerencias -->
+          <div class="oscris-suggest-option" role="option" [id]="'oscris-suggest-' + (entry.offset + i)"
+               [class.active]="active() === entry.offset + i" [attr.aria-selected]="active() === entry.offset + i"
+               (mousedown)="$event.preventDefault()" (click)="select(item)" (mouseenter)="active.set(entry.offset + i)">
+            <span class="fas oscris-suggest-icon" [class]="icons[item.type]" aria-hidden="true"></span>
+            <span class="oscris-suggest-label">{{ item.label }}</span>
+            @if (item.detail) {
+              <span class="oscris-suggest-detail">{{ item.detail }}</span>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+}
+
+<!-- Avisa a los lectores de pantalla de que hay sugerencias, sin quitar el foco del campo -->
+<div class="visually-hidden" aria-live="polite">
+  @if (expanded()) {
+    {{ 'oscris.suggest.count' | translate: { count: flat().length } }}
+  }
+</div>

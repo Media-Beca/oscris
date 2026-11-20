@@ -1,0 +1,38 @@
+:host {
+  #main-site-header {
+    min-height: var(--ds-header-height);
+
+    @include media-breakpoint-up(md) {
+      height: var(--ds-header-height);
+    }
+
+    background-color: var(--ds-header-bg);
+
+    &-container {
+      min-height: var(--ds-header-height);
+    }
+  }
+
+  // Marca de texto del diseño original (text-xl font-bold text-teal)
+  a#header-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--bs-primary);
+    text-decoration: none;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: none;
+    }
+  }
+
+  button#navbar-toggler {
+    color: var(--ds-header-icon-color);
+
+    &:hover, &:focus {
+      color: var(--ds-header-icon-color-hover);
+    }
+  }
+
+}

@@ -1,0 +1,22 @@
+<section class="oscris-kpis row g-3" [attr.aria-label]="'oscris.kpi.label' | translate">
+  @for (card of cards; track card.id) {
+    <div class="col-6 col-lg">
+      <a class="oscris-kpi" [style.--kpi-color]="'var(--oscris-color-' + card.color + ')'"
+         [routerLink]="card.link" [queryParams]="card.queryParams">
+        <div class="d-flex justify-content-between align-items-start gap-1 mb-2">
+          <div class="oscris-kpi-title">{{ 'oscris.kpi.' + card.id + '.title' | translate }}</div>
+          <span class="fas {{ card.icon }} oscris-kpi-icon" aria-hidden="true"></span>
+        </div>
+        <div class="oscris-kpi-value">
+          @let count = card.count$ | async;
+          @if (count !== null && count !== undefined) {
+            <ds-oscris-count-up [value]="count"></ds-oscris-count-up>
+          } @else {
+            <span class="oscris-kpi-placeholder">&ndash;</span>
+          }
+        </div>
+        <div class="oscris-kpi-subtitle">{{ 'oscris.kpi.' + card.id + '.subtitle' | translate }}</div>
+      </a>
+    </div>
+  }
+</section>

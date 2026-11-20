@@ -1,0 +1,59 @@
+// Variables CSS propias del tema OSCRIS
+
+:root {
+
+  // Header de 64px (h-16 en el diseño original)
+  --ds-header-logo-height: 32px;
+  --ds-header-height: 64px;
+
+  @include media-breakpoint-down(sm) {
+    --ds-header-logo-height: 28px;
+    --ds-header-height: 64px;
+  }
+
+  --ds-banner-text-background: rgba(0, 0, 0, 0.58);
+  --ds-banner-background-gradient-width: 300px;
+
+  // Borde inferior fino (border-b border-slate-200)
+  --ds-header-navbar-border-bottom-height: 1px;
+
+  --ds-expandable-navbar-border-top-color: #{$white};
+  --ds-expandable-navbar-border-top-height: 0;
+  --ds-expandable-navbar-padding-top: 0;
+
+  --ds-item-page-img-field-default-inline-height: 24px;
+  --ds-item-page-img-field-ror-inline-height: var(--ds-item-page-img-field-default-inline-height);
+
+  // Footer claro (bg-slate-100 con borde superior), no el azul oscuro por defecto
+  --ds-footer-bg: #f1f5f9;
+  --ds-top-footer-bg: #f1f5f9;
+  --ds-footer-border: 1px solid #e2e8f0;
+
+  // Superficie de tarjetas y paneles (bg-white sobre el fondo slate-50 de la página) y puntos del fondo del login
+  --oscris-surface: #fff;
+  // Color de la sombra de los bordes del mapa (en oscuro es un resplandor teal: una sombra negra no se vería)
+  --oscris-edge-shadow: rgba(15, 23, 42, 0.1);
+  --oscris-dot-color: #cbd5e1;
+
+  // Barra lateral de administración: slate oscuro con acento teal (en vez del azul marino de DSpace).
+  // Es oscura también en modo claro, como en el diseño original.
+  --ds-admin-sidebar-bg: #0f172a;
+  --ds-admin-sidebar-active-bg: #1e293b;
+  --ds-admin-sidebar-header-bg: #020617;
+  --ds-admin-sidebar-link-color: #cbd5e1;
+  --ds-admin-sidebar-link-hover-color: #5eead4;
+  --ds-dark-scrollbar-bg: #1e293b;
+  --ds-dark-scrollbar-alt-bg: #334155;
+  --ds-dark-scrollbar-fg: #475569;
+
+  // Anchura máxima del contenido del diseño (max-w-[1440px])
+  --oscris-container-max-width: 1440px;
+
+  // Colores por entidad
+  --oscris-color-documents: #dd6102;
+  // Versión del naranja para texto (#dd6102 sobre blanco solo da 3,6:1)
+  --oscris-color-documents-text: #b84f00;
+  --oscris-color-institutions: #5978ab;
+  --oscris-color-researchers: #747780;
+  --oscris-color-groups: #059994;
+}

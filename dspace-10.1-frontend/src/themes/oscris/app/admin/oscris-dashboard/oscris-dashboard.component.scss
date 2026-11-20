@@ -1,0 +1,198 @@
+.oscris-dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.oscris-dashboard-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.oscris-dashboard-subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--bs-secondary-color);
+}
+
+.oscris-dashboard-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bs-link-color);
+  background: transparent;
+  border: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Pestañas y filtro de periodo, en una barra con el estilo de la barra de filtros de acciones del prototipo
+.oscris-dashboard-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--oscris-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.oscris-dashboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.oscris-dashboard-tab {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  background: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+  transition: color 0.15s, background-color 0.15s;
+
+  &:hover {
+    color: var(--bs-body-color);
+  }
+
+  &.active {
+    color: var(--bs-link-color);
+    background-color: var(--bs-primary-bg-subtle);
+  }
+}
+
+.oscris-dashboard-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+
+  label {
+    margin: 0;
+    font-weight: 600;
+    color: var(--bs-body-color);
+  }
+
+  .form-select,
+  .form-control {
+    width: auto;
+  }
+
+  // Un poco de separación entre el atajo de periodo y las fechas
+  label[for='oscris-admin-from'] {
+    margin-left: 0.5rem;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--bs-danger);
+  }
+}
+
+.oscris-dashboard-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--bs-link-color);
+  background: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+
+  &:hover {
+    background-color: var(--bs-primary-bg-subtle);
+  }
+}
+
+// Aviso bajo la barra: qué se filtra por mes y qué por año, o el error si las fechas están al revés
+.oscris-dashboard-range-help {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+
+  &.invalid {
+    font-weight: 600;
+    color: var(--bs-danger-text-emphasis);
+  }
+}
+
+// Tarjetas de indicador: fondo teñido con el color de la entidad
+.oscris-dashboard-card {
+  height: 100%;
+  padding: 1rem;
+  background-color: color-mix(in srgb, var(--card-color) 8%, var(--oscris-surface));
+  border: 1px solid color-mix(in srgb, var(--card-color) 25%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+}
+
+.oscris-dashboard-card-title {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+.oscris-dashboard-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--bs-emphasis-color);
+}
+
+.oscris-dashboard-placeholder {
+  color: var(--bs-secondary-color);
+}
+
+.oscris-dashboard-card-note {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+
+  .fas {
+    color: var(--card-color);
+  }
+}
+
+.oscris-dashboard-panel {
+  height: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+  background-color: var(--oscris-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.oscris-dashboard-panel-title {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.oscris-chart-message {
+  margin: 0;
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--bs-secondary-color);
+}

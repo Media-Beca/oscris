@@ -1,0 +1,245 @@
+{
+  // DSpace default: "All of DSpace"
+  "menu.section.browse_global": "Browse",
+
+  // DSpace default: "DSpace Angular :: "
+  "repository.title.prefix": "OCRIS :: ",
+
+  // Menú Explore (entradas por tipo de entidad)
+  "oscris.explore.title": "Explore",
+  "oscris.explore.documents": "Documents",
+  "oscris.explore.researchers": "Researchers",
+  "oscris.explore.projects": "Projects",
+  "oscris.explore.institutions": "Institutions",
+  "oscris.explore.communities": "Communities & Collections",
+
+  // Modo claro/oscuro
+  "oscris.theme.to-light": "Switch to light mode",
+  "oscris.theme.to-dark": "Switch to dark mode",
+
+  // Footer
+  "oscris.footer.copyright": "© {{year}} Open Caribbean Information System. All rights reserved.",
+  "oscris.footer.powered-by": "Powered by DSpace",
+  "oscris.footer.nav": "Footer links",
+
+  // Home
+  "oscris.home.title": "Discover Caribbean Scientific Output",
+  "oscris.home.search.label": "Search the repository",
+  "oscris.home.search.placeholder": "Search researchers, institutions, or data sets...",
+  "oscris.home.search.submit": "Search",
+  "oscris.suggest.label": "Search suggestions",
+  "oscris.suggest.documents": "Documents",
+  "oscris.suggest.researchers": "Researchers",
+  "oscris.suggest.institutions": "Institutions",
+  "oscris.suggest.count": "{{count}} suggestions available",
+
+  // KPIs de la home
+  "oscris.kpi.label": "Repository overview",
+  "oscris.kpi.documents.title": "Documents",
+  "oscris.kpi.documents.subtitle": "Indexed outputs",
+  "oscris.kpi.institutions.title": "Institutions",
+  "oscris.kpi.institutions.subtitle": "Participating organizations",
+  "oscris.kpi.researchers.title": "Researchers",
+  "oscris.kpi.researchers.subtitle": "Researcher profiles",
+  "oscris.kpi.projects.title": "Projects",
+  "oscris.kpi.projects.subtitle": "Research initiatives",
+  "oscris.kpi.countries.title": "Countries",
+  "oscris.kpi.countries.subtitle": "With loaded documents",
+
+  // Instituciones (home)
+  "oscris.top-institutions.title": "Institutions",
+  "oscris.top-institutions.empty": "No institutions found.",
+  "oscris.top-institutions.explore": "Explore Directory",
+
+  // Gráfico de la home
+  "oscris.chart.title": "Regional Research Impact",
+  "oscris.chart.view": "Chart view",
+  "oscris.chart.growth.tab": "Growth Over Time",
+  "oscris.chart.growth.subtitle": "Documents published and researchers publishing per year",
+  "oscris.chart.volume.tab": "Subject Volume",
+  "oscris.chart.volume.subtitle": "Top subjects by document volume",
+  "oscris.chart.documents": "Documents",
+  "oscris.chart.researchers": "Researchers",
+  "oscris.chart.legend": "Chart legend",
+  "oscris.chart.year": "Year",
+  "oscris.chart.subject": "Subject",
+  "oscris.chart.empty": "No data available yet.",
+
+  // Ficha de documento
+  "oscris.document.published": "Published",
+  "oscris.document.journal": "Journal",
+  "oscris.document.publisher": "Publisher",
+  "oscris.document.download": "Download PDF",
+  "oscris.document.cite": "Cite",
+  "oscris.document.share": "Share",
+  "oscris.document.share.copied": "Link copied to the clipboard",
+  "oscris.document.keywords": "Keywords:",
+
+  // Métricas de impacto y relacionados
+  "oscris.metrics.title": "Impact Metrics",
+  "oscris.metrics.views": "Views",
+  "oscris.metrics.downloads": "Downloads",
+  "oscris.metrics.consent": "Dimensions, Altmetric and PlumX metrics are provided by third parties and need your consent to load.",
+  "oscris.metrics.consent.button": "Cookie settings",
+  "oscris.related.title": "Related Documents",
+  "oscris.related.all": "View All Related",
+
+  // Banner de cookies: servicios externos de métricas
+  "cookies.consent.app.title.altmetric": "Altmetric",
+  "cookies.consent.app.description.altmetric": "Shows the Altmetric attention score of a document (third-party service)",
+  "cookies.consent.app.title.dimensions": "Dimensions",
+  "cookies.consent.app.description.dimensions": "Shows the number of citations of a document according to Dimensions (third-party service)",
+  "cookies.consent.app.title.plumx": "PlumX",
+  "cookies.consent.app.description.plumx": "Shows PlumX usage, captures, mentions and citations of a document (third-party service)",
+
+  // Fichas de investigador e institución
+  "oscris.person.about": "About",
+  "oscris.person.metrics": "Research Overview",
+  "oscris.person.projects": "Current Projects",
+  "oscris.person.documents": "Selected Documents",
+  "oscris.orgunit.export": "Export to PDF",
+  "oscris.orgunit.founded": "Founded",
+  "oscris.orgunit.metrics": "Research Overview",
+  "oscris.orgunit.documents": "Recent Documents",
+  "oscris.orgunit.researchers": "Researchers",
+  "oscris.stat.documents": "Documents",
+  "oscris.stat.projects": "Projects",
+  "oscris.stat.institutions": "Institutions",
+  "oscris.stat.location": "Location",
+  "oscris.stat.researchers": "Researchers",
+  "oscris.related-list.view-all": "View all",
+  "oscris.related-list.empty": "Nothing to show yet.",
+
+  // Páginas de búsqueda
+  "publication.search.results.head": "Documents Explorer",
+  "person.search.results.head": "Researchers",
+  "project.search.results.head": "Research Projects",
+  "orgunit.search.results.head": "Institutions",
+  "oscris.search.publication.subtitle": "Browse documents, datasets, and reports across the region.",
+  "oscris.search.person.subtitle": "Find researchers and explore their work across the region.",
+  "oscris.search.project.subtitle": "Explore ongoing and completed scientific initiatives across the region.",
+  "oscris.search.orgunit.subtitle": "Discover the institutions that take part in the regional research network.",
+  "oscris.search.export": "Export",
+  "oscris.search.export.heading": "Export search results",
+  "oscris.search.export.limit": "Only the first {{limit}} items will be exported",
+  "oscris.search.export.csv": "Metadata table (CSV)",
+  "oscris.search.export.ris": "RIS (Zotero, Mendeley, EndNote)",
+  "oscris.search.export.bibtex": "BibTeX (LaTeX)",
+  "oscris.search.export.empty": "There are no results to export",
+  "oscris.search.export.error": "The export file could not be generated",
+
+  // Los países son las comunidades de primer nivel: el selector de ámbito de la búsqueda funciona como filtro de país
+  "search.form.scope.all": "Countries",
+  "dso-selector.set-scope.community.head": "Choose a country or a collection",
+  "dso-selector.set-scope.community.button": "Search all countries",
+  "dso-selector.set-scope.community.input-header": "Search for a country or a collection",
+  "dso-selector.placeholder.type.community": "country",
+
+  // Inicio de sesión
+  "oscris.login.title": "Secure Access",
+  "oscris.login.or": "Or continue with",
+
+  // Mapa de red regional
+  "oscris.map.title": "Regional Network",
+  "oscris.map.label": "Map of the insular Caribbean with its countries; the size of each dot shows the number of documents of the country",
+  "oscris.map.institutions": "Institutions",
+  "oscris.map.documents": "Documents",
+  "oscris.map.no-data": "No institutions yet",
+  "oscris.map.empty": "No institutions in the region yet.",
+  "oscris.map.others": "Other countries:",
+  "oscris.map.connections": "Connected countries",
+  "oscris.map.shared": "Shared documents",
+  "oscris.map.zoom": "Map zoom",
+  "oscris.map.zoom-in": "Zoom in",
+  "oscris.map.zoom-out": "Zoom out",
+  "oscris.map.zoom-reset": "Reset view",
+  "oscris.chart.expand": "Enlarge chart",
+  "oscris.chart.close": "Close chart",
+
+  // Home: documentos recientes
+  "oscris.home.recent": "Recent Documents",
+
+  // Filtros de rango de fechas: etiquetas de los campos "desde" y "hasta" (DSpace no trae las de fecha de nacimiento)
+  "search.filters.filter.birthDate.min.label": "Start",
+  "search.filters.filter.birthDate.max.label": "End",
+  "search.filters.filter.birthDate.min.placeholder": "Minimum Date",
+  "search.filters.filter.birthDate.max.placeholder": "Maximum Date",
+
+  // Instituciones (OrgUnit): placeholders del filtro de fundación y opciones de orden que DSpace no traduce
+  "search.filters.filter.organizationFoundingDate.min.placeholder": "Minimum Date",
+  "search.filters.filter.organizationFoundingDate.max.placeholder": "Maximum Date",
+  "sorting.organization.legalName.ASC": "Name Ascending",
+  "sorting.organization.legalName.DESC": "Name Descending",
+  "sorting.organization.address.addressCountry.ASC": "Country Ascending",
+  "sorting.organization.address.addressCountry.DESC": "Country Descending",
+  "sorting.organization.address.addressLocality.ASC": "City Ascending",
+  "sorting.organization.address.addressLocality.DESC": "City Descending",
+  "sorting.organization.foundingDate.ASC": "Date Founded Ascending",
+  "sorting.organization.foundingDate.DESC": "Date Founded Descending",
+
+  // Panel de administración (/admin/oscris)
+  "oscris.admin.title": "OSCRIS Panel",
+  "oscris.admin.subtitle": "Repository activity and content at a glance.",
+  "oscris.admin.menu": "OSCRIS Panel",
+  "oscris.admin.breadcrumbs": "OSCRIS Panel",
+  "oscris.admin.export": "Export report",
+  "oscris.admin.export.csv": "Data table (CSV)",
+  "oscris.admin.export.jpg": "Charts (JPG image)",
+  "oscris.admin.tabs": "Panel sections",
+  "oscris.admin.tab.overview": "Overview",
+  "oscris.admin.tab.visits": "Visits",
+  "oscris.admin.tab.content": "Content",
+  "oscris.admin.period": "Period",
+  "oscris.admin.period.months": "Last {{count}} months",
+  "oscris.admin.period.all": "Whole period",
+  "oscris.admin.period.custom": "Chosen dates",
+  "oscris.admin.filter.from": "From",
+  "oscris.admin.filter.to": "To",
+  "oscris.admin.filter.clear": "Clear dates",
+  "oscris.admin.filter.invalid": "The start date must be before the end date.",
+  "oscris.admin.filter.help": "Visits are filtered by month and documents by publication year.",
+  "oscris.admin.card.visits-total.note-range": "Visits in the chosen dates",
+  "oscris.admin.card.documents.note-range": "Published in the chosen dates",
+  "oscris.admin.cards": "Key figures",
+  "oscris.admin.visits": "Visits",
+  "oscris.admin.card.documents.title": "Documents",
+  "oscris.admin.card.documents.note": "Indexed outputs",
+  "oscris.admin.card.visits-total.title": "Total visits",
+  "oscris.admin.card.visits-total.note": "Since tracking began",
+  "oscris.admin.card.visits-month.title": "Latest month",
+  "oscris.admin.card.visits-month.note": "Visits in the most recent month",
+  "oscris.admin.card.visits-average.title": "Monthly average",
+  "oscris.admin.card.visits-average.note": "Visits per month in the period",
+  "oscris.admin.card.accounts.title": "User accounts",
+  "oscris.admin.card.accounts.note": "Registered users",
+  "oscris.admin.card.growth.title": "Annual growth",
+  "oscris.admin.card.growth.note": "Documents, last full year vs previous",
+  "oscris.admin.card.growth.note-empty": "Needs more complete years of data",
+  "oscris.admin.card.researchers.title": "Researchers",
+  "oscris.admin.card.researchers.note": "Researcher profiles",
+  "oscris.admin.card.projects.title": "Projects",
+  "oscris.admin.card.projects.note": "Research initiatives",
+  "oscris.admin.card.institutions.title": "Institutions",
+  "oscris.admin.card.institutions.note": "Participating organizations",
+  "oscris.admin.chart.visits": "Visits per month",
+  "oscris.admin.chart.documents": "Documents per year",
+  "oscris.admin.chart.countries": "Visits by country",
+  "oscris.admin.chart.cities": "Visits by city",
+  "oscris.admin.chart.subjects": "Subjects with most documents",
+  "oscris.admin.chart.empty-visits": "No visits recorded in this period yet.",
+  "oscris.admin.chart.empty-location": "No visits with a recorded location yet.",
+
+  "oscris.search.shared.title": "Shared documents: {{ a }} – {{ b }}",
+
+  "oscris.search.shared.title-with": "Documents shared with {{ name }}",
+
+  "oscris.search.shared.subtitle": "Documents that belong to the network of both countries.",
+
+  "oscris.search.shared.label": "Shared with",
+
+  "oscris.search.shared.remove": "Remove the \"Shared with: {{ name }}\" filter",
+
+  "oscris.person.scholar.profile": "Google Scholar",
+
+  "oscris.person.scholar.search": "Search on Google Scholar",
+}

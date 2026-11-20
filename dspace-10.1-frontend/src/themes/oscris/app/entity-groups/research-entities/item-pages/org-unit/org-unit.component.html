@@ -1,0 +1,89 @@
+@if (showBackButton$ | async) {
+  <div class="mb-3 oscris-no-print">
+    <ds-results-back-button [back]="back"></ds-results-back-button>
+  </div>
+}
+
+<div class="oscris-profile">
+  <div class="d-flex justify-content-end align-items-center gap-3 mb-4 oscris-no-print">
+    <ds-dso-edit-menu></ds-dso-edit-menu>
+    <button type="button" class="btn btn-primary" (click)="print()">
+      <span class="fas fa-download me-2" aria-hidden="true"></span>{{ 'oscris.orgunit.export' | translate }}
+    </button>
+  </div>
+
+  <!-- Cabecera -->
+  <header class="oscris-profile-header">
+    <div class="oscris-logo-box">
+      <ds-thumbnail [thumbnail]="object?.thumbnail | async"
+                    [defaultImage]="'assets/images/orgunit-placeholder.svg'"
+                    [alt]="'thumbnail.orgunit.alt'"
+                    [placeholder]="'thumbnail.orgunit.placeholder'">
+      </ds-thumbnail>
+    </div>
+
+    <div class="oscris-profile-summary">
+      @if (country) {
+        <span class="oscris-badge mb-2">{{ country }}</span>
+      }
+      <h1 class="oscris-profile-name dont-break-out">{{ name }}</h1>
+      @if (description) {
+        <p class="oscris-profile-job">{{ description }}</p>
+      }
+      <div class="oscris-profile-links">
+        @if (ror) {
+          <a class="oscris-link-chip" [href]="'https://ror.org/' + ror" target="_blank" rel="noopener">
+            <span class="fas fa-link" aria-hidden="true"></span> ROR: {{ ror }}
+          </a>
+        }
+        @if (founded) {
+          <span class="oscris-link-chip static">
+            <span class="fas fa-calendar" aria-hidden="true"></span> {{ 'oscris.orgunit.founded' | translate }} {{ founded }}
+          </span>
+        }
+      </div>
+    </div>
+  </header>
+
+  <div class="d-flex flex-column gap-5">
+    <!-- Métricas -->
+    <section>
+      <h2 class="oscris-section-heading">
+        <span class="fas fa-chart-line" aria-hidden="true"></span> {{ 'oscris.orgunit.metrics' | translate }}
+      </h2>
+      <div class="oscris-stats-grid four">
+        <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
+        <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
+        <ds-oscris-stat-card [label]="'oscris.stat.location' | translate" [value]="location" icon="fa-location-dot" [text]="true"></ds-oscris-stat-card>
+        <ds-oscris-stat-card [label]="'oscris.stat.researchers' | translate" [value]="researchersCount"
+                             [dark]="true" icon="fa-users"></ds-oscris-stat-card>
+      </div>
+    </section>
+
+    <!-- Documentos recientes -->
+    <section class="oscris-two-columns">
+      <h2 class="oscris-section-heading large">
+        <span class="fas fa-file-lines" aria-hidden="true"></span> {{ 'oscris.orgunit.documents' | translate }}
+      </h2>
+      <ds-oscris-related-list configuration="default-relationships" filterName="isOrgUnitOfPublication"
+                              layout="documents" [uuid]="object.uuid" [size]="4"></ds-oscris-related-list>
+    </section>
+
+    <!-- Investigadores -->
+    @if (researchersCount) {
+      <section class="oscris-no-print">
+        <h2 class="oscris-section-heading large">
+          <span class="fas fa-users" aria-hidden="true"></span> {{ 'oscris.orgunit.researchers' | translate }}
+        </h2>
+        <ds-oscris-related-list configuration="person-relationships" filterName="isOrgUnitOfPerson"
+                                layout="people" [uuid]="object.uuid" [size]="6"></ds-oscris-related-list>
+      </section>
+    }
+  </div>
+
+  <div class="mt-5 oscris-no-print">
+    <a class="btn btn-outline-primary" role="button" [routerLink]="[itemPageRoute + '/full']" tabindex="0">
+      <span class="fas fa-circle-info me-2" aria-hidden="true"></span>{{ 'item.page.link.full' | translate }}
+    </a>
+  </div>
+</div>

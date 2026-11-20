@@ -1,0 +1,21 @@
+<article class="oscris-result oscris-result-community">
+  @if (showLabel) {
+    <div class="oscris-result-meta">
+      <ds-badges [object]="dso" [context]="context"></ds-badges>
+    </div>
+  }
+
+  <h2 class="oscris-result-title">
+    @if (linkType !== linkTypes.None) {
+      <a [routerLink]="['/communities/' + dso.id]" class="dont-break-out stretched-link" [dsMetadata]="dsoTitle"
+         [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
+         [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"></a>
+    } @else {
+      <span class="dont-break-out" [dsMetadata]="dsoTitle"></span>
+    }
+  </h2>
+
+  @if (dso.shortDescription) {
+    <p class="oscris-result-text" [dsMetadata]="firstMetadata('dc.description.abstract')"></p>
+  }
+</article>

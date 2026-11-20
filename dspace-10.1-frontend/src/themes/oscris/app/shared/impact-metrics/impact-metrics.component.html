@@ -1,0 +1,48 @@
+<section class="oscris-card oscris-metrics" aria-labelledby="oscris-metrics-title">
+  <h2 id="oscris-metrics-title" class="oscris-card-title">
+    <span class="fas fa-chart-simple" aria-hidden="true"></span>
+    {{ 'oscris.metrics.title' | translate }}
+  </h2>
+
+  @if (doi && (dimensionsConsent() || altmetricConsent() || plumxConsent())) {
+    <!-- Cada widget se oculta solo cuando no tiene datos del documento; los ocultos no ocupan sitio en la fila -->
+    <div class="oscris-metrics-widgets" [class.has-widgets]="widgetsVisible()">
+      @if (dimensionsConsent()) {
+        <span class="__dimensions_badge_embed__" data-style="small_circle" data-hide-zero-citations="true" [attr.data-doi]="doi"></span>
+      }
+      @if (altmetricConsent()) {
+        <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-hide-no-mentions="true" [attr.data-doi]="doi"></div>
+      }
+      @if (plumxConsent()) {
+        <a class="plumx-plum-print-popup" data-popup="left" data-size="medium" data-hide-when-empty="true"
+           [attr.href]="'https://plu.mx/plum/a/?doi=' + doi"></a>
+      }
+    </div>
+  }
+
+  <ul class="oscris-metric-list">
+    <li class="oscris-metric">
+      <span class="oscris-metric-label">
+        <span class="fas fa-eye oscris-metric-icon views" aria-hidden="true"></span>
+        {{ 'oscris.metrics.views' | translate }}
+      </span>
+      <span class="oscris-metric-value">{{ (views$ | async) ?? '–' }}</span>
+    </li>
+    <li class="oscris-metric">
+      <span class="oscris-metric-label">
+        <span class="fas fa-download oscris-metric-icon downloads" aria-hidden="true"></span>
+        {{ 'oscris.metrics.downloads' | translate }}
+      </span>
+      <span class="oscris-metric-value">{{ (downloads$ | async) ?? '–' }}</span>
+    </li>
+  </ul>
+
+  @if (doi && !allConsented) {
+    <div class="oscris-metrics-consent">
+      <p>{{ 'oscris.metrics.consent' | translate }}</p>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="openCookieSettings()">
+        {{ 'oscris.metrics.consent.button' | translate }}
+      </button>
+    </div>
+  }
+</section>

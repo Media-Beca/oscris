@@ -1,0 +1,19 @@
+<button type="button"
+        class="btn btn-link px-0 oscris-theme-toggle"
+        id="oscris-theme-toggle"
+        data-test="theme-toggle"
+        [attr.aria-label]="(themeMode.mode() === 'dark' ? 'oscris.theme.to-light' : 'oscris.theme.to-dark') | translate"
+        [title]="(themeMode.mode() === 'dark' ? 'oscris.theme.to-light' : 'oscris.theme.to-dark') | translate"
+        (click)="themeMode.toggle()">
+  <!-- Iconos de trazo (estilo Lucide, como los de oscris-react): sol en oscuro, luna en claro -->
+  @if (themeMode.mode() === 'dark') {
+    <svg class="oscris-theme-icon sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </svg>
+  } @else {
+    <svg class="oscris-theme-icon moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  }
+</button>

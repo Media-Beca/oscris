@@ -1,0 +1,12 @@
+@if (sortOptionsList?.length) {
+  <div class="oscris-sort-select">
+    <label class="oscris-sort-select-label" for="oscris-sort-select">{{ 'search.sidebar.settings.sort-by' | translate }}:</label>
+    <select id="oscris-sort-select" class="form-select form-select-sm" (change)="reloadOrder($event)">
+      @for (option of sortOptionsList; track option.field + option.direction) {
+        <option [value]="option.field + ',' + option.direction.toString()" [selected]="isSelected(option)">
+          {{ 'sorting.' + option.field + '.' + option.direction | translate }}
+        </option>
+      }
+    </select>
+  </div>
+}
