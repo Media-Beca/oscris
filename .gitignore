@@ -1,0 +1,96 @@
+# =====================================================================================================================
+# OSCRIS - .gitignore de la raíz
+# Se suma a los .gitignore propios de dspace-10.1-backend y dspace-10.1-frontend (código de terceros).
+# Regla general: en git solo va código y configuración SIN secretos. Datos, copias de seguridad, credenciales y
+# todo lo que se pueda regenerar se queda fuera.
+# Los patrones que podrían coincidir con archivos legítimos del código de terceros (p. ej. los .sql de migración de
+# DSpace) están acotados a rutas concretas.
+# =====================================================================================================================
+
+# --- Secretos y credenciales (NUNCA se versionan) -------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+.netrc
+# Claves y certificados propios (los de dspace-10.1-backend/**/src/test son datos de prueba de DSpace y sí se versionan)
+/*.key
+/*.crt
+/docker/**/*.key
+/docker/**/*.crt
+# Configuración local de DSpace (puede llevar contraseñas de base de datos, correo, etc.)
+/local.cfg
+/dspace-10.1-backend/local.cfg
+/dspace-10.1-backend/dspace/config/local.cfg
+# Configuración local/entorno del frontend (config.yml y config.example.yml sí se versionan)
+/dspace-10.1-frontend/config/config.*.yml
+/dspace-10.1-frontend/config/config.*.yaml
+!/dspace-10.1-frontend/config/config.example.yml
+
+# --- Datos y copias de seguridad (contienen datos de la base y no deben salir del servidor) ------------------------
+/backups/
+*.dump
+*.tgz
+*.tar.gz
+*.bak
+*.sqlite
+*.sqlite3
+/*.sql
+/docker/**/*.sql
+/scripts/**/*.sql
+/tools/**/*.sql
+pgdata/
+solr_data/
+/assetstore/
+# Importación de OpenAlex: los datos descargados y los lotes generados se regeneran con los scripts de tools/
+/tools/openalex-import/data/
+/tools/openalex-import/out/
+/tools/openalex-import/backups/
+
+# --- Registros ------------------------------------------------------------------------------------------------------
+*.log
+*.err
+/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Dependencias y artefactos de compilación (se regeneran con npm ci / mvn package) --------------------------------
+node_modules/
+target/
+.angular/
+.nx/
+/dspace-10.1-frontend/dist/
+/dspace-10.1-frontend/coverage/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Salida de compilación que generan los IDE de Java dentro de cada módulo del backend (duplica src/ y .classpath)
+/dspace-10.1-backend/*/bin/
+/dspace-10.1-backend/bin/
+
+# --- Referencia de diseño que no forma parte del producto -----------------------------------------------------------
+/oscris-react/
+
+# --- Editores, sistema operativo y herramientas locales -------------------------------------------------------------
+/.vscode/
+.idea/
+*.iml
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
