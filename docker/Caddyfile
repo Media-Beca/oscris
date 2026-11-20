@@ -1,0 +1,27 @@
+# Proxy inverso de OSCRIS (Caddy). Obtiene y renueva solo el certificado HTTPS de {$DOMAIN}.
+# Requisitos: el dominio apunta a la IP del servidor y los puertos 80 y 443 están abiertos.
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Cabeceras de seguridad para todo el sitio
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# API REST de DSpace (también sirve OAI-PMH, descargas de archivos y el flujo de login)
+	handle /server/* {
+		reverse_proxy dspace:8080
+	}
+
+	# Todo lo demás es la interfaz Angular
+	handle {
+		reverse_proxy ui:4000
+	}
+}

@@ -1,0 +1,164 @@
+# OSCRIS - Despliegue de producción con Docker Compose (un solo servidor Linux).
+#
+#   internet --443--> proxy (Caddy, HTTPS automático) --/server/*--> dspace (backend REST, 8080)
+#                                                      --/*--------> ui (frontend Angular SSR, 4000)
+#   dspace --> db (PostgreSQL) y solr (buscador). Solo el proxy publica puertos; db, solr y dspace quedan en la red interna.
+#
+# Uso (desde la raíz del repositorio; ver docs/DESPLIEGUE.md):
+#   cp .env.example .env     # y rellenar los valores
+#   docker compose --env-file .env -f docker/docker-compose.prod.yml up -d --build
+#
+# Los secretos y el dominio vienen del archivo .env (fuera de git). Variables sin valor por defecto (:?) son obligatorias:
+# si falta alguna, compose se detiene con un mensaje en vez de arrancar mal configurado.
+name: oscris
+
+networks:
+  # Red interna con subred fija: el backend solo confía en las cabeceras X-Forwarded-* que llegan de esta subred
+  # (proxies.trusted.ipranges más abajo tiene que corresponder con ella).
+  internal:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  pgdata:
+  solr_data:
+  assetstore:
+  caddy_data:
+  caddy_config:
+
+services:
+  # ---- Base de datos --------------------------------------------------------------------------------------------------
+  db:
+    image: docker.io/postgres:${POSTGRES_VERSION:-15}
+    restart: unless-stopped
+    environment:
+      PGDATA: /pgdata
+      POSTGRES_DB: dspace
+      POSTGRES_USER: dspace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/pgdata
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dspace -d dspace"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---- Buscador (Solr con los cores de DSpace) --------------------------------------------------------------------------
+  solr:
+    image: docker.io/dspace/dspace-solr:${DSPACE_VER:-dspace-10.1}
+    restart: unless-stopped
+    working_dir: /var/solr/data
+    volumes:
+      - solr_data:/var/solr/data
+    networks: [internal]
+    # Como root solo para copiar los cores al volumen; Solr arranca como usuario "solr" (igual que en el compose oficial)
+    user: root
+    entrypoint:
+      - /bin/bash
+      - '-c'
+      - |
+        init-var-solr
+        for core in authority oai search statistics qaevent suggestion audit; do
+          precreate-core $$core /opt/solr/server/solr/configsets/$$core
+          cp -r /opt/solr/server/solr/configsets/$$core/* $$core
+        done
+        chown -R solr:solr /var/solr
+        runuser -u solr -- solr-foreground
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8983/solr/search/admin/ping || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  # ---- Backend (DSpace 10.1, API REST en /server) -----------------------------------------------------------------------
+  dspace:
+    image: docker.io/dspace/dspace:${DSPACE_VER:-dspace-10.1}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      solr:
+        condition: service_healthy
+    environment:
+      # Convención de DSpace para sobrescribir dspace.cfg con variables de entorno: __P__ => "." y __D__ => "-"
+      dspace__P__dir: /dspace
+      dspace__P__name: ${DSPACE_NAME:-OSCRIS}
+      dspace__P__server__P__url: https://${DOMAIN:?Define DOMAIN en .env}/server
+      dspace__P__ui__P__url: https://${DOMAIN}
+      # El frontend (render en servidor) llama al backend por la red interna, sin salir a internet
+      dspace__P__server__P__ssr__P__url: http://dspace:8080/server
+      db__P__url: jdbc:postgresql://db:5432/dspace
+      db__P__username: dspace
+      db__P__password: ${POSTGRES_PASSWORD}
+      solr__P__server: http://solr:8983/solr
+      proxies__P__trusted__P__ipranges: 172.28.0
+      LOGGING_CONFIG: /dspace/config/log4j2-container.xml
+      JAVA_OPTS: ${DSPACE_JAVA_OPTS:--Xmx2g}
+      # Correo saliente (altas de usuarios, avisos): descomentar y fijar en .env si hay servidor SMTP
+      # mail__P__server: ${MAIL_SERVER:-localhost}
+      # mail__P__server__P__port: ${MAIL_PORT:-25}
+      # mail__P__server__P__username: ${MAIL_USERNAME:-}
+      # mail__P__server__P__password: ${MAIL_PASSWORD:-}
+      # mail__P__from__P__address: ${MAIL_FROM:-noreply@example.org}
+    volumes:
+      - assetstore:/dspace/assetstore
+    networks: [internal]
+    # Aplica las migraciones de esquema (crea las tablas la primera vez) y arranca el backend
+    entrypoint:
+      - /bin/bash
+      - '-c'
+      - |
+        /dspace/bin/dspace database migrate
+        exec java -jar /dspace/webapps/server-boot.jar
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/server/api || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 120s
+
+  # ---- Frontend (Angular SSR con el tema oscris; se compila a partir del código del repositorio) -----------------------
+  ui:
+    build:
+      context: ../dspace-10.1-frontend
+      dockerfile: Dockerfile.dist
+    image: oscris/ui:${OSCRIS_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      dspace:
+        condition: service_healthy
+    environment:
+      DSPACE_UI_SSL: "false"
+      DSPACE_UI_HOST: ui
+      DSPACE_UI_PORT: "4000"
+      DSPACE_UI_NAMESPACE: /
+      # URL pública (la que ve el navegador): el HTTPS lo termina el proxy
+      DSPACE_UI_BASEURL: https://${DOMAIN}
+      DSPACE_REST_SSL: "true"
+      DSPACE_REST_HOST: ${DOMAIN}
+      DSPACE_REST_PORT: "443"
+      DSPACE_REST_NAMESPACE: /server
+      DSPACE_REST_SSRBASEURL: http://dspace:8080/server
+    networks: [internal]
+
+  # ---- Proxy inverso con HTTPS automático (Let's Encrypt) -----------------------------------------------------------------
+  proxy:
+    image: docker.io/caddy:2
+    restart: unless-stopped
+    depends_on: [ui, dspace]
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Define ACME_EMAIL en .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [internal]

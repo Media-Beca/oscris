@@ -1,0 +1,6 @@
+# Override del CLI de DSpace para el proyecto OSCRIS (imagen fijada a 10.1).
+# Uso (desde la raíz del workspace, siempre con -p oscris):
+#   docker compose -p oscris -f dspace-10.1-frontend/docker/cli.yml -f docker/docker-compose.cli.oscris.yml run --rm dspace-cli <comando>
+services:
+  dspace-cli:
+    image: docker.io/dspace/dspace-cli:dspace-10.1

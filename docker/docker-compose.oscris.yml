@@ -1,0 +1,21 @@
+# Override local del proyecto OSCRIS sobre los compose oficiales de dspace-10.1-frontend/docker.
+# - Fija las imágenes a la versión 10.1 (los compose oficiales usan el tag flotante dspace-10_x).
+# - Renombra los contenedores para no chocar con los de otros proyectos (dspace, dspacedb, ...).
+#
+# Uso (desde la raíz del workspace, el override debe ir ULTIMO):
+#   docker compose -p oscris `
+#     -f dspace-10.1-frontend/docker/docker-compose-rest.yml `
+#     -f dspace-10.1-frontend/docker/db.entities.yml `
+#     -f docker/docker-compose.oscris.yml up -d
+services:
+  dspace:
+    container_name: oscris-dspace
+    # Variante -test: trae la configuración de desarrollo (CORS hacia localhost:4000, etc.)
+    image: docker.io/dspace/dspace:dspace-10.1-test
+  dspacedb:
+    container_name: oscris-dspacedb
+    # No existe tag 10.1 para esta imagen; se usa la rama 10_x (solo carga el dump SQL de demo).
+    image: docker.io/dspace/dspace-postgres-loadsql:dspace-10_x
+  dspacesolr:
+    container_name: oscris-dspacesolr
+    image: docker.io/dspace/dspace-solr:dspace-10.1
