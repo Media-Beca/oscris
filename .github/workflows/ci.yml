@@ -1,0 +1,63 @@
+name: CI
+
+# Comprobaciones mínimas sobre lo que es propio de OSCRIS (el código de DSpace es de terceros y no se revalida aquí).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  despliegue:
+    name: Compose de producción
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar docker-compose.prod.yml
+        run: docker compose -f docker/docker-compose.prod.yml config -q
+        env:
+          # Valores ficticios solo para validar la sintaxis; los reales viven en el .env del servidor
+          POSTGRES_PASSWORD: ci
+          DOMAIN: oscris.example.org
+          ACME_EMAIL: ci@example.org
+      - name: Sintaxis de los scripts
+        run: bash -n scripts/backup.sh
+
+  herramientas:
+    name: Herramientas de importación (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tools/openalex-import/*.py
+
+  frontend:
+    name: Tema oscris (lint y pruebas)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dspace-10.1-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dspace-10.1-frontend/package-lock.json
+      - run: npm ci
+      - name: Lint del tema
+        run: npx eslint src/themes/oscris --ext .ts,.html
+        env:
+          ESLINT_USE_FLAT_CONFIG: 'false'
+      - name: Pruebas unitarias del tema
+        run: npx ng test --source-map=true --watch=false --configuration test --browsers=ChromeHeadless --include='src/themes/oscris/**/*.spec.ts'
+        env:
+          NODE_OPTIONS: --max_old_space_size=6144
