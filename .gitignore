@@ -67,7 +67,8 @@ yarn-error.log*
 
 # --- Dependencias y artefactos de compilación (se regeneran con npm ci / mvn package) --------------------------------
 node_modules/
-target/
+# Salida de Maven del backend (acotada: el frontend tiene carpetas legítimas llamadas "target")
+/dspace-10.1-backend/**/target/
 .angular/
 .nx/
 /dspace-10.1-frontend/dist/
