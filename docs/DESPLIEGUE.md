@@ -118,15 +118,20 @@ rsync -a --info=progress2 tools/openalex-import/data tools/openalex-import/out u
 # 3. Comprobar la conexión (lee el estado de la base con el backend en marcha)
 DSPACE_ADMIN_PASSWORD='...' $C run --rm carga dspace_load.py status TT
 
-# 4. Copia de seguridad ANTES de cargar (ver sección 4)
-./scripts/backup.sh
+# 4. Lanzar la tanda en segundo plano (tools/openalex-import/tanda.sh). Hace sola la copia de seguridad previa y luego, por país,
+#    carga los lotes uno a uno y después el paso de documentos compartidos. Registro en tools/openalex-import/out/tanda-*.log
+DSPACE_ADMIN_PASSWORD='...' $C run -d --name carga --entrypoint bash carga tanda.sh JM
+#    Con hora de corte y varios países en orden (el corte usa la hora del servidor):
+#    ... carga tanda.sh --hasta "2026-12-05 07:30" JM CU
+docker logs -f carga          # seguimiento; Ctrl+C no detiene la carga
 
-# 5. Cargar los 36 lotes de Jamaica en segundo plano; el registro queda en tools/openalex-import/out/
-#    (después va el paso de documentos compartidos: dspace_load.py shared out/JM-all/lotes --limit 25, en bucle)
-DSPACE_ADMIN_PASSWORD='...' $C run -d --name carga-jm --entrypoint bash carga -c   'python -X utf8 dspace_load.py next out/JM-all/lotes --count 36 >> out/carga-jm.log 2>&1'
-docker logs -f carga-jm      # seguimiento; Ctrl+C no detiene la carga
+# 5. Parar a mano (termina el lote o bloque en curso y no empieza otro) y relanzar cuando se quiera
+touch tools/openalex-import/out/PARAR
 ```
 
+- `tanda.sh --help` explica las opciones: `--hasta` (no empieza un lote o bloque que no pueda terminar antes de la hora de corte),
+  `--bloque N` (documentos compartidos por paso, 25 por defecto) y `--sin-compartidos`. Cada 24 h repite la copia de la base y
+  conserva las 3 últimas en `tools/openalex-import/backups/`; al terminar escribe el resumen de lo cargado.
 - La carga es por lotes y se puede interrumpir y reanudar: lanzar de nuevo `next` retoma en el siguiente lote que falte, y
   `dspace_load.py recover` desbloquea DSpace tras un apagado en plena carga (ver `tools/openalex-import/README.md`).
 - Por seguridad el servicio no se reinicia solo (`restart: "no"`): si el servidor se reinicia a mitad de un lote, hay que
