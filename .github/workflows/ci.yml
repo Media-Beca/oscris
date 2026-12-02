@@ -26,6 +26,14 @@ jobs:
           POSTGRES_PASSWORD: ci
           DOMAIN: oscris.example.org
           ACME_EMAIL: ci@example.org
+      - name: Validar también el servicio de carga (perfil opcional)
+        run: docker compose -f docker/docker-compose.prod.yml --profile carga config -q
+        env:
+          POSTGRES_PASSWORD: ci
+          DOMAIN: oscris.example.org
+          ACME_EMAIL: ci@example.org
+      - name: Construir la imagen de carga de datos
+        run: docker build tools/openalex-import
       - name: Sintaxis de los scripts
         run: bash -n scripts/backup.sh
 

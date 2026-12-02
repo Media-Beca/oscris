@@ -97,6 +97,45 @@ Probar una restauración en otro entorno al menos una vez: un respaldo que nunca
 - [ ] Actualizaciones del sistema operativo y de las imágenes de Docker aplicadas con regularidad.
 - [ ] Correo saliente (SMTP) configurado si se van a permitir altas de usuarios y recuperación de contraseña.
 
+## 6. Cargar datos de OpenAlex en el servidor (Jamaica, Cuba…)
+
+Las herramientas de `tools/openalex-import` corren en un contenedor propio, el servicio `carga` (perfil opcional: no arranca
+con `up`). Habla con el backend (`http://dspace:8080`) y con la base (`db:5432`) por la red interna, así que la carga puede
+seguir días en el servidor sin depender de ningún portátil. Hay que tener hecha la instalación (sección 1) y, si se parte de
+datos ya cargados, la restauración (sección 2) con el backend sano.
+
+```bash
+cd /opt/oscris
+C="docker compose --env-file .env -f docker/docker-compose.prod.yml --profile carga"
+
+# 1. Construir la imagen (una vez). CARGA_UID del .env debe ser el UID del usuario dueño de tools/openalex-import ("id -u")
+$C build carga
+
+# 2. Pasar al servidor lo que ya está descargado y preparado (no está en git), o volver a generarlo con los scripts:
+rsync -a --info=progress2 tools/openalex-import/data tools/openalex-import/out usuario@servidor:/opt/oscris/tools/openalex-import/
+#    (o, en el servidor: $C run --rm carga openalex_fetch.py JM  y  $C run --rm carga openalex_prepare.py JM --all ...)
+
+# 3. Comprobar la conexión (lee el estado de la base con el backend en marcha)
+DSPACE_ADMIN_PASSWORD='...' $C run --rm carga dspace_load.py status TT
+
+# 4. Copia de seguridad ANTES de cargar (ver sección 4)
+./scripts/backup.sh
+
+# 5. Cargar los 36 lotes de Jamaica en segundo plano; el registro queda en tools/openalex-import/out/
+#    (después va el paso de documentos compartidos: dspace_load.py shared out/JM-all/lotes --limit 25, en bucle)
+DSPACE_ADMIN_PASSWORD='...' $C run -d --name carga-jm --entrypoint bash carga -c   'python -X utf8 dspace_load.py next out/JM-all/lotes --count 36 >> out/carga-jm.log 2>&1'
+docker logs -f carga-jm      # seguimiento; Ctrl+C no detiene la carga
+```
+
+- La carga es por lotes y se puede interrumpir y reanudar: lanzar de nuevo `next` retoma en el siguiente lote que falte, y
+  `dspace_load.py recover` desbloquea DSpace tras un apagado en plena carga (ver `tools/openalex-import/README.md`).
+- Por seguridad el servicio no se reinicia solo (`restart: "no"`): si el servidor se reinicia a mitad de un lote, hay que
+  ejecutar `recover` y relanzar.
+- La contraseña del administrador se pasa al lanzar, no se guarda en el `.env`. El usuario es `DSPACE_ADMIN_EMAIL`.
+- Los archivos `colecciones-XX.json` (en git) guardan los identificadores de las comunidades y colecciones **de la base con la
+  que se hicieron**. Si se restauró la base de desarrollo, valen tal cual; si el servidor parte de una base vacía, hay que
+  ejecutar antes `dspace_load.py setup XX`, que los crea y los reescribe.
+
 ## Solución de problemas
 
 | Síntoma | Qué mirar |

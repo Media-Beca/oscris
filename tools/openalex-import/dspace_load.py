@@ -2,7 +2,8 @@
 
 A diferencia de los otros dos scripts, ESTE SÍ CAMBIA DSpace (salvo con -v/--validate-only, que solo crea un registro de
 proceso). Credenciales por variables de entorno: DSPACE_USER (por defecto admin@oscris.local) y DSPACE_PASSWORD.
-Para consultar la base de datos usa `docker exec oscris-dspacedb psql` (el contenedor debe estar en marcha).
+Para consultar la base de datos usa `docker exec oscris-dspacedb psql` (el contenedor debe estar en marcha); dentro de
+Docker Compose (servicio `carga`) define DSPACE_DB_HOST y se conecta directamente con `psql -h` (contraseña en PGPASSWORD).
 
 Uso (cada país tiene su comunidad, con las colecciones Documentos, Investigadores e Instituciones):
     python dspace_load.py setup DO                                   # crea (o renombra) la comunidad y sus 3 colecciones
@@ -53,7 +54,15 @@ COLLECTIONS = {
     'Person': 'Investigadores',
     'OrgUnit': 'Instituciones',
 }
-DB_CONTAINER = 'oscris-dspacedb'
+DB_CONTAINER = os.environ.get('DSPACE_DB_CONTAINER', 'oscris-dspacedb')
+DB_HOST = os.environ.get('DSPACE_DB_HOST')  # si existe, `psql` se conecta directo; si no, se usa `docker exec` en DB_CONTAINER
+
+
+def psql_argv(*options, stdin=False):
+    """Comando de psql: directo contra DSPACE_DB_HOST (p. ej. dentro de Docker Compose) o a través de `docker exec`."""
+    if DB_HOST:
+        return ['psql', '-h', DB_HOST, '-U', 'dspace', '-d', 'dspace', *options]
+    return ['docker', 'exec', *(['-i'] if stdin else []), DB_CONTAINER, 'psql', '-U', 'dspace', '-d', 'dspace', *options]
 
 
 def collections_file(country):
@@ -62,7 +71,7 @@ def collections_file(country):
 
 def psql(query):
     """Filas (separadas por líneas) de una consulta a la base de datos de DSpace."""
-    result = subprocess.run(['docker', 'exec', DB_CONTAINER, 'psql', '-U', 'dspace', '-d', 'dspace', '-t', '-A', '-c', query],
+    result = subprocess.run(psql_argv('-t', '-A', '-c', query),
                             capture_output=True, encoding='utf-8')
     if result.returncode != 0:
         raise SystemExit(f'Error consultando la base de datos: {result.stderr.strip()[:300]}')
@@ -400,7 +409,7 @@ SHARED_CHUNK = 250  # documentos por importación (cada uno suele llevar varios 
 
 def psql_script(sql):
     """Como `psql`, pero la consulta va por la entrada estándar (admite listas largas de identificadores)."""
-    result = subprocess.run(['docker', 'exec', '-i', DB_CONTAINER, 'psql', '-U', 'dspace', '-d', 'dspace', '-q', '-t', '-A', '-F', '|', '-f', '-'],
+    result = subprocess.run(psql_argv('-q', '-t', '-A', '-F', '|', '-f', '-', stdin=True),
                             input=sql, capture_output=True, encoding='utf-8')
     if result.returncode != 0:
         raise SystemExit(f'Error consultando la base de datos: {result.stderr.strip()[:300]}')

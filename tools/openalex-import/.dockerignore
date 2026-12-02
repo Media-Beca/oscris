@@ -1,0 +1,3 @@
+# El contexto de la imagen solo necesita el Dockerfile (el código y los datos se montan al ejecutar, y pesan GB).
+*
+!Dockerfile
