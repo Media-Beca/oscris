@@ -18,7 +18,7 @@
   "oscris.theme.to-dark": "Switch to dark mode",
 
   // Footer
-  "oscris.footer.copyright": "© {{year}} Open Caribbean Information System. All rights reserved.",
+  "oscris.footer.copyright": "© {{year}} Open Science Caribbean Research Information System. All rights reserved.",
   "oscris.footer.powered-by": "Powered by DSpace",
   "oscris.footer.nav": "Footer links",
 

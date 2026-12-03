@@ -1,6 +1,6 @@
 # OSCRIS
 
-Sistema de información de la producción científica del Caribe insular. Es un repositorio **DSpace 10.1** con un tema Angular
+**Open Science Caribbean Research Information System**: sistema de información de la producción científica del Caribe insular. Es un repositorio **DSpace 10.1** con un tema Angular
 propio (`oscris`) y una carga de datos desde OpenAlex para los Estados del Caribe insular.
 
 ## Estructura del repositorio
