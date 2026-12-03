@@ -77,13 +77,13 @@ describe('OscrisStatsService', () => {
   });
 
   describe('latest', () => {
-    it('sorts by accession date, newest first', async () => {
+    it('sorts by publication date, newest first', async () => {
       searchService.search.and.returnValue(createSuccessfulRemoteDataObject$(pageOf(1, [{ name: 'New' }])));
 
       await firstValueFrom(service.latest('publication', 5));
 
       const sort = searchService.search.calls.mostRecent().args[0].sort;
-      expect(sort.field).toBe('dc.date.accessioned');
+      expect(sort.field).toBe('dc.date.issued');
       expect(sort.direction).toBe('DESC');
     });
   });

@@ -3,7 +3,7 @@
   "menu.section.browse_global": "Browse",
 
   // DSpace default: "DSpace Angular :: "
-  "repository.title.prefix": "OCRIS :: ",
+  "repository.title.prefix": "OSCRIS :: ",
 
   // Menú Explore (entradas por tipo de entidad)
   "oscris.explore.title": "Explore",

@@ -195,10 +195,11 @@ export class OscrisStatsService {
   }
 
   /**
-   * Últimos elementos incorporados al repositorio (por fecha de alta) de una configuración de discovery.
+   * Elementos más recientes de una configuración de discovery, por fecha de publicación. No se usa la fecha de alta: en una
+   * carga masiva lo último que entra pueden ser los documentos más antiguos.
    */
   latest(configuration: string, size: number): Observable<DSpaceObject[]> {
-    const sort = new SortOptions('dc.date.accessioned', SortDirection.DESC);
+    const sort = new SortOptions('dc.date.issued', SortDirection.DESC);
     return this.searchService.search(this.options(configuration, size, undefined, sort)).pipe(
       getFirstCompletedRemoteData(),
       map((rd) => rd.hasSucceeded ? rd.payload.page.map((result: SearchResult<DSpaceObject>) => result.indexableObject) : []),
