@@ -76,3 +76,15 @@
   color: rgba(255, 255, 255, 0.1);
   transform: translateY(-50%);
 }
+
+.oscris-stat-hint {
+  position: relative;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+
+  .dark & {
+    color: #5eead4;
+  }
+}

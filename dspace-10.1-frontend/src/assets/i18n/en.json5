@@ -8711,4 +8711,56 @@
   "search.filters.itemlanguage.yi": "Yiddish",
 
   "oscris.search.view-details": "View Details",
+
+  "oscris.area.health.label": "Health",
+
+  "oscris.area.health.title": "Health Sciences",
+
+  "oscris.area.health.subtitle": "Documents about health and medicine from the region.",
+
+  "oscris.area.environment.label": "Environment",
+
+  "oscris.area.environment.title": "Environment Sciences",
+
+  "oscris.area.environment.subtitle": "Documents about the environment and ecology from the region.",
+
+  "oscris.area.chip": "Area",
+
+  "oscris.area.remove": "Remove the {{name}} area",
+
+  "oscris.search.type.head": "Item type",
+
+  "oscris.search.type.publication": "Documents",
+
+  "oscris.search.type.person": "Researchers",
+
+  "oscris.search.type.orgunit": "Institutions",
+
+  "oscris.orgunit.researchers.view": "View researchers",
+
+  "oscris.browse.head": "Browse",
+
+  "oscris.browse.search.title": "Search",
+
+  "oscris.browse.search.subtitle": "Documents",
+
+  "oscris.browse.collections.title": "Collections",
+
+  "oscris.browse.collections.subtitle": "In this country",
+
+  "oscris.browse.date.title": "Date",
+
+  "oscris.browse.date.subtitle": "Most recent documents",
+
+  "oscris.browse.author.title": "Author",
+
+  "oscris.browse.author.subtitle": "Different authors",
+
+  "oscris.browse.title.title": "Title",
+
+  "oscris.browse.title.subtitle": "Documents from A to Z",
+
+  "oscris.browse.subject.title": "Subject",
+
+  "oscris.browse.subject.subtitle": "Different subjects",
 }

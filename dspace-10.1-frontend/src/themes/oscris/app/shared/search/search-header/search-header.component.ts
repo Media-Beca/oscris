@@ -1,12 +1,17 @@
 import {
   Component,
+  inject,
   Input,
+  OnChanges,
+  OnDestroy,
 } from '@angular/core';
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { AreaQuery } from '../../subject-areas/subject-areas';
 import { OscrisSearchExportComponent } from '../search-export/search-export.component';
 import { SharedSearch } from '../shared-filter/shared-search.service';
+import { OscrisPageExportService } from './page-export.service';
 
 /**
  * Cabecera de las páginas de búsqueda: título, subtítulo y botón de exportación. Se dibuja encima de todo el contenido
@@ -20,7 +25,7 @@ import { SharedSearch } from '../shared-filter/shared-search.service';
     TranslateModule,
   ],
 })
-export class OscrisSearchHeaderComponent {
+export class OscrisSearchHeaderComponent implements OnChanges, OnDestroy {
 
   /** Configuración de búsqueda (publication, person, orgunit...): decide el título y el subtítulo */
   @Input() configuration: string;
@@ -30,6 +35,9 @@ export class OscrisSearchHeaderComponent {
   /** Búsqueda de los documentos compartidos entre dos países: el título nombra a los dos */
   @Input() shared: SharedSearch | null = null;
 
+  /** Área temática del encabezado: da el título a la búsqueda */
+  @Input() area: AreaQuery | null = null;
+
   /** Total de resultados, para el aviso del límite de exportación */
   @Input() total: number;
 
@@ -38,8 +46,30 @@ export class OscrisSearchHeaderComponent {
   /** Si es falso solo se dibujan los botones (búsquedas incrustadas que no llevan título) */
   @Input() showTitle = true;
 
+  /** En la página de un país no se dibuja nada: ella ya dice dónde se está y coloca el botón de exportar */
+  @Input() titleHidden = false;
+
+  private readonly pageExport = inject(OscrisPageExportService);
+
   /** Entidades con subtítulo explicativo bajo el título (oscris.search.<configuración>.subtitle) */
   private readonly subtitled = ['publication', 'person', 'project', 'orgunit'];
+
+  ngOnChanges(): void {
+    if (this.titleHidden) {
+      this.pageExport.current.set({
+        searchConfig: this.searchConfig,
+        total: this.total,
+        showCsv: this.showCsvExport,
+        citations: this.showCitations,
+      });
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.titleHidden) {
+      this.pageExport.current.set(null);
+    }
+  }
 
   /** Título de la búsqueda de documentos compartidos (null en cualquier otra búsqueda) */
   get sharedTitleKey(): string | null {

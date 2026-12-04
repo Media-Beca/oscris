@@ -4,6 +4,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FilterType } from '@dspace/core/shared/search/models/filter-type.model';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { map } from 'rxjs/operators';
@@ -13,6 +14,7 @@ import { SearchConfigurationService } from '../../../../../../app/shared/search/
 import { SearchFilterComponent } from '../../../../../../app/shared/search/search-filters/search-filter/search-filter.component';
 import { SearchFiltersComponent as BaseComponent } from '../../../../../../app/shared/search/search-filters/search-filters.component';
 import { OscrisCountryFilterComponent } from '../country-filter/country-filter.component';
+import { OscrisTypeFilterComponent } from '../type-filter/type-filter.component';
 
 @Component({
   selector: 'ds-themed-search-filters',
@@ -29,12 +31,16 @@ import { OscrisCountryFilterComponent } from '../country-filter/country-filter.c
     AsyncPipe,
     NgxSkeletonLoaderModule,
     OscrisCountryFilterComponent,
+    OscrisTypeFilterComponent,
     RouterLink,
     SearchFilterComponent,
     TranslateModule,
   ],
 })
 export class SearchFiltersComponent extends BaseComponent implements OnInit {
+
+  /** Los filtros de fecha van antes que el de país */
+  readonly dateType = FilterType.range;
 
   override ngOnInit(): void {
     super.ngOnInit();

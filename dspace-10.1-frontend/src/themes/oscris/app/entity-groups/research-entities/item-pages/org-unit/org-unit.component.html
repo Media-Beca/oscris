@@ -55,8 +55,17 @@
         <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
         <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
         <ds-oscris-stat-card [label]="'oscris.stat.location' | translate" [value]="location" icon="fa-location-dot" [text]="true"></ds-oscris-stat-card>
-        <ds-oscris-stat-card [label]="'oscris.stat.researchers' | translate" [value]="researchersCount"
-                             [dark]="true" icon="fa-users"></ds-oscris-stat-card>
+        <!-- Los investigadores no se listan en la ficha: la tarjeta abre su búsqueda -->
+        @if (researchersCount) {
+          <a class="oscris-stat-link" routerLink="/search" [queryParams]="researchersParams">
+            <ds-oscris-stat-card [label]="'oscris.stat.researchers' | translate" [value]="researchersCount"
+                                 [hint]="'oscris.orgunit.researchers.view' | translate"
+                                 [dark]="true" icon="fa-users"></ds-oscris-stat-card>
+          </a>
+        } @else {
+          <ds-oscris-stat-card [label]="'oscris.stat.researchers' | translate" [value]="researchersCount"
+                               [dark]="true" icon="fa-users"></ds-oscris-stat-card>
+        }
       </div>
     </section>
 
@@ -68,17 +77,6 @@
       <ds-oscris-related-list configuration="default-relationships" filterName="isOrgUnitOfPublication"
                               layout="documents" [uuid]="object.uuid" [size]="4"></ds-oscris-related-list>
     </section>
-
-    <!-- Investigadores -->
-    @if (researchersCount) {
-      <section class="oscris-no-print">
-        <h2 class="oscris-section-heading large">
-          <span class="fas fa-users" aria-hidden="true"></span> {{ 'oscris.orgunit.researchers' | translate }}
-        </h2>
-        <ds-oscris-related-list configuration="person-relationships" filterName="isOrgUnitOfPerson"
-                                layout="people" [uuid]="object.uuid" [size]="6"></ds-oscris-related-list>
-      </section>
-    }
   </div>
 
   <div class="mt-5 oscris-no-print">

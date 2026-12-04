@@ -1,10 +1,13 @@
+import { TestBed } from '@angular/core/testing';
+
+import { OscrisPageExportService } from './page-export.service';
 import { OscrisSearchHeaderComponent } from './search-header.component';
 
 describe('OscrisSearchHeaderComponent', () => {
   let component: OscrisSearchHeaderComponent;
 
   beforeEach(() => {
-    component = new OscrisSearchHeaderComponent();
+    component = TestBed.runInInjectionContext(() => new OscrisSearchHeaderComponent());
   });
 
   it('shows a subtitle for the entities that have one', () => {
@@ -53,5 +56,17 @@ describe('OscrisSearchHeaderComponent', () => {
     component.configuration = 'publication';
     component.showTitle = false;
     expect(component.showCitations).toBeFalse();
+  });
+
+  it('hands over the export to the country page while it is shown', () => {
+    const pageExport = TestBed.inject(OscrisPageExportService);
+    component.configuration = 'publication';
+    component.total = 12;
+    component.titleHidden = true;
+    component.ngOnChanges();
+    expect(pageExport.current()).toEqual(jasmine.objectContaining({ total: 12, citations: true }));
+
+    component.ngOnDestroy();
+    expect(pageExport.current()).toBeNull();
   });
 });

@@ -1,0 +1,46 @@
+.oscris-subject-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--bs-secondary-color);
+  border-radius: var(--bs-border-radius);
+
+  // En el móvil el encabezado va justo: menos margen (el icono más el margen siguen siendo 24 px para el dedo)
+  @include media-breakpoint-down(sm) {
+    padding-inline: 0.25rem;
+  }
+
+  &.health {
+    --oscris-area-color: #e11d48;
+  }
+
+  &.environment {
+    --oscris-area-color: #059669;
+  }
+
+  svg {
+    flex: 0 0 auto;
+    color: var(--oscris-area-color);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--oscris-area-color);
+  }
+}
+
+// En modo oscuro, los tonos claros del diseño original
+:host-context([data-bs-theme=dark]) {
+  .oscris-subject-link.health {
+    --oscris-area-color: #fb7185;
+  }
+
+  .oscris-subject-link.environment {
+    --oscris-area-color: #34d399;
+  }
+}

@@ -10,6 +10,9 @@
       {{ value ?? '–' }}
     }
   </span>
+  @if (hint) {
+    <span class="oscris-stat-hint">{{ hint }} <span class="fas fa-arrow-right" aria-hidden="true"></span></span>
+  }
   @if (icon && dark) {
     <span class="fas {{ icon }} oscris-stat-icon" aria-hidden="true"></span>
   }

@@ -116,8 +116,9 @@
 
 <ng-template #searchForm>
   @let shared = shared$ | async;
+  @let area = area$ | async;
   <ds-search-form id="search-form"
-    [query]="shared ? shared.rest : (searchOptions$ | async)?.query"
+    [query]="shared ? shared.rest : area ? area.rest : (searchOptions$ | async)?.query"
     [scope]="(searchOptions$ | async)?.scope"
     [hideScopeInUrl]="hideScopeInUrl"
     [currentUrl]="searchLink"
@@ -130,6 +131,13 @@
       @if (shared) {
         <ds-oscris-shared-filter [shared]="shared"></ds-oscris-shared-filter>
       }
+      @if (area) {
+        <button type="button" class="badge bg-primary me-1 mb-1 border-0 oscris-area-filter" (click)="removeArea(area)"
+                [attr.aria-label]="'oscris.area.remove' | translate: { name: ('oscris.area.' + area.area + '.label' | translate) }">
+          {{ 'oscris.area.chip' | translate }}: {{ 'oscris.area.' + area.area + '.label' | translate }}
+          <span class="ps-1" aria-hidden="true">×</span>
+        </button>
+      }
       <ds-search-labels [inPlaceSearch]="inPlaceSearch">
       </ds-search-labels>
     </div>
@@ -141,7 +149,9 @@
     [configuration]="currentConfiguration$ | async"
     [searchConfig]="searchOptions$ | async"
     [shared]="shared$ | async"
+    [area]="area$ | async"
     [total]="(resultsRD$ | async)?.payload?.totalElements"
     [showCsvExport]="showCsvExport"
-    [showTitle]="searchEnabled"></ds-oscris-search-header>
+    [showTitle]="searchEnabled"
+    [titleHidden]="onCommunityPage"></ds-oscris-search-header>
 </ng-template>

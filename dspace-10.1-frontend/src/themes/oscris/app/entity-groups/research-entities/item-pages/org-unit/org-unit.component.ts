@@ -25,8 +25,8 @@ import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.
 
 /**
  * Ficha de institución de OSCRIS: cabecera con logo, país y enlace ROR; conteos de documentos, proyectos
- * e investigadores; documentos recientes y lista de investigadores. El botón de exportar abre el diálogo de
- * impresión del navegador (guardar como PDF) con una hoja de estilos de impresión limpia.
+ * e investigadores y documentos recientes. Los investigadores se ven en su búsqueda, desde la tarjeta con su cifra. El
+ * botón de exportar abre el diálogo de impresión del navegador (guardar como PDF) con una hoja de estilos de impresión limpia.
  */
 @listableObjectComponent('OrgUnit', ViewMode.StandalonePage, Context.Any, 'oscris')
 @Component({
@@ -62,6 +62,8 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
   documentsCount: number;
   projectsCount: number;
   researchersCount: number;
+  /** Búsqueda de los investigadores de la institución */
+  researchersParams: { [key: string]: string };
 
   ngOnInit(): void {
     super.ngOnInit();
@@ -77,6 +79,7 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfOrgUnit').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfOrgUnit').length;
     this.researchersCount = this.object.allMetadataValues('relation.isPersonOfOrgUnit').length;
+    this.researchersParams = { 'configuration': 'person-relationships', 'f.isOrgUnitOfPerson': `${this.object.uuid},equals` };
   }
 
   print(): void {

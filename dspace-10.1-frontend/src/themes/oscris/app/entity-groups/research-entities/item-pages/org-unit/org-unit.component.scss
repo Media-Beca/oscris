@@ -1,1 +1,17 @@
 // Los estilos de la ficha de institución son comunes con la ficha de investigador y viven en styles/_global-styles.scss
+
+// La tarjeta de investigadores es un enlace a su búsqueda
+.oscris-stat-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--bs-border-radius-lg);
+  transition: transform 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    transform: translateY(-2px);
+  }
+}

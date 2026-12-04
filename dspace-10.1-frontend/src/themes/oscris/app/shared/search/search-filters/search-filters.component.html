@@ -4,13 +4,28 @@
   <h2>{{filterLabel+'.filters.head' | translate}}</h2>
 }
 
-<!-- OSCRIS: el filtro "País" va primero en todas las búsquedas -->
+<!-- OSCRIS: el orden es fecha, país y el resto, en todas las búsquedas -->
+@if ((filters | async)?.hasSucceeded) {
+  <div class="oscris-date-filters" [class.visually-hidden]="getCurrentFiltersComputed(this.currentConfiguration) < (filters | async)?.payload?.length">
+    @for (filter of (filters | async)?.payload; track filter.name) {
+      @if (filter.filterType === dateType) {
+        <ds-search-filter (isVisibilityComputed)="countFiltersWithComputedVisibility($event)" [scope]="currentScope" [filter]="filter" [inPlaceSearch]="inPlaceSearch" [refreshFilters]="refreshFilters"></ds-search-filter>
+      }
+    }
+  </div>
+}
+
+<!-- Fuera de los bloques de arriba y abajo para que no se vuelva a crear cada vez que se recargan los filtros -->
 <ds-oscris-country-filter [configuration]="currentConfiguration" [scope]="currentScope"></ds-oscris-country-filter>
+<!-- En la página de un país ocupa el lugar del filtro "País" -->
+<ds-oscris-type-filter [configuration]="currentConfiguration" [scope]="currentScope"></ds-oscris-type-filter>
 
 @if ((filters | async)?.hasSucceeded) {
   <div [class.visually-hidden]="getCurrentFiltersComputed(this.currentConfiguration) < (filters | async)?.payload?.length">
     @for (filter of (filters | async)?.payload; track filter.name) {
-      <ds-search-filter [class.d-none]="filter.name === 'organizationAddressCountry'" (isVisibilityComputed)="countFiltersWithComputedVisibility($event)" [scope]="currentScope" [filter]="filter" [inPlaceSearch]="inPlaceSearch" [refreshFilters]="refreshFilters"></ds-search-filter>
+      @if (filter.filterType !== dateType) {
+        <ds-search-filter [class.d-none]="filter.name === 'organizationAddressCountry'" (isVisibilityComputed)="countFiltersWithComputedVisibility($event)" [scope]="currentScope" [filter]="filter" [inPlaceSearch]="inPlaceSearch" [refreshFilters]="refreshFilters"></ds-search-filter>
+      }
     }
   </div>
 }

@@ -373,13 +373,18 @@ ds-base-search-filters {
     }
   }
 
-  // Filtro "País" del tema, debajo de la cabecera y encima de los filtros de DSpace
-  > ds-oscris-country-filter {
+  // Debajo de la cabecera: filtro de fecha, filtro "País" del tema y el resto de filtros de DSpace
+  > div, > ngx-skeleton-loader {
     grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  > .oscris-date-filters {
     grid-row: 2;
   }
 
-  > div, > ngx-skeleton-loader {
+  // Solo uno de los dos tiene contenido: "País" en la búsqueda y "Tipo de ítem" en la página de un país
+  > ds-oscris-country-filter, > ds-oscris-type-filter {
     grid-column: 1 / -1;
     grid-row: 3;
   }

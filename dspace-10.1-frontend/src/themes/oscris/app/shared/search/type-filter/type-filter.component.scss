@@ -1,0 +1,15 @@
+// La tarjeta, el título y la opción toman los estilos globales de los demás filtros (_global-styles.scss)
+:host {
+  display: block;
+}
+
+li label {
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+}
+
+.oscris-type-message {
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+}

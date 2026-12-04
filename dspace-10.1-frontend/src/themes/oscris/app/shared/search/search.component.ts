@@ -1,5 +1,6 @@
 import {
   AsyncPipe,
+  isPlatformBrowser,
   NgTemplateOutlet,
 } from '@angular/common';
 import {
@@ -9,6 +10,7 @@ import {
   inject,
   OnInit,
 } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { TranslateModule } from '@ngx-translate/core';
@@ -26,6 +28,10 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
+import {
+  AreaQuery,
+  parseAreaQuery,
+} from '../subject-areas/subject-areas';
 import { OscrisSearchHost } from './oscris-search-host';
 import { OscrisSearchHeaderComponent } from './search-header/search-header.component';
 import { OscrisSharedFilterComponent } from './shared-filter/shared-filter.component';
@@ -71,6 +77,12 @@ import {
 export class SearchComponent extends BaseComponent implements OnInit {
 
   private readonly sharedSearch = inject(OscrisSharedSearchService);
+  private readonly activatedRoute = inject(ActivatedRoute);
+
+  /** Si se está viendo un área temática del encabezado: el buscador no enseña su consulta, sino una etiqueta */
+  readonly area$: Observable<AreaQuery | null> = this.searchOptions$.pipe(
+    map((options) => parseAreaQuery(options?.query)),
+  );
 
   /**
    * Si se están buscando los documentos compartidos con otro país (el enlace del mapa), los nombres de los dos países. El
@@ -79,6 +91,39 @@ export class SearchComponent extends BaseComponent implements OnInit {
   readonly shared$: Observable<SharedSearch | null> = this.searchOptions$.pipe(
     switchMap((options) => this.sharedSearch.describe(options?.query, options?.scope)),
   );
+
+  /** En la página de un país el título de la búsqueda sobra */
+  get onCommunityPage(): boolean {
+    return this.router.url.startsWith('/communities/');
+  }
+
+  /** Quita el área temática y conserva lo que el usuario haya escrito */
+  removeArea(area: AreaQuery): void {
+    void this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams: { 'query': area.rest || null, 'spc.page': 1 },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  /**
+   * La página de un país (una comunidad) muestra de entrada solo sus documentos; investigadores e instituciones se ven al
+   * elegirlos en el filtro "Tipo de ítem". La configuración va en la dirección para que los filtros usen la misma.
+   */
+  private showDocumentsOnCommunityPage(): void {
+    if (this.configuration !== 'community') {
+      return;
+    }
+    this.configuration = 'publication';
+    if (isPlatformBrowser(this.platformId) && !this.activatedRoute.snapshot.queryParamMap.has('configuration')) {
+      void this.router.navigate([], {
+        relativeTo: this.activatedRoute,
+        queryParams: { configuration: 'publication' },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    }
+  }
 
   /** No vaciar los resultados al cambiar de vista (ver la explicación de la clase) */
   public changeViewMode(): void {
@@ -113,6 +158,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
       }
       retrieveSearchResults(searchOptions);
     };
+    this.showDocumentsOnCommunityPage();
     super.ngOnInit();
   }
 

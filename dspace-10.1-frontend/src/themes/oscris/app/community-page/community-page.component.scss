@@ -1,0 +1,27 @@
+// Bandera a la altura del nombre del país
+.oscris-community-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  ::ng-deep h1 {
+    margin-bottom: 0;
+  }
+}
+
+.oscris-community-flag {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 2.25rem;
+  object-fit: cover;
+  // Esquinas redondeadas como las tarjetas
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+
+  @include media-breakpoint-down(sm) {
+    width: 2.5rem;
+    height: 1.875rem;
+    border-radius: 0.5rem;
+  }
+}

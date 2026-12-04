@@ -9,12 +9,6 @@
   overflow: hidden;
   background-color: var(--bs-light);
   border-block: 1px solid var(--bs-border-color);
-  // Sombra en el borde de abajo (la de las tarjetas) y la misma, reflejada, en el de arriba. El color cambia con el modo
-  box-shadow:
-    0 4px 6px -1px var(--oscris-edge-shadow),
-    0 2px 4px -2px var(--oscris-edge-shadow),
-    0 -4px 6px -1px var(--oscris-edge-shadow),
-    0 -2px 4px -2px var(--oscris-edge-shadow);
   // En pantallas táctiles, con el mapa entero un dedo en vertical sigue desplazando la página y el pellizco es del mapa
   touch-action: pan-y;
 

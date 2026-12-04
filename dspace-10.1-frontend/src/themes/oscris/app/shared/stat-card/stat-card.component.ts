@@ -29,6 +29,9 @@ export class OscrisStatCardComponent {
 
   @Input() dark = false;
 
+  /** Texto pequeño bajo el valor cuando la tarjeta es un enlace ("Ver investigadores") */
+  @Input() hint?: string;
+
   /** En el modo claro, alinea el valor a texto en lugar de número grande (p. ej. una ubicación) */
   @Input() text = false;
 
