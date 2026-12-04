@@ -373,9 +373,15 @@ ds-base-search-filters {
     }
   }
 
-  > div, > ngx-skeleton-loader {
+  // Filtro "País" del tema, debajo de la cabecera y encima de los filtros de DSpace
+  > ds-oscris-country-filter {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+
+  > div, > ngx-skeleton-loader {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 }
 

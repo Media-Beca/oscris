@@ -12,6 +12,9 @@ services:
     container_name: oscris-dspace
     # Variante -test: trae la configuración de desarrollo (CORS hacia localhost:4000, etc.)
     image: docker.io/dspace/dspace:dspace-10.1-test
+    # Filtros de búsqueda de OSCRIS (ruta relativa a la carpeta del primer compose: dspace-10.1-frontend/docker)
+    volumes:
+      - ../../docker/dspace-config/discovery.xml:/dspace/config/spring/api/discovery.xml:ro
   dspacedb:
     container_name: oscris-dspacedb
     # No existe tag 10.1 para esta imagen; se usa la rama 10_x (solo carga el dump SQL de demo).

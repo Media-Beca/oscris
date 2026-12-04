@@ -1,0 +1,27 @@
+<div class="modal-header">
+  <h2 class="modal-title h5" id="oscris-cite-title">{{ 'oscris.cite.title' | translate }}</h2>
+  <button type="button" class="btn-close" [attr.aria-label]="'oscris.cite.close' | translate" (click)="activeModal.dismiss()"></button>
+</div>
+<div class="modal-body">
+  <div class="btn-group mb-3" role="group" [attr.aria-label]="'oscris.cite.format' | translate">
+    @for (format of formats; track format.id) {
+      <button type="button" class="btn btn-sm" [class.btn-primary]="selected() === format"
+              [class.btn-outline-primary]="selected() !== format" [attr.aria-pressed]="selected() === format"
+              (click)="select(format)">{{ format.label }}</button>
+    }
+  </div>
+  <pre class="oscris-citation" tabindex="0">{{ citation }}</pre>
+</div>
+<div class="modal-footer">
+  <span class="visually-hidden" role="status">{{ copied() ? ('oscris.cite.copied' | translate) : '' }}</span>
+  @if (selected().extension) {
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="download()">
+      <span class="fas fa-download me-1" aria-hidden="true"></span>
+      {{ 'oscris.cite.download' | translate }}
+    </button>
+  }
+  <button type="button" class="btn btn-primary btn-sm" (click)="copy()">
+    <span class="fas me-1" [class.fa-copy]="!copied()" [class.fa-check]="copied()" aria-hidden="true"></span>
+    {{ (copied() ? 'oscris.cite.copied' : 'oscris.cite.copy') | translate }}
+  </button>
+</div>

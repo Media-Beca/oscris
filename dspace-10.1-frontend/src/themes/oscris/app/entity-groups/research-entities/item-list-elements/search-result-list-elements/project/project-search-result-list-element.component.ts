@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Context } from '@dspace/core/shared/context.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { ProjectSearchResultListElementComponent as BaseComponent } from '../../../../../../../../app/entity-groups/research-entities/item-list-elements/search-result-list-elements/project/project-search-result-list-element.component';
 import { MetadataDirective } from '../../../../../../../../app/shared/metadata.directive';
@@ -22,6 +23,7 @@ import { listableObjectComponent } from '../../../../../../../../app/shared/obje
     MetadataDirective,
     RouterLink,
     ThemedBadgesComponent,
+    TranslateModule,
   ],
 })
 export class ProjectSearchResultListElementComponent extends BaseComponent {

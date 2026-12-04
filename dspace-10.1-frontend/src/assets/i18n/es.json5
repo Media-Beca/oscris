@@ -1504,11 +1504,11 @@
 
   "collection.source.update.notifications.error.title": "Error del Servidor",
 
-  "communityList.breadcrumbs": "Lista de comunidades",
+  "communityList.breadcrumbs": "Países",
 
-  "communityList.tabTitle": "Lista de comunidades",
+  "communityList.tabTitle": "Países",
 
-  "communityList.title": "Lista de Comunidades",
+  "communityList.title": "Países",
 
   "communityList.showMore": "Mostrar más",
 
@@ -3710,7 +3710,7 @@
 
   "menu.section.browse_global_by_title": "Por titulo",
 
-  "menu.section.browse_global_communities_and_collections": "Comunidades",
+  "menu.section.browse_global_communities_and_collections": "Países",
 
   "menu.section.browse_global_geospatial_map": "Por geolocalización (Mapa)",
 
@@ -4872,7 +4872,7 @@
 
   "search.filters.applied.f.has_geospatial_metadata": "Tiene localización geográfica",
 
-  "search.filters.applied.f.itemtype": "Tipo",
+  "search.filters.applied.f.itemtype": "Tipo de documento",
 
   "search.filters.applied.f.namedresourcetype": "Estado",
 
@@ -4998,11 +4998,11 @@
 
   "search.filters.filter.original_bundle_descriptions.label": "Buscar por descripción del archivo",
 
-  "search.filters.filter.itemtype.head": "Tipo",
+  "search.filters.filter.itemtype.head": "Tipo de documento",
 
-  "search.filters.filter.itemtype.placeholder": "Tipo",
+  "search.filters.filter.itemtype.placeholder": "Buscar tipo",
 
-  "search.filters.filter.itemtype.label": "Búsqueda de Tipo",
+  "search.filters.filter.itemtype.label": "Buscar tipo",
 
   "search.filters.filter.jobTitle.head": "Puesto de trabajo",
 
@@ -7911,10 +7911,15 @@
   "oscris.home.search.placeholder": "Busca investigadores, instituciones o conjuntos de datos...",
 
   "oscris.home.search.submit": "Buscar",
+
   "oscris.suggest.label": "Sugerencias de búsqueda",
+
   "oscris.suggest.documents": "Documentos",
+
   "oscris.suggest.researchers": "Investigadores",
+
   "oscris.suggest.institutions": "Instituciones",
+
   "oscris.suggest.count": "{{count}} sugerencias disponibles",
 
   "oscris.kpi.label": "Resumen del repositorio",
@@ -7934,7 +7939,9 @@
   "oscris.kpi.projects.title": "Proyectos",
 
   "oscris.kpi.projects.subtitle": "Iniciativas de investigación",
+
   "oscris.kpi.countries.title": "Países",
+
   "oscris.kpi.countries.subtitle": "Con documentos cargados",
 
   "oscris.top-institutions.title": "Instituciones",
@@ -8042,12 +8049,19 @@
   "oscris.search.orgunit.subtitle": "Descubre las instituciones que forman parte de la red regional de investigación.",
 
   "oscris.search.export": "Exportar",
+
   "oscris.search.export.heading": "Exportar resultados de la búsqueda",
+
   "oscris.search.export.limit": "Solo se exportarán los primeros {{limit}} elementos",
+
   "oscris.search.export.csv": "Tabla de metadatos (CSV)",
+
   "oscris.search.export.ris": "RIS (Zotero, Mendeley, EndNote)",
+
   "oscris.search.export.bibtex": "BibTeX (LaTeX)",
+
   "oscris.search.export.empty": "No hay resultados para exportar",
+
   "oscris.search.export.error": "No se pudo generar el archivo de exportación",
 
   "oscris.login.title": "Acceso seguro",
@@ -8059,28 +8073,36 @@
   "oscris.map.label": "Mapa del Caribe insular con sus países; el tamaño de cada punto indica el número de documentos del país",
 
   "oscris.map.institutions": "Instituciones",
+
   "oscris.map.documents": "Documentos",
+
   "oscris.map.no-data": "Sin instituciones todavía",
 
   "oscris.map.empty": "Todavía no hay instituciones en la región.",
 
   "oscris.map.others": "Otros países:",
+
   "oscris.map.connections": "Países conectados",
+
   "oscris.map.shared": "Documentos en común",
+
   "oscris.map.zoom": "Zoom del mapa",
+
   "oscris.map.zoom-in": "Acercar mapa",
+
   "oscris.map.zoom-out": "Alejar mapa",
+
   "oscris.map.zoom-reset": "Restablecer vista",
+
   "oscris.chart.expand": "Ampliar gráfico",
+
   "oscris.chart.close": "Cerrar gráfico",
 
   "oscris.home.recent": "Documentos recientes",
 
   "oscris.theme.to-light": "Cambiar a modo claro",
+
   "oscris.theme.to-dark": "Cambiar a modo oscuro",
-
-
-
 
   "search.filters.filter.birthDate.min.label": "Desde",
 
@@ -8218,7 +8240,6 @@
 
   "cookies.consent.app.description.dimensions": "Muestra las citas de un documento según Dimensions (servicio de terceros)",
 
-  // Filtros de búsqueda: títulos de las facetas y etiquetas de los filtros aplicados
   "search.filters.applied.f.editor": "Editor/a",
 
   "search.filters.filter.editor.head": "Editor/a",
@@ -8518,4 +8539,224 @@
   "oscris.person.scholar.profile": "Google Scholar",
 
   "oscris.person.scholar.search": "Buscar en Google Scholar",
+
+  "oscris.cite.close": "Cerrar",
+
+  "oscris.cite.copied": "Copiado",
+
+  "oscris.cite.copy": "Copiar",
+
+  "oscris.cite.download": "Descargar",
+
+  "oscris.cite.format": "Formato de la cita",
+
+  "oscris.cite.title": "Cómo citar",
+
+  "oscris.countries.coming-soon": "Próximamente",
+
+  "oscris.countries.others": "Otras comunidades",
+
+  "oscris.metrics.access.closed": "Acceso cerrado",
+
+  "oscris.metrics.access.open": "Acceso abierto",
+
+  "oscris.metrics.access.source": "Fuente: OpenAlex",
+
+  "oscris.search.country.head": "País",
+
+  "oscris.search.country.empty": "Ningún país con resultados",
+
+  "oscris.search.country.more": "Mostrar más",
+
+  "oscris.search.country.less": "Mostrar menos",
+
+  "search.filters.filter.institution.head": "Institución",
+
+  "search.filters.filter.institution.placeholder": "Buscar institución",
+
+  "search.filters.filter.institution.label": "Buscar institución",
+
+  "search.filters.applied.f.institution": "Institución",
+
+  "search.filters.filter.itemlanguage.head": "Idioma",
+
+  "search.filters.filter.itemlanguage.placeholder": "Buscar idioma",
+
+  "search.filters.filter.itemlanguage.label": "Buscar idioma",
+
+  "search.filters.applied.f.itemlanguage": "Idioma",
+
+  "search.filters.filter.publicationsource.head": "Revista o fuente",
+
+  "search.filters.filter.publicationsource.placeholder": "Buscar revista",
+
+  "search.filters.filter.publicationsource.label": "Buscar revista",
+
+  "search.filters.applied.f.publicationsource": "Revista o fuente",
+
+  "search.filters.filter.activityyear.head": "Año de actividad",
+
+  "search.filters.filter.activityyear.placeholder": "Buscar año",
+
+  "search.filters.filter.activityyear.label": "Buscar año",
+
+  "search.filters.applied.f.activityyear": "Año de actividad",
+
+  "search.filters.filter.activityyear.max.label": "Hasta",
+
+  "search.filters.filter.activityyear.max.placeholder": "Año máximo",
+
+  "search.filters.filter.activityyear.min.label": "Desde",
+
+  "search.filters.filter.activityyear.min.placeholder": "Año mínimo",
+
+  "search.filters.applied.f.activityyear.min": "Actividad desde",
+
+  "search.filters.applied.f.activityyear.max": "Actividad hasta",
+
+  "search.filters.itemlanguage.en": "Inglés",
+
+  "search.filters.itemlanguage.es": "Español",
+
+  "search.filters.itemlanguage.fr": "Francés",
+
+  "search.filters.itemlanguage.ht": "Criollo haitiano",
+
+  "search.filters.itemlanguage.nl": "Neerlandés",
+
+  "search.filters.itemlanguage.pt": "Portugués",
+
+  "search.filters.itemlanguage.de": "Alemán",
+
+  "search.filters.itemlanguage.it": "Italiano",
+
+  "search.filters.itemlanguage.ru": "Ruso",
+
+  "search.filters.itemlanguage.zh": "Chino",
+
+  "search.filters.itemlanguage.zh-cn": "Chino",
+
+  "search.filters.itemlanguage.ja": "Japonés",
+
+  "search.filters.itemlanguage.ko": "Coreano",
+
+  "search.filters.itemlanguage.ar": "Árabe",
+
+  "search.filters.itemlanguage.la": "Latín",
+
+  "search.filters.itemlanguage.ca": "Catalán",
+
+  "search.filters.itemlanguage.pl": "Polaco",
+
+  "search.filters.itemlanguage.tr": "Turco",
+
+  "search.filters.itemlanguage.id": "Indonesio",
+
+  "search.filters.itemlanguage.uk": "Ucraniano",
+
+  "search.filters.itemlanguage.he": "Hebreo",
+
+  "search.filters.itemlanguage.sv": "Sueco",
+
+  "search.filters.itemlanguage.cs": "Checo",
+
+  "search.filters.itemlanguage.el": "Griego",
+
+  "search.filters.itemlanguage.ang": "Inglés antiguo",
+
+  "search.filters.itemlanguage.br": "Bretón",
+
+  "search.filters.itemlanguage.ceb": "Cebuano",
+
+  "search.filters.itemlanguage.et": "Estonio",
+
+  "search.filters.itemlanguage.fa": "Persa",
+
+  "search.filters.itemlanguage.fi": "Finés",
+
+  "search.filters.itemlanguage.gl": "Gallego",
+
+  "search.filters.itemlanguage.hr": "Croata",
+
+  "search.filters.itemlanguage.hu": "Húngaro",
+
+  "search.filters.itemlanguage.is": "Islandés",
+
+  "search.filters.itemlanguage.lb": "Luxemburgués",
+
+  "search.filters.itemlanguage.lt": "Lituano",
+
+  "search.filters.itemlanguage.lv": "Letón",
+
+  "search.filters.itemlanguage.ng": "Ndonga",
+
+  "search.filters.itemlanguage.nn": "Noruego nynorsk",
+
+  "search.filters.itemlanguage.no": "Noruego",
+
+  "search.filters.itemlanguage.sk": "Eslovaco",
+
+  "search.filters.itemlanguage.sl": "Esloveno",
+
+  "search.filters.itemlanguage.tl": "Tagalo",
+
+  "search.filters.itemlanguage.trf": "Criollo inglés de Trinidad",
+
+  "search.filters.itemlanguage.uz": "Uzbeko",
+
+  "search.filters.itemlanguage.vi": "Vietnamita",
+
+  "search.filters.itemlanguage.war": "Waray",
+
+  "search.filters.itemlanguage.yi": "Yidis",
+
+  "oscris.search.view-details": "Ver detalles",
+
+  "search.filters.itemtype.Journal Article": "Artículo de revista",
+
+  "search.filters.itemtype.Review": "Artículo de revisión",
+
+  "search.filters.itemtype.Book Chapter": "Capítulo de libro",
+
+  "search.filters.itemtype.Conference Paper": "Ponencia de congreso",
+
+  "search.filters.itemtype.Preprint": "Prepublicación",
+
+  "search.filters.itemtype.Conference Abstract": "Resumen de congreso",
+
+  "search.filters.itemtype.Editorial": "Editorial",
+
+  "search.filters.itemtype.Book Review": "Reseña de libro",
+
+  "search.filters.itemtype.Reference Entry": "Entrada de obra de referencia",
+
+  "search.filters.itemtype.Other": "Otro",
+
+  "search.filters.itemtype.Book": "Libro",
+
+  "search.filters.itemtype.Dataset": "Conjunto de datos",
+
+  "search.filters.itemtype.Letter": "Carta",
+
+  "search.filters.itemtype.Erratum": "Fe de erratas",
+
+  "search.filters.itemtype.Report": "Informe",
+
+  "search.filters.itemtype.Paratext": "Paratexto",
+
+  "search.filters.itemtype.Peer Review": "Revisión por pares",
+
+  "search.filters.itemtype.Thesis": "Tesis",
+
+  "search.filters.itemtype.Supplementary Materials": "Material suplementario",
+
+  "search.filters.itemtype.Data Paper": "Artículo de datos",
+
+  "search.filters.itemtype.Standard": "Norma",
+
+  "search.filters.itemtype.Software": "Software",
+
+  "search.filters.itemtype.Retraction": "Retractación",
+
+  "search.filters.itemtype.Software Paper": "Artículo de software",
 }

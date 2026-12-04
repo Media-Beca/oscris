@@ -32,13 +32,8 @@ import {
 } from 'rxjs/operators';
 
 import { extractDoi } from '../doi.util';
+import { OscrisBadgeWidgetsService } from '../external-widgets/oscris-badge-widgets.service';
 import { OscrisConsentService } from '../external-widgets/oscris-consent.service';
-import { OscrisScriptLoaderService } from '../external-widgets/oscris-script-loader.service';
-
-/** Scripts oficiales de los widgets (ver docs.altmetric.com/badges, plu.mx/developers/widgets y badge.dimensions.ai) */
-const DIMENSIONS_SCRIPT = 'https://badge.dimensions.ai/badge.js';
-const ALTMETRIC_SCRIPT = 'https://embed.altmetric.com/assets/embed.js';
-const PLUMX_SCRIPT = 'https://cdn.plu.mx/widget-popup.js';
 
 /**
  * Tarjeta "Impact Metrics" de la ficha de documento:
@@ -65,7 +60,7 @@ export class OscrisImpactMetricsComponent implements OnInit {
   protected injector = inject(Injector);
   protected usageReports = inject(UsageReportDataService);
   protected orejime = inject(OrejimeService);
-  protected scripts = inject(OscrisScriptLoaderService);
+  protected widgets = inject(OscrisBadgeWidgetsService);
   protected consent = inject(OscrisConsentService);
   protected host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected destroyRef = inject(DestroyRef);
@@ -100,19 +95,13 @@ export class OscrisImpactMetricsComponent implements OnInit {
       }
       afterNextRender(() => {
         if (dimensions) {
-          this.scripts.load(DIMENSIONS_SCRIPT)
-            .then(() => (window as any).__dimensions_embed?.addBadges?.())
-            .catch(() => undefined);
+          this.widgets.refresh('dimensions');
         }
         if (altmetric) {
-          this.scripts.load(ALTMETRIC_SCRIPT)
-            .then(() => (window as any)._altmetric_embed_init?.())
-            .catch(() => undefined);
+          this.widgets.refresh('altmetric');
         }
         if (plumx) {
-          this.scripts.load(PLUMX_SCRIPT)
-            .then(() => (window as any).__plumX?.widgets?.init?.())
-            .catch(() => undefined);
+          this.widgets.refresh('plumx');
         }
       }, { injector: this.injector });
     });

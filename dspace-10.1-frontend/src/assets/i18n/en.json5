@@ -1504,11 +1504,11 @@
 
   "collection.source.update.notifications.error.title": "Server Error",
 
-  "communityList.breadcrumbs": "Community List",
+  "communityList.breadcrumbs": "Countries",
 
-  "communityList.tabTitle": "Community List",
+  "communityList.tabTitle": "Countries",
 
-  "communityList.title": "List of Communities",
+  "communityList.title": "Countries",
 
   "communityList.showMore": "Show More",
 
@@ -3710,7 +3710,7 @@
 
   "menu.section.browse_global_by_title": "By Title",
 
-  "menu.section.browse_global_communities_and_collections": "Communities & Collections",
+  "menu.section.browse_global_communities_and_collections": "Countries",
 
   "menu.section.browse_global_geospatial_map": "By Geolocation (Map)",
 
@@ -4872,7 +4872,7 @@
 
   "search.filters.applied.f.has_geospatial_metadata": "Has geographical location",
 
-  "search.filters.applied.f.itemtype": "Type",
+  "search.filters.applied.f.itemtype": "Document type",
 
   "search.filters.applied.f.namedresourcetype": "Status",
 
@@ -4998,9 +4998,9 @@
 
   "search.filters.filter.original_bundle_descriptions.label": "Search File description",
 
-  "search.filters.filter.itemtype.head": "Type",
+  "search.filters.filter.itemtype.head": "Document type",
 
-  "search.filters.filter.itemtype.placeholder": "Type",
+  "search.filters.filter.itemtype.placeholder": "Search type",
 
   "search.filters.filter.itemtype.label": "Search type",
 
@@ -7911,10 +7911,15 @@
   "oscris.home.search.placeholder": "Search researchers, institutions, or data sets...",
 
   "oscris.home.search.submit": "Search",
+
   "oscris.suggest.label": "Search suggestions",
+
   "oscris.suggest.documents": "Documents",
+
   "oscris.suggest.researchers": "Researchers",
+
   "oscris.suggest.institutions": "Institutions",
+
   "oscris.suggest.count": "{{count}} suggestions available",
 
   "oscris.kpi.label": "Repository overview",
@@ -7934,7 +7939,9 @@
   "oscris.kpi.projects.title": "Projects",
 
   "oscris.kpi.projects.subtitle": "Research initiatives",
+
   "oscris.kpi.countries.title": "Countries",
+
   "oscris.kpi.countries.subtitle": "With loaded documents",
 
   "oscris.top-institutions.title": "Institutions",
@@ -8042,12 +8049,19 @@
   "oscris.search.orgunit.subtitle": "Discover the institutions that take part in the regional research network.",
 
   "oscris.search.export": "Export",
+
   "oscris.search.export.heading": "Export search results",
+
   "oscris.search.export.limit": "Only the first {{limit}} items will be exported",
+
   "oscris.search.export.csv": "Metadata table (CSV)",
+
   "oscris.search.export.ris": "RIS (Zotero, Mendeley, EndNote)",
+
   "oscris.search.export.bibtex": "BibTeX (LaTeX)",
+
   "oscris.search.export.empty": "There are no results to export",
+
   "oscris.search.export.error": "The export file could not be generated",
 
   "oscris.login.title": "Secure Access",
@@ -8059,28 +8073,36 @@
   "oscris.map.label": "Map of the insular Caribbean with its countries; the size of each dot shows the number of documents of the country",
 
   "oscris.map.institutions": "Institutions",
+
   "oscris.map.documents": "Documents",
+
   "oscris.map.no-data": "No institutions yet",
 
   "oscris.map.empty": "No institutions in the region yet.",
 
   "oscris.map.others": "Other countries:",
+
   "oscris.map.connections": "Connected countries",
+
   "oscris.map.shared": "Shared documents",
+
   "oscris.map.zoom": "Map zoom",
+
   "oscris.map.zoom-in": "Zoom in",
+
   "oscris.map.zoom-out": "Zoom out",
+
   "oscris.map.zoom-reset": "Reset view",
+
   "oscris.chart.expand": "Enlarge chart",
+
   "oscris.chart.close": "Close chart",
 
   "oscris.home.recent": "Recent Documents",
 
   "oscris.theme.to-light": "Switch to light mode",
+
   "oscris.theme.to-dark": "Switch to dark mode",
-
-
-
 
   "search.filters.filter.birthDate.min.label": "Start",
 
@@ -8218,7 +8240,6 @@
 
   "cookies.consent.app.description.dimensions": "Shows the number of citations of a document according to Dimensions (third-party service)",
 
-  // Search filters: facet headings and applied-filter chips
   "search.filters.applied.f.editor": "Editor",
 
   "search.filters.filter.editor.head": "Editor",
@@ -8518,4 +8539,176 @@
   "oscris.person.scholar.profile": "Google Scholar",
 
   "oscris.person.scholar.search": "Search on Google Scholar",
+
+  "oscris.cite.close": "Close",
+
+  "oscris.cite.copied": "Copied",
+
+  "oscris.cite.copy": "Copy",
+
+  "oscris.cite.download": "Download",
+
+  "oscris.cite.format": "Citation format",
+
+  "oscris.cite.title": "Cite",
+
+  "oscris.countries.coming-soon": "Coming soon",
+
+  "oscris.countries.others": "Other communities",
+
+  "oscris.metrics.access.closed": "Closed access",
+
+  "oscris.metrics.access.open": "Open access",
+
+  "oscris.metrics.access.source": "Source: OpenAlex",
+
+  "oscris.search.country.head": "Country",
+
+  "oscris.search.country.empty": "No countries with results",
+
+  "oscris.search.country.more": "Show more",
+
+  "oscris.search.country.less": "Show less",
+
+  "search.filters.filter.institution.head": "Institution",
+
+  "search.filters.filter.institution.placeholder": "Search institution",
+
+  "search.filters.filter.institution.label": "Search institution",
+
+  "search.filters.applied.f.institution": "Institution",
+
+  "search.filters.filter.itemlanguage.head": "Language",
+
+  "search.filters.filter.itemlanguage.placeholder": "Search language",
+
+  "search.filters.filter.itemlanguage.label": "Search language",
+
+  "search.filters.applied.f.itemlanguage": "Language",
+
+  "search.filters.filter.publicationsource.head": "Journal or source",
+
+  "search.filters.filter.publicationsource.placeholder": "Search journal",
+
+  "search.filters.filter.publicationsource.label": "Search journal",
+
+  "search.filters.applied.f.publicationsource": "Journal or source",
+
+  "search.filters.filter.activityyear.head": "Activity year",
+
+  "search.filters.filter.activityyear.placeholder": "Search year",
+
+  "search.filters.filter.activityyear.label": "Search year",
+
+  "search.filters.applied.f.activityyear": "Activity year",
+
+  "search.filters.filter.activityyear.max.label": "End",
+
+  "search.filters.filter.activityyear.max.placeholder": "Maximum year",
+
+  "search.filters.filter.activityyear.min.label": "Start",
+
+  "search.filters.filter.activityyear.min.placeholder": "Minimum year",
+
+  "search.filters.applied.f.activityyear.min": "Activity from",
+
+  "search.filters.applied.f.activityyear.max": "Activity to",
+
+  "search.filters.itemlanguage.en": "English",
+
+  "search.filters.itemlanguage.es": "Spanish",
+
+  "search.filters.itemlanguage.fr": "French",
+
+  "search.filters.itemlanguage.ht": "Haitian Creole",
+
+  "search.filters.itemlanguage.nl": "Dutch",
+
+  "search.filters.itemlanguage.pt": "Portuguese",
+
+  "search.filters.itemlanguage.de": "German",
+
+  "search.filters.itemlanguage.it": "Italian",
+
+  "search.filters.itemlanguage.ru": "Russian",
+
+  "search.filters.itemlanguage.zh": "Chinese",
+
+  "search.filters.itemlanguage.zh-cn": "Chinese",
+
+  "search.filters.itemlanguage.ja": "Japanese",
+
+  "search.filters.itemlanguage.ko": "Korean",
+
+  "search.filters.itemlanguage.ar": "Arabic",
+
+  "search.filters.itemlanguage.la": "Latin",
+
+  "search.filters.itemlanguage.ca": "Catalan",
+
+  "search.filters.itemlanguage.pl": "Polish",
+
+  "search.filters.itemlanguage.tr": "Turkish",
+
+  "search.filters.itemlanguage.id": "Indonesian",
+
+  "search.filters.itemlanguage.uk": "Ukrainian",
+
+  "search.filters.itemlanguage.he": "Hebrew",
+
+  "search.filters.itemlanguage.sv": "Swedish",
+
+  "search.filters.itemlanguage.cs": "Czech",
+
+  "search.filters.itemlanguage.el": "Greek",
+
+  "search.filters.itemlanguage.ang": "Old English",
+
+  "search.filters.itemlanguage.br": "Breton",
+
+  "search.filters.itemlanguage.ceb": "Cebuano",
+
+  "search.filters.itemlanguage.et": "Estonian",
+
+  "search.filters.itemlanguage.fa": "Persian",
+
+  "search.filters.itemlanguage.fi": "Finnish",
+
+  "search.filters.itemlanguage.gl": "Galician",
+
+  "search.filters.itemlanguage.hr": "Croatian",
+
+  "search.filters.itemlanguage.hu": "Hungarian",
+
+  "search.filters.itemlanguage.is": "Icelandic",
+
+  "search.filters.itemlanguage.lb": "Luxembourgish",
+
+  "search.filters.itemlanguage.lt": "Lithuanian",
+
+  "search.filters.itemlanguage.lv": "Latvian",
+
+  "search.filters.itemlanguage.ng": "Ndonga",
+
+  "search.filters.itemlanguage.nn": "Norwegian Nynorsk",
+
+  "search.filters.itemlanguage.no": "Norwegian",
+
+  "search.filters.itemlanguage.sk": "Slovak",
+
+  "search.filters.itemlanguage.sl": "Slovenian",
+
+  "search.filters.itemlanguage.tl": "Tagalog",
+
+  "search.filters.itemlanguage.trf": "Trinidadian Creole English",
+
+  "search.filters.itemlanguage.uz": "Uzbek",
+
+  "search.filters.itemlanguage.vi": "Vietnamese",
+
+  "search.filters.itemlanguage.war": "Waray",
+
+  "search.filters.itemlanguage.yi": "Yiddish",
+
+  "oscris.search.view-details": "View Details",
 }

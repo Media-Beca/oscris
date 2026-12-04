@@ -1,0 +1,29 @@
+<ul class="oscris-country-grid">
+  @for (tile of tiles(); track tile.iso2) {
+    <li>
+      @if (tile.route) {
+        <a class="oscris-country-tile" [routerLink]="tile.route">
+          <img [src]="tile.flag" alt="" width="160" height="120" loading="lazy">
+          <span class="oscris-country-name">{{ tile.name }}</span>
+        </a>
+      } @else {
+        <div class="oscris-country-tile" [class.empty]="!tile.loading">
+          <img [src]="tile.flag" alt="" width="160" height="120" loading="lazy">
+          <span class="oscris-country-name">{{ tile.name }}</span>
+          @if (!tile.loading) {
+            <span class="oscris-country-soon">{{ 'oscris.countries.coming-soon' | translate }}</span>
+          }
+        </div>
+      }
+    </li>
+  }
+</ul>
+
+@if (others().length) {
+  <h2 class="h5">{{ 'oscris.countries.others' | translate }}</h2>
+  <ul>
+    @for (community of others(); track community.route) {
+      <li><a [routerLink]="community.route">{{ community.name }}</a></li>
+    }
+  </ul>
+}

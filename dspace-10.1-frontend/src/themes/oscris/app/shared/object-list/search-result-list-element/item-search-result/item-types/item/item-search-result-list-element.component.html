@@ -37,12 +37,14 @@
     <p class="oscris-result-text" [dsMetadata]="firstMetadata('dc.description.abstract')"></p>
   }
 
+  <ds-oscris-document-metrics class="mb-3" [item]="dso"></ds-oscris-document-metrics>
+
   <div class="oscris-result-footer">
     <span class="oscris-result-source">
       @if (source) {
         <span class="fas fa-book-open" aria-hidden="true"></span> {{ source }}
       }
     </span>
-    <span class="oscris-result-more">View Details <span class="fas fa-arrow-right" aria-hidden="true"></span></span>
+    <span class="oscris-result-more">{{ 'oscris.search.view-details' | translate }} <span class="fas fa-arrow-right" aria-hidden="true"></span></span>
   </div>
 </article>

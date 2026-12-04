@@ -9,6 +9,8 @@ import { getItemPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Item } from '@dspace/core/shared/item.model';
 import { ThemedBadgesComponent } from 'src/app/shared/object-collection/shared/badges/themed-badges.component';
 
+import { OscrisDocumentMetricsComponent } from '../document-metrics/document-metrics.component';
+
 /** Autores que se nombran en la tarjeta; el resto se resume como "et al." */
 const MAX_AUTHORS = 4;
 
@@ -20,6 +22,7 @@ const MAX_AUTHORS = 4;
   templateUrl: './document-card.component.html',
   styleUrls: ['./document-card.component.scss'],
   imports: [
+    OscrisDocumentMetricsComponent,
     RouterLink,
     ThemedBadgesComponent,
   ],

@@ -1,0 +1,36 @@
+@if (applies) {
+  <div class="facet-filter oscris-country-filter">
+    <button type="button" class="filter-name d-flex align-items-center" aria-controls="oscris-country-options"
+            [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())">
+      <span class="h4 text-start">{{ 'oscris.search.country.head' | translate }}</span>
+      <span class="filter-toggle flex-grow-1 fas" aria-hidden="true"
+            [class.fa-plus]="collapsed()" [class.fa-minus]="!collapsed()"></span>
+    </button>
+
+    <div id="oscris-country-options" [hidden]="collapsed()">
+      @if (options() === null) {
+        <p class="oscris-country-message">{{ 'loading.default' | translate }}</p>
+      } @else if (!options().length) {
+        <p class="oscris-country-message">{{ 'oscris.search.country.empty' | translate }}</p>
+      } @else {
+        <ul class="list-unstyled mb-0">
+          @for (option of visibleOptions(); track option.uuid) {
+            <li>
+              <label class="d-flex align-items-center">
+                <input type="checkbox" class="filter-checkbox" [checked]="option.uuid === selected()"
+                       (change)="toggle(option.uuid)">
+                <span class="flex-grow-1">{{ option.name }}</span>
+                <span class="badge bg-secondary rounded-pill">{{ option.count }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+        @if (hasMore()) {
+          <button type="button" class="btn btn-link btn-sm p-0" (click)="expanded.set(!expanded())">
+            {{ (expanded() ? 'oscris.search.country.less' : 'oscris.search.country.more') | translate }}
+          </button>
+        }
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,12 @@
+.oscris-citation {
+  max-height: 50vh;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background-color: var(--bs-light);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}

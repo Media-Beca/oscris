@@ -107,6 +107,8 @@ services:
       # mail__P__from__P__address: ${MAIL_FROM:-noreply@example.org}
     volumes:
       - assetstore:/dspace/assetstore
+      # Filtros de búsqueda de OSCRIS: tras cambiarlos hay que reindexar (docs/DESPLIEGUE.md)
+      - ./dspace-config/discovery.xml:/dspace/config/spring/api/discovery.xml:ro
     networks: [internal]
     # Aplica las migraciones de esquema (crea las tablas la primera vez) y arranca el backend
     entrypoint:

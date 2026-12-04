@@ -1,0 +1,41 @@
+<div class="oscris-doc-metrics">
+  @let views = views$ | async;
+  @if (views !== null) {
+    <span class="oscris-doc-views" [title]="'oscris.metrics.views' | translate">
+      <span class="fas fa-eye" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ 'oscris.metrics.views' | translate }}:</span>
+      {{ views }}
+    </span>
+  }
+
+  @let open = open$ | async;
+  @if (open !== null) {
+    <span class="oscris-doc-access" [class.open]="open" [title]="'oscris.metrics.access.source' | translate">
+      <span class="fas" [class.fa-lock-open]="open" [class.fa-lock]="!open" aria-hidden="true"></span>
+      {{ (open ? 'oscris.metrics.access.open' : 'oscris.metrics.access.closed') | translate }}
+    </span>
+  }
+
+  @if (doi) {
+    <!-- Cada widget se oculta solo cuando no tiene datos del documento; los ocultos no ocupan sitio -->
+    <span class="oscris-doc-badges">
+      @if (dimensionsConsent()) {
+        <span class="__dimensions_badge_embed__" data-style="small_circle" data-legend="hover-top"
+              data-hide-zero-citations="true" [attr.data-doi]="doi"></span>
+      }
+      @if (altmetricConsent()) {
+        <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="top" data-hide-no-mentions="true"
+             [attr.data-doi]="doi"></div>
+      }
+      @if (plumxConsent()) {
+        <a class="plumx-plum-print-popup" data-popup="top" data-size="small" data-hide-when-empty="true"
+           [attr.href]="'https://plu.mx/plum/a/?doi=' + doi"></a>
+      }
+    </span>
+  }
+
+  <button type="button" class="oscris-doc-cite" (click)="cite()">
+    <span class="fas fa-quote-right" aria-hidden="true"></span>
+    {{ 'oscris.cite.title' | translate }}
+  </button>
+</div>

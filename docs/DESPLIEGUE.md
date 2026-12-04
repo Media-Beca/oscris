@@ -73,6 +73,24 @@ git pull
 docker compose --env-file .env -f docker/docker-compose.prod.yml up -d --build
 ```
 
+### Si cambiaron los filtros de búsqueda (`docker/dspace-config/discovery.xml`)
+
+Los filtros los define el backend. OSCRIS monta su propia copia de `discovery.xml` sobre la de DSpace. Cuando ese
+archivo cambia (también la primera vez que llega), hay que recrear el backend y actualizar el índice:
+
+```bash
+docker compose --env-file .env -f docker/docker-compose.prod.yml up -d --force-recreate dspace
+# Cuando "ps" muestre el backend como healthy:
+docker compose --env-file .env -f docker/docker-compose.prod.yml exec dspace /dspace/bin/dspace index-discovery -f
+```
+
+`-f` actualiza el índice sin vaciarlo: el sitio sigue funcionando y los filtros nuevos se van completando. Con unos
+81.000 ítems tarda varias horas (unas 4 en un portátil de desarrollo) y, hasta que termina, sus cifras están
+incompletas. Conviene lanzarlo en una sesión que no se corte (`tmux`, `screen` o `exec -d`).
+
+La copia corresponde a DSpace 10.1: antes de subir `DSPACE_VER` hay que repetir los cambios de OSCRIS (indicados al
+principio del archivo) sobre el `discovery.xml` de la versión nueva.
+
 Cambios de versión de DSpace (`DSPACE_VER` en `.env`) se hacen primero en un entorno de pruebas: el backend aplica las
 migraciones de la base de datos al arrancar y no se pueden deshacer sin restaurar un respaldo.
 

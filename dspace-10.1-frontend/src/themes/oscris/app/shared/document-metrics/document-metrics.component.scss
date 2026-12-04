@@ -1,0 +1,61 @@
+// Por encima del enlace que cubre toda la tarjeta en los resultados de búsqueda (stretched-link)
+:host {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.oscris-doc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-height: 2.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--bs-secondary);
+}
+
+.oscris-doc-views,
+.oscris-doc-access {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.oscris-doc-access.open {
+  color: var(--bs-link-color);
+}
+
+// El tamaño de cada distintivo lo fija el script del tercero: se reducen con `zoom`. El contenedor no genera caja
+// (`contents`) y los vacíos u ocultos tampoco, así que sin datos no queda ningún hueco en la fila.
+.oscris-doc-badges {
+  display: contents;
+
+  > * {
+    zoom: 0.55;
+  }
+
+  > :empty,
+  > .altmetric-hidden {
+    display: none;
+  }
+}
+
+.oscris-doc-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-inline-start: auto;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  color: var(--bs-link-color);
+  background: transparent;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--bs-primary);
+  }
+}

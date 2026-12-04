@@ -59,17 +59,22 @@ export class RegionLinksService {
   private readonly communities = inject(CommunityDataService);
   private readonly searchService = inject(SearchService);
 
-  /**
-   * Comunidades de nivel superior que son países de la región: una por cada país cargado (la comunidad se crea al cargar
-   * el país). Se calcula una vez por sesión.
-   */
-  readonly countries$: Observable<CountryCommunity[]> = this.communities.findTop({ elementsPerPage: 100, currentPage: 1 }).pipe(
+  /** Todas las comunidades de nivel superior; se piden una vez por sesión */
+  readonly topCommunities$: Observable<Community[]> = this.communities.findTop({ elementsPerPage: 100, currentPage: 1 }).pipe(
     getFirstCompletedRemoteData(),
     map((rd) => rd.hasSucceeded ? rd.payload.page : []),
+    catchError(() => of([] as Community[])),
+    shareReplay({ bufferSize: 1, refCount: false }),
+  );
+
+  /**
+   * Comunidades de nivel superior que son países de la región: una por cada país cargado (la comunidad se crea al cargar
+   * el país).
+   */
+  readonly countries$: Observable<CountryCommunity[]> = this.topCommunities$.pipe(
     map((top: Community[]) => top
       .map((community) => ({ iso2: findRegionCountry(community.firstMetadataValue('dc.title') ?? '')?.iso2, uuid: community.uuid }))
       .filter((entry): entry is CountryCommunity => !!entry.iso2)),
-    catchError(() => of([] as CountryCommunity[])),
     shareReplay({ bufferSize: 1, refCount: false }),
   );
 
