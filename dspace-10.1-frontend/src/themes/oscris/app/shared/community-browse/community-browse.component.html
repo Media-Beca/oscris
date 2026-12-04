@@ -1,6 +1,29 @@
-<!-- El botón de exportar va encima de las tarjetas -->
-<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-  <h2 class="oscris-browse-heading">{{ 'oscris.browse.head' | translate }}</h2>
+<h2 class="oscris-browse-heading">{{ 'oscris.browse.head' | translate }}</h2>
+<!-- Las tarjetas y, al final de la misma línea, el botón de exportar -->
+<div class="oscris-browse-row mb-4">
+  <nav class="oscris-browse-nav" [attr.aria-label]="'oscris.browse.head' | translate">
+    <ul class="oscris-browse-cards list-unstyled mb-0">
+      @for (card of cards; track card.id) {
+        <li>
+          <a class="oscris-browse-card {{ card.id }}" [class.current]="isCurrent(card)"
+             [attr.aria-current]="isCurrent(card) ? 'page' : null"
+             [attr.title]="'oscris.browse.' + card.id + '.subtitle' | translate"
+             [routerLink]="card.link" [queryParams]="card.queryParams">
+            <span class="fas fa-fw {{ card.icon }} oscris-browse-icon" aria-hidden="true"></span>
+            <span class="oscris-browse-title">{{ 'oscris.browse.' + card.id + '.title' | translate }}</span>
+            <span class="oscris-browse-value">
+              @let count = card.count$ | async;
+              @if (count !== null && count !== undefined) {
+                <ds-oscris-count-up [value]="count"></ds-oscris-count-up>
+              } @else {
+                <span class="text-muted">&ndash;</span>
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
   @let data = pageExport.current();
   @if (data?.searchConfig) {
     <ds-oscris-search-export
@@ -10,26 +33,3 @@
       [citations]="data.citations"></ds-oscris-search-export>
   }
 </div>
-<nav [attr.aria-label]="'oscris.browse.head' | translate">
-  <ul class="row g-2 list-unstyled mb-4">
-    @for (card of cards; track card.id) {
-      <li class="col-12 col-sm-6 col-lg-4">
-        <a class="oscris-browse-card {{ card.id }}" [class.current]="isCurrent(card)"
-           [attr.aria-current]="isCurrent(card) ? 'page' : null"
-           [attr.title]="'oscris.browse.' + card.id + '.subtitle' | translate"
-           [routerLink]="card.link" [queryParams]="card.queryParams">
-          <span class="fas fa-fw {{ card.icon }} oscris-browse-icon" aria-hidden="true"></span>
-          <span class="oscris-browse-title">{{ 'oscris.browse.' + card.id + '.title' | translate }}</span>
-          <span class="oscris-browse-value">
-            @let count = card.count$ | async;
-            @if (count !== null && count !== undefined) {
-              <ds-oscris-count-up [value]="count"></ds-oscris-count-up>
-            } @else {
-              <span class="text-muted">&ndash;</span>
-            }
-          </span>
-        </a>
-      </li>
-    }
-  </ul>
-</nav>
