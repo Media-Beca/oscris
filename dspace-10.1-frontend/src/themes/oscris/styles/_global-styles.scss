@@ -3,6 +3,39 @@
 // imports the base global style
 @import '../../../styles/_global-styles.scss';
 
+// El menú principal queda fijo arriba para que las áreas de conocimiento y la navegación sigan visibles al bajar.
+ds-header-navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: block;
+  background-color: var(--ds-header-bg);
+}
+
+// Los botones de áreas de la home vuelan hacia la barra: se desvanecen mientras aparecen los de la cabecera.
+.oscris-subject-links-home {
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0s;
+}
+
+// Solo se ocultan en escritorio, donde la barra tiene la versión compacta de los botones.
+@include media-breakpoint-up(lg) {
+  body.oscris-header-links-in-bar .oscris-subject-links-home {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-0.75rem) scale(0.96);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oscris-subject-links-home,
+  body.oscris-header-links-in-bar .oscris-subject-links-home {
+    transition: none;
+    transform: none;
+  }
+}
+
 // Los filtros de las entidades (barra lateral) se desplazan con la página; no quedan fijos al hacer scroll.
 @include media-breakpoint-up(md) {
   .sidebar-content {

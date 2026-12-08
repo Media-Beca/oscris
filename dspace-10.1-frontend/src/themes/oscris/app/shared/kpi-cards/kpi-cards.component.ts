@@ -3,11 +3,9 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 import { OscrisCountUpComponent } from '../count-up/count-up.component';
 import { OscrisStatsService } from '../oscris-stats.service';
-import { RegionLinksService } from '../region-map/region-links.service';
 
 interface KpiCard {
   /** Clave i18n del título y del subtítulo (oscris.kpi.<id>.title / .subtitle) */
@@ -22,9 +20,8 @@ interface KpiCard {
 }
 
 /**
- * Fila de tarjetas KPI de la home (Documents, Institutions, Researchers, Theses, Countries).
- * Los totales salen del índice de discovery; cada tarjeta enlaza a la búsqueda de su entidad. Países cuenta las
- * comunidades de país que ya tienen documentos (los países cargados) y lleva al listado de comunidades. Tesis cuenta
+ * Fila de tarjetas KPI de la home (Documents, Profiles, Theses).
+ * Los totales salen del índice de discovery; cada tarjeta enlaza a la búsqueda de su entidad. Tesis cuenta
  * los documentos cargados con dc.type "Thesis".
  */
 @Component({
@@ -44,11 +41,9 @@ export class OscrisKpiCardsComponent {
 
   constructor(
     protected stats: OscrisStatsService,
-    protected regionLinks: RegionLinksService,
   ) {
-    const searches = [
+    this.cards = [
       { id: 'documents', configuration: 'publication', icon: 'fa-file-lines', color: 'documents' },
-      { id: 'institutions', configuration: 'orgunit', icon: 'fa-building-columns', color: 'institutions' },
       { id: 'researchers', configuration: 'person', icon: 'fa-users', color: 'researchers' },
       // El diseño original usa el mismo azul para Instituciones y Tesis
       { id: 'theses', configuration: 'publication', icon: 'fa-graduation-cap', color: 'institutions' },
@@ -64,17 +59,5 @@ export class OscrisKpiCardsComponent {
         ? this.stats.countQuery(card.configuration, 'dc.type:Thesis')
         : this.stats.count(card.configuration),
     }));
-    const [documents, ...others] = searches;
-    this.cards = [
-      documents,
-      {
-        id: 'countries',
-        link: '/community-list',
-        icon: 'fa-earth-americas',
-        color: 'groups',
-        count$: this.regionLinks.counts$.pipe(map((countries) => countries.filter((country) => country.count > 0).length)),
-      },
-      ...others,
-    ];
   }
 }

@@ -19,15 +19,21 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class OscrisExploreMenuComponent {
 
-  readonly links: { labelKey: string, route: string, configuration?: string, icon: string }[] = [
+  readonly links: { labelKey: string, route: string, configuration?: string, query?: string, icon: string }[] = [
     { labelKey: 'oscris.explore.documents', route: '/search', configuration: 'publication', icon: 'fa-file-lines' },
     { labelKey: 'oscris.explore.researchers', route: '/search', configuration: 'person', icon: 'fa-users' },
-    { labelKey: 'oscris.explore.projects', route: '/search', configuration: 'project', icon: 'fa-diagram-project' },
+    { labelKey: 'oscris.explore.theses', route: '/search', configuration: 'publication', query: 'dc.type:Thesis', icon: 'fa-graduation-cap' },
     { labelKey: 'oscris.explore.institutions', route: '/search', configuration: 'orgunit', icon: 'fa-building-columns' },
     { labelKey: 'oscris.explore.communities', route: '/community-list', icon: 'fa-sitemap' },
+    { labelKey: 'oscris.explore.countries', route: '/community-list', icon: 'fa-earth-americas' },
   ];
 
-  queryParams(link: { configuration?: string }) {
-    return link.configuration ? { configuration: link.configuration } : null;
+  queryParams(link: { configuration?: string, query?: string }) {
+    if (!link.configuration) {
+      return null;
+    }
+    return link.query
+      ? { configuration: link.configuration, query: link.query }
+      : { configuration: link.configuration };
   }
 }

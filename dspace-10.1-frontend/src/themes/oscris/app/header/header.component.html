@@ -15,6 +15,12 @@
         </nav>
       }
     </div>
+    <!-- Áreas de conocimiento: viven en la home y, al bajar o cambiar de página, aparecen centradas en la barra -->
+    <div id="header-subject-links" class="d-none d-lg-flex align-items-center justify-content-center"
+         [class.is-visible]="showHeaderSubjectLinks()"
+         [attr.aria-hidden]="showHeaderSubjectLinks() ? null : 'true'">
+      <ds-oscris-subject-links class="oscris-subject-links--header"></ds-oscris-subject-links>
+    </div>
     <!-- Other menus (language, context help, login). There is no search box in the header: search lives on the home hero and on the search pages -->
     <div id="header-right" class="h-100 d-flex flex-row flex-nowrap flex-shrink-0 justify-content-end align-items-center gapx-1 ms-auto">
       <div role="toolbar" class="h-100 d-flex flex-row flex-nowrap align-items-center gapx-1">

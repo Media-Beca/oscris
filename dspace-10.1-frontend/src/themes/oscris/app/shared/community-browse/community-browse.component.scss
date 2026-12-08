@@ -94,11 +94,6 @@ ds-oscris-search-export ::ng-deep {
 
 .oscris-browse-icon {
   flex-shrink: 0;
-
-  // Entre 992 y 1199 px no caben los iconos en la línea
-  @include media-breakpoint-between(lg, xl) {
-    display: none;
-  }
 }
 
 .oscris-browse-title {

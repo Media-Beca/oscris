@@ -37,6 +37,20 @@
   }
 }
 
+// Versión compacta para la barra de menú
+:host(.oscris-subject-links--header) {
+  .oscris-subject-links {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .oscris-subject-link {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    border-radius: 0.5rem;
+  }
+}
+
 // En modo oscuro, los tonos claros del diseño original
 :host-context([data-bs-theme=dark]) {
   .oscris-subject-link.health {
