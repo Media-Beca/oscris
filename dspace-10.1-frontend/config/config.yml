@@ -20,12 +20,12 @@ themes:
     - tagName: link
       attributes:
         rel: icon
-        href: assets/dspace/images/favicons/favicon.ico
+        href: assets/oscris/images/favicon.ico
         sizes: any
     - tagName: link
       attributes:
         rel: icon
-        href: assets/dspace/images/favicons/favicon.svg
+        href: assets/oscris/images/oscris-icon.svg
         type: image/svg+xml
   # Tema base, necesario como ancestro de 'oscris'
   - name: dspace
