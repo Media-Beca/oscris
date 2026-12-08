@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Bandera de Puerto Rico">
+  <rect width="600" height="400" fill="#ffffff"/>
+  <rect y="80" width="600" height="80" fill="#ed1c24"/>
+  <rect y="240" width="600" height="80" fill="#ed1c24"/>
+  <polygon points="0,0 300,200 0,400" fill="#ffffff"/>
+  <polygon points="0,24 270,200 0,376" fill="#0b4ea2"/>
+  <polygon points="90,150 101.76,183.82 137.55,184.55 109.02,206.18 119.39,240.45 90,220 60.61,240.45 70.98,206.18 42.45,184.55 78.24,183.82" fill="#ffffff"/>
+</svg>

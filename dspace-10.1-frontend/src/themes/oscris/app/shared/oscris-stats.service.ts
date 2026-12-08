@@ -141,7 +141,7 @@ export class OscrisStatsService {
   }
 
   /** Número de resultados de una configuración para una consulta de Solr, o null si la consulta falla */
-  protected countQuery(configuration: string, query: string): Observable<number | null> {
+  countQuery(configuration: string, query: string): Observable<number | null> {
     return this.searchService.search(this.options(configuration, 1, undefined, undefined, query)).pipe(
       getFirstCompletedRemoteData(),
       map((rd) => rd.hasSucceeded ? rd.payload.totalElements : null),

@@ -14,7 +14,6 @@ import { HeaderComponent as BaseComponent } from '../../../../app/header/header.
 import { ThemedNavbarComponent } from '../../../../app/navbar/themed-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../../../../app/shared/auth-nav-menu/themed-auth-nav-menu.component';
 import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-navbar/impersonate-navbar.component';
-import { OscrisSubjectLinksComponent } from '../shared/subject-areas/subject-links.component';
 import { OscrisThemeToggleComponent } from '../shared/theme-toggle/theme-toggle.component';
 
 /**
@@ -29,7 +28,6 @@ import { OscrisThemeToggleComponent } from '../shared/theme-toggle/theme-toggle.
     ContextHelpToggleComponent,
     ImpersonateNavbarComponent,
     NgbDropdownModule,
-    OscrisSubjectLinksComponent,
     OscrisThemeToggleComponent,
     RouterLink,
     ThemedAuthNavMenuComponent,

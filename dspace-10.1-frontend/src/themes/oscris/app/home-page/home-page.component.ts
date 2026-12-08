@@ -11,6 +11,7 @@ import { OscrisKpiCardsComponent } from '../shared/kpi-cards/kpi-cards.component
 import { OscrisMetricsChartComponent } from '../shared/metrics-chart/metrics-chart.component';
 import { OscrisRecentDocumentsComponent } from '../shared/recent-documents/recent-documents.component';
 import { OscrisRegionMapComponent } from '../shared/region-map/region-map.component';
+import { OscrisSubjectLinksComponent } from '../shared/subject-areas/subject-links.component';
 import { OscrisTopInstitutionsComponent } from '../shared/top-institutions/top-institutions.component';
 
 /**
@@ -29,6 +30,7 @@ import { OscrisTopInstitutionsComponent } from '../shared/top-institutions/top-i
     OscrisMetricsChartComponent,
     OscrisRecentDocumentsComponent,
     OscrisRegionMapComponent,
+    OscrisSubjectLinksComponent,
     OscrisTopInstitutionsComponent,
     SuggestionsPopupComponent,
     TranslateModule,

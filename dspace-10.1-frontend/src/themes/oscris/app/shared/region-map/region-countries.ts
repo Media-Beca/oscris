@@ -1,6 +1,7 @@
 /**
- * Los 13 estados soberanos del Caribe insular, que pueden tener un nodo en el mapa de red regional. Los territorios
- * (Puerto Rico, Guadalupe...) y Centroamérica quedan fuera: sus instituciones salen como "otros países".
+ * Los 14 países y territorios del Caribe insular que pueden tener un nodo en el mapa de red regional: los 13 estados
+ * soberanos y Puerto Rico. Los demás territorios (Guadalupe...) y Centroamérica quedan fuera: sus instituciones salen
+ * como "otros países".
  * El valor del metadato `organization.address.addressCountry` es texto libre, así que cada país se reconoce por
  * su nombre en inglés o español, su código ISO de 2 o 3 letras y algunas variantes habituales.
  */
@@ -28,6 +29,7 @@ export const REGION_COUNTRIES: RegionCountry[] = [
   { iso2: 'JM', numeric: '388', name: 'Jamaica', nameEs: 'Jamaica', position: [-77.3, 18.1], aliases: ['jam'] },
   { iso2: 'HT', numeric: '332', name: 'Haiti', nameEs: 'Haití', labelLeft: true, position: [-72.8, 19.0], aliases: ['haiti', 'hti'] },
   { iso2: 'DO', numeric: '214', name: 'Dominican Republic', nameEs: 'República Dominicana', position: [-70.5, 18.9], aliases: ['republica dominicana', 'dominican rep', 'rep dominicana', 'dom'] },
+  { iso2: 'PR', numeric: '630', name: 'Puerto Rico', nameEs: 'Puerto Rico', position: [-66.2, 18.2], aliases: ['puerto rico', 'pri'] },
   // Antillas Menores y Trinidad y Tobago
   { iso2: 'AG', numeric: '028', name: 'Antigua and Barbuda', nameEs: 'Antigua y Barbuda', position: [-61.8, 17.1], aliases: ['antigua y barbuda', 'antigua', 'atg'] },
   { iso2: 'KN', numeric: '659', name: 'Saint Kitts and Nevis', nameEs: 'San Cristóbal y Nieves', position: [-62.75, 17.35], aliases: ['san cristobal y nieves', 'st kitts and nevis', 'kna'] },

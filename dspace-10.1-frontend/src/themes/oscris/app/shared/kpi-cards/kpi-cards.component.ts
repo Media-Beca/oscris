@@ -22,9 +22,10 @@ interface KpiCard {
 }
 
 /**
- * Fila de tarjetas KPI de la home (Documents, Institutions, Researchers, Projects, Countries).
+ * Fila de tarjetas KPI de la home (Documents, Institutions, Researchers, Theses, Countries).
  * Los totales salen del índice de discovery; cada tarjeta enlaza a la búsqueda de su entidad. Países cuenta las
- * comunidades de país que ya tienen documentos (los países cargados) y lleva al listado de comunidades.
+ * comunidades de país que ya tienen documentos (los países cargados) y lleva al listado de comunidades. Tesis cuenta
+ * los documentos cargados con dc.type "Thesis".
  */
 @Component({
   selector: 'ds-oscris-kpi-cards',
@@ -49,15 +50,19 @@ export class OscrisKpiCardsComponent {
       { id: 'documents', configuration: 'publication', icon: 'fa-file-lines', color: 'documents' },
       { id: 'institutions', configuration: 'orgunit', icon: 'fa-building-columns', color: 'institutions' },
       { id: 'researchers', configuration: 'person', icon: 'fa-users', color: 'researchers' },
-      // El diseño original usa el mismo azul para Instituciones y Proyectos
-      { id: 'projects', configuration: 'project', icon: 'fa-diagram-project', color: 'institutions' },
+      // El diseño original usa el mismo azul para Instituciones y Tesis
+      { id: 'theses', configuration: 'publication', icon: 'fa-graduation-cap', color: 'institutions' },
     ].map((card): KpiCard => ({
       id: card.id,
       link: '/search',
-      queryParams: { configuration: card.configuration },
+      queryParams: card.id === 'theses'
+        ? { configuration: card.configuration, query: 'dc.type:Thesis' }
+        : { configuration: card.configuration },
       icon: card.icon,
       color: card.color,
-      count$: this.stats.count(card.configuration),
+      count$: card.id === 'theses'
+        ? this.stats.countQuery(card.configuration, 'dc.type:Thesis')
+        : this.stats.count(card.configuration),
     }));
     const [documents, ...others] = searches;
     this.cards = [

@@ -102,7 +102,7 @@ interface CountryEntry {
 /**
  * Modelo del mapa a partir de las instituciones por país (valores del metadato de país) y de los documentos de cada uno.
  * El tamaño del nodo, el orden y la intensidad del color del país dependen de los documentos, no de las instituciones; si
- * no se conoce el recuento de documentos de ningún país, se usan las instituciones. Los 13 estados de la región tienen
+ * no se conoce el recuento de documentos de ningún país, se usan las instituciones. Los 14 países y territorios de la región tienen
  * siempre su nodo: los que aún no tienen instituciones salen pequeños y en gris para que se vea la red completa y se note
  * cuáles faltan por cargar.
  */

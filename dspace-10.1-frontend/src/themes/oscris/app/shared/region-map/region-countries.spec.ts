@@ -35,21 +35,25 @@ describe('region countries', () => {
       expect(findRegionCountry('dom')?.name).toBe('Dominican Republic');
     });
 
+    it('finds Puerto Rico by ISO alpha-2 and alpha-3 codes', () => {
+      expect(findRegionCountry('PR')?.name).toBe('Puerto Rico');
+      expect(findRegionCountry('pri')?.name).toBe('Puerto Rico');
+    });
+
     it('returns undefined for countries outside the region', () => {
       expect(findRegionCountry('Belgium')).toBeUndefined();
       expect(findRegionCountry('France')).toBeUndefined();
-      // Centroamérica y los territorios no son de los 13 estados
+      // Centroamérica y otros territorios no son de los países del mapa
       expect(findRegionCountry('Costa Rica')).toBeUndefined();
-      expect(findRegionCountry('Puerto Rico')).toBeUndefined();
       expect(findRegionCountry('Guadeloupe')).toBeUndefined();
       expect(findRegionCountry('')).toBeUndefined();
     });
   });
 
   describe('REGION_COUNTRIES', () => {
-    it('are the 13 sovereign states of the insular Caribbean', () => {
+    it('are the 13 sovereign states of the insular Caribbean plus Puerto Rico', () => {
       expect(REGION_COUNTRIES.map((c) => c.iso2).sort()).toEqual(
-        ['AG', 'BB', 'BS', 'CU', 'DM', 'DO', 'GD', 'HT', 'JM', 'KN', 'LC', 'TT', 'VC']);
+        ['AG', 'BB', 'BS', 'CU', 'DM', 'DO', 'GD', 'HT', 'JM', 'KN', 'LC', 'PR', 'TT', 'VC']);
     });
 
     it('has unique ISO codes and numeric ids', () => {

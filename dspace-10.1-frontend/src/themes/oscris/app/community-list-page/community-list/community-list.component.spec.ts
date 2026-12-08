@@ -33,10 +33,10 @@ describe('CommunityListComponent (oscris)', () => {
     fixture.detectChanges();
   });
 
-  it('should show a tile with its flag for each of the 13 countries', () => {
+  it('should show a tile with its flag for each of the 14 countries', () => {
     const flags = Array.from<HTMLImageElement>(fixture.nativeElement.querySelectorAll('.oscris-country-tile img'));
 
-    expect(flags.length).toBe(13);
+    expect(flags.length).toBe(14);
     expect(flags.map((flag) => flag.getAttribute('src'))).toContain('assets/oscris/images/flags/do.svg');
   });
 
@@ -45,7 +45,7 @@ describe('CommunityListComponent (oscris)', () => {
 
     expect(links.length).toBe(1);
     expect(links[0].getAttribute('href')).toBe('/communities/do-uuid');
-    expect(fixture.nativeElement.querySelectorAll('.oscris-country-tile.empty').length).toBe(12);
+    expect(fixture.nativeElement.querySelectorAll('.oscris-country-tile.empty').length).toBe(13);
   });
 
   it('should keep other top communities reachable', () => {

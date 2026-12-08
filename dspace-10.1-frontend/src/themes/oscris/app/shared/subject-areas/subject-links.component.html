@@ -1,4 +1,4 @@
-<ul class="list-unstyled d-flex align-items-center mb-0">
+<ul class="oscris-subject-links list-unstyled d-flex flex-wrap justify-content-center align-items-center gap-2 mb-0">
   @for (link of links; track link.area) {
     <li>
       <a class="oscris-subject-link {{ link.area }}" routerLink="/search" [queryParams]="link.queryParams"
@@ -18,7 +18,7 @@
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
           }
         </svg>
-        <span class="d-none d-xl-inline">{{ 'oscris.area.' + link.area + '.label' | translate }}</span>
+        <span>{{ 'oscris.area.' + link.area + '.label' | translate }}</span>
       </a>
     </li>
   }

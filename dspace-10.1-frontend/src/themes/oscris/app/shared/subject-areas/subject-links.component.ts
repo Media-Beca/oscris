@@ -7,7 +7,7 @@ import {
   SubjectAreaId,
 } from './subject-areas';
 
-/** Accesos del encabezado a los documentos de Salud y de Medio ambiente */
+/** Accesos de la home a los documentos de Salud y de Medio ambiente */
 @Component({
   selector: 'ds-oscris-subject-links',
   templateUrl: './subject-links.component.html',

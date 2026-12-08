@@ -3,6 +3,15 @@
 // imports the base global style
 @import '../../../styles/_global-styles.scss';
 
+// Los filtros de las entidades (barra lateral) se desplazan con la página; no quedan fijos al hacer scroll.
+@include media-breakpoint-up(md) {
+  .sidebar-content {
+    position: static !important;
+    top: auto;
+    z-index: auto;
+  }
+}
+
 .facet-filter, .setting-option, .advanced-search {
   background-color: var(--bs-light);
   border-radius: var(--bs-border-radius);

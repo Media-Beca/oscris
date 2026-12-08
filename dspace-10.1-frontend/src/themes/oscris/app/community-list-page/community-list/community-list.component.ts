@@ -31,7 +31,7 @@ interface CountryTile {
 }
 
 /**
- * Lista de países: sustituye al árbol de comunidades por un mosaico con la bandera y el nombre de los 13 países de la
+ * Lista de países: sustituye al árbol de comunidades por un mosaico con la bandera y el nombre de los 14 países de la
  * región. Los que todavía no tienen documentos salen atenuados con "Próximamente". Las comunidades de nivel superior que
  * no sean un país (si se crean) se listan debajo para que no queden inaccesibles.
  */

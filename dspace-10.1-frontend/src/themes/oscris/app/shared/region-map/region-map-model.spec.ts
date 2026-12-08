@@ -1,10 +1,10 @@
 import { buildMapModel } from './region-map-model';
 
 describe('buildMapModel', () => {
-  it('has a node for each of the 13 countries even without institutions', () => {
+  it('has a node for each of the 14 countries even without institutions', () => {
     const model = buildMapModel([]);
 
-    expect(model.nodes.length).toBe(13);
+    expect(model.nodes.length).toBe(14);
     expect(model.hasData).toBeFalse();
     expect(model.nodes.every((node) => node.empty && node.count === 0)).toBeTrue();
     expect(model.intensity.size).toBe(0);
@@ -20,7 +20,7 @@ describe('buildMapModel', () => {
     expect(model.nodes.map((node) => node.country.iso2).slice(0, 2)).toEqual(['DO', 'CU']);
     expect(model.nodes.slice(0, 2).every((node) => !node.empty)).toBeTrue();
     expect(model.nodes.slice(2).every((node) => node.empty)).toBeTrue();
-    expect(model.nodes.length).toBe(13);
+    expect(model.nodes.length).toBe(14);
   });
 
   it('sizes the circles by institutions and keeps the empty ones smallest', () => {
@@ -60,7 +60,7 @@ describe('buildMapModel', () => {
     ]);
 
     expect(model.others).toEqual([{ label: 'Belgium', count: 4 }]);
-    expect(model.nodes.length).toBe(13);
+    expect(model.nodes.length).toBe(14);
   });
 
   describe('links between countries', () => {
