@@ -9,9 +9,11 @@
 
   <div class="oscris-footer-inner container d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
     <div class="oscris-footer-brand d-flex flex-column align-items-center align-items-md-start text-center text-md-start">
-      <span class="oscris-footer-name">OSCRIS</span>
+      <a class="oscris-footer-logo" routerLink="/home" [attr.aria-label]="'home.title' | translate">
+        <img class="oscris-logo oscris-logo-light" src="assets/oscris/images/oscris-logo.svg" alt="OSCRIS">
+        <img class="oscris-logo oscris-logo-dark" src="assets/oscris/images/oscris-logo-dark.svg" alt="" aria-hidden="true">
+      </a>
       <span class="oscris-footer-copyright">{{ 'oscris.footer.copyright' | translate:{year: dateObj | date:'y'} }}</span>
-      <a class="oscris-footer-powered" href="https://www.dspace.org/" target="_blank" rel="noopener">{{ 'oscris.footer.powered-by' | translate }}</a>
     </div>
 
     <nav class="oscris-footer-links d-flex flex-wrap justify-content-center gap-4" [attr.aria-label]="'oscris.footer.nav' | translate">
@@ -20,12 +22,8 @@
           {{ 'footer.link.cookies' | translate }}
         </button>
       }
-      <a routerLink="info/accessibility">{{ 'footer.link.accessibility' | translate }}</a>
       @if (showPrivacyPolicy) {
         <a routerLink="info/privacy">{{ 'footer.link.privacy-policy' | translate }}</a>
-      }
-      @if (showEndUserAgreement) {
-        <a routerLink="info/end-user-agreement">{{ 'footer.link.end-user-agreement' | translate }}</a>
       }
       @if (showSendFeedback$ | async) {
         <a routerLink="info/feedback">{{ 'footer.link.feedback' | translate }}</a>

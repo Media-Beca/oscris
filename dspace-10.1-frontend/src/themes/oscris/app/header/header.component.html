@@ -5,7 +5,10 @@
       [attr.role]="(isMobile$ | async) ? 'navigation' : 'presentation'"
       [attr.aria-label]="(isMobile$ | async) ? ('nav.main.description' | translate) : null"
          class="h-100 flex-fill d-flex flex-row flex-nowrap justify-content-start align-items-center gapx-3 flex-grow-1">
-      <a id="header-brand" class="d-block my-2 my-md-0" routerLink="/home" [attr.aria-label]="'home.title' | translate" role="button" tabindex="0">OSCRIS</a>
+      <a id="header-brand" class="d-block my-2 my-md-0" routerLink="/home" [attr.aria-label]="'home.title' | translate" role="button" tabindex="0">
+        <img class="oscris-logo oscris-logo-light" src="assets/oscris/images/oscris-logo.svg" alt="OSCRIS">
+        <img class="oscris-logo oscris-logo-dark" src="assets/oscris/images/oscris-logo-dark.svg" alt="" aria-hidden="true">
+      </a>
       @if ((isMobile$ | async) !== true) {
         <nav class="navbar navbar-expand p-0 align-items-stretch align-self-stretch flex-grow-1 flex-shrink-1" id="desktop-navbar" [attr.aria-label]="'nav.main.description' | translate">
           <ds-navbar></ds-navbar>

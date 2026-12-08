@@ -63,7 +63,7 @@
            [class.active]="hovered() === node.country.iso2"
            (mouseenter)="hovered.set(node.country.iso2)" (focus)="hovered.set(node.country.iso2)"
            (blur)="hovered.set(null)"
-           (click)="node.empty || open(node.value)" (keydown.enter)="node.empty || open(node.value)">
+           (click)="node.empty || openNode(node)" (keydown.enter)="node.empty || openNode(node)">
           @if (!node.empty) {
             <circle class="pulse" [attr.cx]="node.x" [attr.cy]="node.y" [attr.r]="node.radius * 1.6"></circle>
           }

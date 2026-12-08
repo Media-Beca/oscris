@@ -13,17 +13,36 @@
     }
   }
 
-  // Marca de texto del diseño original (text-xl font-bold text-teal)
   a#header-brand {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--bs-primary);
+    line-height: 0;
     text-decoration: none;
 
     &:hover {
       opacity: 0.8;
       text-decoration: none;
+    }
+
+    .oscris-logo {
+      display: block;
+      width: auto;
+      height: var(--ds-header-logo-height);
+      max-width: 100%;
+    }
+
+    .oscris-logo-dark {
+      display: none;
+    }
+  }
+
+  :host-context([data-bs-theme="dark"]) {
+    a#header-brand {
+      .oscris-logo-light {
+        display: none;
+      }
+
+      .oscris-logo-dark {
+        display: block;
+      }
     }
   }
 

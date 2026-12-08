@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { getCommunityPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import {
   TranslateModule,
   TranslateService,
@@ -61,8 +62,9 @@ const DRAG_THRESHOLD = 4;
 /**
  * Mapa de la red regional de la home: el Caribe insular con un nodo por cada país de la región. El tamaño del círculo
  * es el número de instituciones (OrgUnit) del país, que es lo que el índice puede dar; los países sin instituciones
- * salen en gris. Al pulsar un país con instituciones se abre la búsqueda de instituciones filtrada por él. D3 solo
- * calcula la proyección y los trazados; Angular dibuja el SVG, de modo que también funciona con SSR.
+ * salen en gris. Al pulsar un país con instituciones se abre la página de su comunidad, la misma que abre su bandera en
+ * la lista de comunidades, que muestra el listado de publicaciones del país. D3 solo calcula la proyección y los
+ * trazados; Angular dibuja el SVG, de modo que también funciona con SSR.
  *
  * Entre los países que comparten documentos se dibuja una línea, más gruesa cuanto más documentos tienen en común. Esos
  * documentos no están duplicados: pertenecen a la vez a la comunidad de cada país. Las líneas llegan después de los nodos
@@ -116,7 +118,7 @@ export class OscrisRegionMapComponent {
   /** Línea bajo el cursor (`ISO-ISO`) */
   readonly hoveredLink = signal<string | null>(null);
 
-  /** UUID de la comunidad de cada país, para abrir la búsqueda de los documentos que dos países comparten */
+  /** UUID de la comunidad de cada país: abre sus publicaciones y los documentos que comparte con otros países */
   private communities = new Map<string, string>();
 
   constructor(
@@ -181,7 +183,23 @@ export class OscrisRegionMapComponent {
     }
   }
 
-  /** Abre la búsqueda de instituciones de un país */
+  /**
+   * Abre el listado de publicaciones del país del nodo: la misma página de comunidad que abre su bandera en la lista de
+   * comunidades. Si el país aún no tiene comunidad, mantiene la búsqueda de instituciones para no dejar el nodo sin acción.
+   */
+  openNode(node: MapNode): void {
+    if (this.dragged) {
+      return;
+    }
+    const community = this.communities.get(node.country.iso2);
+    if (community) {
+      void this.router.navigate([getCommunityPageRoute(community)]);
+      return;
+    }
+    this.open(node.value);
+  }
+
+  /** Abre la búsqueda de instituciones de un país que no está en el mapa (los demás países de la lista) */
   open(value: string): void {
     if (this.dragged) {
       return;

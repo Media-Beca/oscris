@@ -11,20 +11,31 @@
       background-color: var(--ds-top-footer-bg);
     }
 
-    .oscris-footer-name {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--bs-body-color);
+    .oscris-footer-logo {
+      display: inline-block;
+      line-height: 0;
+      margin-bottom: 0.75rem;
+      text-decoration: none;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      .oscris-logo {
+        display: block;
+        width: auto;
+        height: 3.5rem;
+        max-width: 100%;
+      }
+
+      .oscris-logo-dark {
+        display: none;
+      }
     }
 
-    .oscris-footer-copyright,
-    .oscris-footer-powered {
+    .oscris-footer-copyright {
       font-size: 0.875rem;
       color: var(--bs-secondary-color);
-    }
-
-    .oscris-footer-powered {
-      text-decoration: underline;
     }
 
     .oscris-footer-links {
@@ -38,6 +49,20 @@
         &:hover, &:focus-visible {
           color: var(--bs-primary);
           text-decoration: none;
+        }
+      }
+    }
+  }
+
+  :host-context([data-bs-theme="dark"]) {
+    footer.oscris-footer {
+      .oscris-footer-logo {
+        .oscris-logo-light {
+          display: none;
+        }
+
+        .oscris-logo-dark {
+          display: block;
         }
       }
     }

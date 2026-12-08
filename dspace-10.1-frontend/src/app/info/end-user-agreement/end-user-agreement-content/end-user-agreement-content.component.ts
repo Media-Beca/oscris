@@ -4,7 +4,6 @@ import {
   OnDestroy,
   OnInit,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { MetadatumViewModel } from '@dspace/core/shared/metadata.models';
@@ -24,7 +23,6 @@ import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown
   imports: [
     AsyncPipe,
     MarkdownViewerComponent,
-    RouterLink,
     TranslateModule,
   ],
 })
