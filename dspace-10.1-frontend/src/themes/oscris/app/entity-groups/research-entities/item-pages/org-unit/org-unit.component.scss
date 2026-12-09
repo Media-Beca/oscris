@@ -1,5 +1,11 @@
 // Los estilos de la ficha de institución son comunes con la ficha de investigador y viven en styles/_global-styles.scss
 
+// Icono de enlace externo del chip de ubicación (Google Maps)
+.oscris-link-chip-external {
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
 // La tarjeta de investigadores es un enlace a su búsqueda
 .oscris-stat-link {
   display: block;

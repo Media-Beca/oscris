@@ -36,6 +36,14 @@
             <span class="fas fa-link" aria-hidden="true"></span> ROR: {{ ror }}
           </a>
         }
+        @if (location) {
+          <a class="oscris-link-chip" [attr.href]="mapsUrl" target="_blank" rel="noopener"
+             [attr.title]="'oscris.orgunit.location.maps' | translate"
+             [attr.aria-label]="location + ' · ' + ('oscris.orgunit.location.maps' | translate)">
+            <span class="fas fa-location-dot" aria-hidden="true"></span> {{ location }}
+            <span class="fas fa-arrow-up-right-from-square oscris-link-chip-external" aria-hidden="true"></span>
+          </a>
+        }
         @if (founded) {
           <span class="oscris-link-chip static">
             <span class="fas fa-calendar" aria-hidden="true"></span> {{ 'oscris.orgunit.founded' | translate }} {{ founded }}
@@ -51,10 +59,9 @@
       <h2 class="oscris-section-heading">
         <span class="fas fa-chart-line" aria-hidden="true"></span> {{ 'oscris.orgunit.metrics' | translate }}
       </h2>
-      <div class="oscris-stats-grid four">
+      <div class="oscris-stats-grid three">
         <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
         <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
-        <ds-oscris-stat-card [label]="'oscris.stat.location' | translate" [value]="location" icon="fa-location-dot" [text]="true"></ds-oscris-stat-card>
         <!-- Los investigadores no se listan en la ficha: la tarjeta abre su búsqueda -->
         @if (researchersCount) {
           <a class="oscris-stat-link" routerLink="/search" [queryParams]="researchersParams">

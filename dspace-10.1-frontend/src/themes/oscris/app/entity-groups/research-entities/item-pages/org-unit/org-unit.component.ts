@@ -55,6 +55,8 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
   country: string | null;
   /** "Ciudad, País" con lo que conste */
   location: string | null;
+  /** Enlace de Google Maps para la ubicación, o null si no hay ubicación */
+  mapsUrl: string | null;
   founded: string | null;
   /** Identificador ROR (p. ej. 02xq50n15), o null */
   ror: string | null;
@@ -72,6 +74,9 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
     this.country = this.object.firstMetadataValue('organization.address.addressCountry') ?? null;
     const city = this.object.firstMetadataValue('organization.address.addressLocality');
     this.location = [city, this.country].filter(Boolean).join(', ') || null;
+    this.mapsUrl = this.location
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.location)}`
+      : null;
     this.founded = this.object.firstMetadataValue('organization.foundingDate')?.match(/\d{4}/)?.[0] ?? null;
     const rorValue = this.object.firstMetadataValue('organization.identifier.ror');
     this.ror = rorValue?.match(/ror\.org\/([a-z0-9]+)/i)?.[1] ?? (rorValue && /^[a-z0-9]{9}$/i.test(rorValue) ? rorValue : null);

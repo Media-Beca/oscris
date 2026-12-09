@@ -7896,14 +7896,15 @@
 
   "oscris.explore.researchers": "Researchers",
 
-  "oscris.explore.projects": "Projects",
+  "oscris.explore.theses": "Theses",
 
   "oscris.explore.institutions": "Institutions",
 
   "oscris.explore.communities": "Communities & Collections",
 
-  "oscris.footer.copyright": "© {{year}} Open Science Caribbean Research Information System (OSCRIS).",
+  "oscris.explore.countries": "Countries",
 
+  "oscris.footer.copyright": "© {{year}} Open Science Caribbean Research Information System (OSCRIS).",
 
   "oscris.footer.nav": "Footer links",
 
@@ -7935,9 +7936,9 @@
 
   "oscris.kpi.institutions.subtitle": "Participating organizations",
 
-  "oscris.kpi.researchers.title": "Researchers",
+  "oscris.kpi.researchers.title": "Profiles",
 
-  "oscris.kpi.researchers.subtitle": "Researcher profiles",
+  "oscris.kpi.researchers.subtitle": "Total profiles",
 
   "oscris.kpi.theses.title": "Theses",
 
@@ -8022,6 +8023,8 @@
   "oscris.orgunit.export": "Export to PDF",
 
   "oscris.orgunit.founded": "Founded",
+
+  "oscris.orgunit.location.maps": "View location on Google Maps",
 
   "oscris.orgunit.metrics": "Research Overview",
 
@@ -8743,27 +8746,16 @@
 
   "oscris.browse.head": "Browse",
 
-  "oscris.browse.search.title": "Search",
+  "oscris.browse.documents.title": "Documents",
 
-  "oscris.browse.search.subtitle": "Documents",
+  "oscris.browse.documents.subtitle": "Total documents",
 
-  "oscris.browse.collections.title": "Collections",
+  "oscris.browse.researchers.title": "Profiles",
 
-  "oscris.browse.collections.subtitle": "In this country",
+  "oscris.browse.researchers.subtitle": "Total profiles",
 
-  "oscris.browse.date.title": "Date",
+  "oscris.browse.theses.title": "Theses",
 
-  "oscris.browse.date.subtitle": "Most recent documents",
+  "oscris.browse.theses.subtitle": "Total theses",
 
-  "oscris.browse.author.title": "Author",
-
-  "oscris.browse.author.subtitle": "Different authors",
-
-  "oscris.browse.title.title": "Title",
-
-  "oscris.browse.title.subtitle": "Documents from A to Z",
-
-  "oscris.browse.subject.title": "Subject",
-
-  "oscris.browse.subject.subtitle": "Different subjects",
 }
