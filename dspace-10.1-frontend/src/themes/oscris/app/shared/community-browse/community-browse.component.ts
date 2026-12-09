@@ -44,7 +44,7 @@ export interface BrowseCard {
 
 /**
  * Sección "Examinar" de la página de un país: tarjetas de una línea con su cifra, en lugar de las pestañas
- * de DSpace. Muestra solo documentos, perfiles y tesis de la comunidad.
+ * de DSpace. Muestra documentos, perfiles, tesis e instituciones de la comunidad.
  */
 @Component({
   selector: 'ds-oscris-community-browse',
@@ -101,6 +101,13 @@ export class OscrisCommunityBrowseComponent implements OnInit {
         queryParams: { configuration: 'publication', query: 'dc.type:Thesis' },
         count$: this.count('publication', 'dc.type:Thesis'),
       },
+      {
+        id: 'institutions',
+        icon: 'fa-building-columns',
+        link: search,
+        queryParams: { configuration: 'orgunit' },
+        count$: this.count('orgunit'),
+      },
     ];
 
     // Al entrar en la comunidad sin más se va a sus documentos (lo hacían las pestañas de DSpace)
@@ -123,6 +130,9 @@ export class OscrisCommunityBrowseComponent implements OnInit {
     }
     if (card.id === 'researchers') {
       return configuration === 'person';
+    }
+    if (card.id === 'institutions') {
+      return configuration === 'orgunit';
     }
     return configuration === 'publication' && !query.includes('dc.type:Thesis');
   }

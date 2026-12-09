@@ -275,6 +275,8 @@
   "oscris.browse.researchers.subtitle": "Total de perfiles",
   "oscris.browse.theses.title": "Tesis",
   "oscris.browse.theses.subtitle": "Total de tesis",
+  "oscris.browse.institutions.title": "Instituciones",
+  "oscris.browse.institutions.subtitle": "Total de instituciones",
   "search.filters.itemtype.Journal Article": "Artículo de revista",
   "search.filters.itemtype.Review": "Artículo de revisión",
   "search.filters.itemtype.Book Chapter": "Capítulo de libro",

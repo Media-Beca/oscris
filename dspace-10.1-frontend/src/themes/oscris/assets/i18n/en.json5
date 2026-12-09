@@ -285,6 +285,8 @@
   "oscris.browse.researchers.subtitle": "Total profiles",
   "oscris.browse.theses.title": "Theses",
   "oscris.browse.theses.subtitle": "Total theses",
+  "oscris.browse.institutions.title": "Institutions",
+  "oscris.browse.institutions.subtitle": "Total institutions",
   "search.filters.filter.institution.head": "Institution",
   "search.filters.filter.institution.placeholder": "Search institution",
   "search.filters.filter.institution.label": "Search institution",
