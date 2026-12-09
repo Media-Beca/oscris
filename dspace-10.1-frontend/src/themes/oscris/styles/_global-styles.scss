@@ -308,11 +308,11 @@ table.visually-hidden {
   background-color: var(--bs-light);
 }
 
-.oscris-stats-grid.three {
+.oscris-stats-grid.four {
   grid-template-columns: repeat(2, 1fr);
 
   @include media-breakpoint-up(lg) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

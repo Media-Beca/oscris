@@ -49,6 +49,9 @@ export class OscrisRelatedListComponent implements OnInit {
 
   @Input() size = 5;
 
+  /** Nombre de la entidad de la ficha, para titular la búsqueda a la que lleva "ver todos" */
+  @Input() entityTitle: string | null = null;
+
   /** Clave i18n del mensaje cuando no hay resultados */
   @Input() emptyKey = 'oscris.related-list.empty';
 
@@ -64,6 +67,9 @@ export class OscrisRelatedListComponent implements OnInit {
   ngOnInit(): void {
     this.items$ = this.stats.top(this.configuration, this.size, [new SearchFilter(`f.${this.filterName}`, [this.uuid], 'equals')]);
     this.viewAllParams = { configuration: this.configuration, [`f.${this.filterName}`]: `${this.uuid},equals` };
+    if (this.entityTitle) {
+      this.viewAllParams.entityTitle = this.entityTitle;
+    }
   }
 
   asItem(dso: DSpaceObject): Item {

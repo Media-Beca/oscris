@@ -38,6 +38,9 @@ export class OscrisSearchHeaderComponent implements OnChanges, OnDestroy {
   /** Área temática del encabezado: da el título a la búsqueda */
   @Input() area: AreaQuery | null = null;
 
+  /** Nombre de la entidad desde la que se generó la búsqueda (p. ej. una institución): sustituye al título genérico */
+  @Input() entityTitle: string | null = null;
+
   /** Total de resultados, para el aviso del límite de exportación */
   @Input() total: number;
 

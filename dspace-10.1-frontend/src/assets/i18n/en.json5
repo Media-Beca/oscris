@@ -8034,6 +8034,10 @@
 
   "oscris.stat.documents": "Documents",
 
+  "oscris.stat.profiles": "Profiles",
+
+  "oscris.stat.theses": "Theses",
+
   "oscris.stat.projects": "Projects",
 
   "oscris.stat.institutions": "Institutions",
@@ -8742,7 +8746,7 @@
 
   "oscris.search.type.orgunit": "Institutions",
 
-  "oscris.orgunit.researchers.view": "View researchers",
+  "oscris.orgunit.researchers.view": "View profiles",
 
   "oscris.browse.head": "Browse",
 

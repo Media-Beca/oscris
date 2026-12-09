@@ -12,14 +12,17 @@ import {
   NativeWindowService,
 } from '@dspace/core/services/window.service';
 import { Context } from '@dspace/core/shared/context.model';
+import { SearchFilter } from '@dspace/core/shared/search/models/search-filter.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { TranslateModule } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 
 import { OrgUnitComponent as BaseComponent } from '../../../../../../../app/entity-groups/research-entities/item-pages/org-unit/org-unit.component';
 import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
 import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
+import { OscrisStatsService } from '../../../../shared/oscris-stats.service';
 import { OscrisRelatedListComponent } from '../../../../shared/related-list/related-list.component';
 import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.component';
 
@@ -49,6 +52,7 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
 
   protected nameService = inject(DSONameService);
   protected nativeWindow = inject<NativeWindowRef>(NativeWindowService);
+  private readonly stats = inject(OscrisStatsService);
 
   name: string;
   description: string | null;
@@ -64,8 +68,13 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
   documentsCount: number;
   projectsCount: number;
   researchersCount: number;
-  /** Búsqueda de los investigadores de la institución */
-  researchersParams: { [key: string]: string };
+  /** Tesis de la institución (documentos con dc.type Thesis), contadas en el índice */
+  thesesCount$: Observable<number | null>;
+  /** Búsquedas a las que llevan las tarjetas KPI */
+  documentsParams: { [key: string]: string };
+  profilesParams: { [key: string]: string };
+  thesesParams: { [key: string]: string };
+  projectsParams: { [key: string]: string };
 
   ngOnInit(): void {
     super.ngOnInit();
@@ -81,10 +90,19 @@ export class OrgUnitComponent extends BaseComponent implements OnInit {
     const rorValue = this.object.firstMetadataValue('organization.identifier.ror');
     this.ror = rorValue?.match(/ror\.org\/([a-z0-9]+)/i)?.[1] ?? (rorValue && /^[a-z0-9]{9}$/i.test(rorValue) ? rorValue : null);
 
+    const uuid = this.object.uuid;
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfOrgUnit').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfOrgUnit').length;
     this.researchersCount = this.object.allMetadataValues('relation.isPersonOfOrgUnit').length;
-    this.researchersParams = { 'configuration': 'person-relationships', 'f.isOrgUnitOfPerson': `${this.object.uuid},equals` };
+    this.documentsParams = { 'configuration': 'default-relationships', 'f.isOrgUnitOfPublication': `${uuid},equals` };
+    this.profilesParams = { 'configuration': 'person-relationships', 'f.isOrgUnitOfPerson': `${uuid},equals` };
+    this.thesesParams = { ...this.documentsParams, 'query': 'dc.type:Thesis' };
+    this.projectsParams = { 'configuration': 'project-relationships', 'f.isOrgUnitOfProject': `${uuid},equals` };
+    this.thesesCount$ = this.stats.count(
+      'default-relationships',
+      [new SearchFilter('f.isOrgUnitOfPublication', [uuid], 'equals')],
+      'dc.type:Thesis',
+    );
   }
 
   print(): void {

@@ -59,20 +59,25 @@
       <h2 class="oscris-section-heading">
         <span class="fas fa-chart-line" aria-hidden="true"></span> {{ 'oscris.orgunit.metrics' | translate }}
       </h2>
-      <div class="oscris-stats-grid three">
-        <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
-        <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
-        <!-- Los investigadores no se listan en la ficha: la tarjeta abre su búsqueda -->
-        @if (researchersCount) {
-          <a class="oscris-stat-link" routerLink="/search" [queryParams]="researchersParams">
-            <ds-oscris-stat-card [label]="'oscris.stat.researchers' | translate" [value]="researchersCount"
-                                 [hint]="'oscris.orgunit.researchers.view' | translate"
-                                 [dark]="true" icon="fa-users"></ds-oscris-stat-card>
-          </a>
-        } @else {
-          <ds-oscris-stat-card [label]="'oscris.stat.researchers' | translate" [value]="researchersCount"
+      <div class="oscris-stats-grid four">
+        <a class="oscris-stat-link" routerLink="/search" [queryParams]="documentsParams">
+          <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"
+                               icon="fa-file-lines"></ds-oscris-stat-card>
+        </a>
+        <!-- Los perfiles no se listan en la ficha: la tarjeta abre su búsqueda -->
+        <a class="oscris-stat-link" routerLink="/search" [queryParams]="profilesParams">
+          <ds-oscris-stat-card [label]="'oscris.stat.profiles' | translate" [value]="researchersCount"
+                               [hint]="'oscris.orgunit.researchers.view' | translate"
                                [dark]="true" icon="fa-users"></ds-oscris-stat-card>
-        }
+        </a>
+        <a class="oscris-stat-link" routerLink="/search" [queryParams]="thesesParams">
+          <ds-oscris-stat-card [label]="'oscris.stat.theses' | translate" [value]="thesesCount$ | async"
+                               icon="fa-graduation-cap"></ds-oscris-stat-card>
+        </a>
+        <a class="oscris-stat-link" routerLink="/search" [queryParams]="projectsParams">
+          <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"
+                               icon="fa-diagram-project"></ds-oscris-stat-card>
+        </a>
       </div>
     </section>
 
@@ -82,7 +87,8 @@
         <span class="fas fa-file-lines" aria-hidden="true"></span> {{ 'oscris.orgunit.documents' | translate }}
       </h2>
       <ds-oscris-related-list configuration="default-relationships" filterName="isOrgUnitOfPublication"
-                              layout="documents" [uuid]="object.uuid" [size]="4"></ds-oscris-related-list>
+                              layout="documents" [uuid]="object.uuid" [size]="10"
+                              [entityTitle]="name"></ds-oscris-related-list>
     </section>
   </div>
 

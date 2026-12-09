@@ -150,6 +150,7 @@
     [searchConfig]="searchOptions$ | async"
     [shared]="shared$ | async"
     [area]="area$ | async"
+    [entityTitle]="entityTitle$ | async"
     [total]="(resultsRD$ | async)?.payload?.totalElements"
     [showCsvExport]="showCsvExport"
     [showTitle]="searchEnabled"

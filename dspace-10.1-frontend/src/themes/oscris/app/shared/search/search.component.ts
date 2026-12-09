@@ -92,6 +92,11 @@ export class SearchComponent extends BaseComponent implements OnInit {
     switchMap((options) => this.sharedSearch.describe(options?.query, options?.scope)),
   );
 
+  /** Nombre de la entidad desde la que se abrió la búsqueda ("ver todos" de una ficha), si se pasó en la dirección */
+  readonly entityTitle$: Observable<string | null> = this.activatedRoute.queryParamMap.pipe(
+    map((params) => params.get('entityTitle')),
+  );
+
   /** En la página de un país el título de la búsqueda sobra */
   get onCommunityPage(): boolean {
     return this.router.url.startsWith('/communities/');

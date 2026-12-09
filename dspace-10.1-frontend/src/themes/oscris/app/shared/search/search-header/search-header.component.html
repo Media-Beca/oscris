@@ -6,6 +6,8 @@
           <h1>{{ 'oscris.area.' + area.area + '.title' | translate }}</h1>
         } @else if (sharedTitleKey) {
           <h1>{{ sharedTitleKey | translate: { a: shared.scopeName, b: shared.withName, name: shared.withName } }}</h1>
+        } @else if (entityTitle) {
+          <h1>{{ entityTitle }}</h1>
         } @else {
           <h1>{{ (configuration ? configuration + '.search.results.head' : 'search.results.head') | translate }}</h1>
         }

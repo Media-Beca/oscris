@@ -61,10 +61,10 @@ export class OscrisStatsService {
 
   /**
    * Número total de resultados de una configuración de discovery, o null si la consulta falla.
-   * Opcionalmente restringido por filtros (p. ej. un rango de fechas).
+   * Opcionalmente restringido por filtros (p. ej. un rango de fechas) y por una consulta de Solr.
    */
-  count(configuration: string, filters?: SearchFilter[]): Observable<number | null> {
-    return this.searchService.search(this.options(configuration, 1, filters)).pipe(
+  count(configuration: string, filters?: SearchFilter[], query?: string): Observable<number | null> {
+    return this.searchService.search(this.options(configuration, 1, filters, undefined, query)).pipe(
       getFirstCompletedRemoteData(),
       map((rd) => rd.hasSucceeded ? rd.payload.totalElements : null),
       catchError(() => of(null)),

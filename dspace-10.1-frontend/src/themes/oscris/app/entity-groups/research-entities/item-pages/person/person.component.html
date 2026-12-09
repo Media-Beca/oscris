@@ -85,7 +85,8 @@
             <span class="fas fa-diagram-project" aria-hidden="true"></span> {{ 'oscris.person.projects' | translate }}
           </h2>
           <ds-oscris-related-list configuration="project-relationships" filterName="isPersonOfProject"
-                                  layout="projects" [uuid]="object.uuid" [size]="3"></ds-oscris-related-list>
+                                  layout="projects" [uuid]="object.uuid" [size]="3"
+                                  [entityTitle]="name"></ds-oscris-related-list>
         </section>
       }
     </aside>
@@ -96,7 +97,8 @@
         <span class="fas fa-file-lines" aria-hidden="true"></span> {{ 'oscris.person.documents' | translate }}
       </h2>
       <ds-oscris-related-list configuration="default-relationships" filterName="isAuthorOfPublication"
-                              layout="documents" [uuid]="object.uuid" [size]="5"></ds-oscris-related-list>
+                              layout="documents" [uuid]="object.uuid" [size]="5"
+                              [entityTitle]="name"></ds-oscris-related-list>
     </section>
   </div>
 
