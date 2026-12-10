@@ -99,12 +99,13 @@ services:
       proxies__P__trusted__P__ipranges: 172.28.0
       LOGGING_CONFIG: /dspace/config/log4j2-container.xml
       JAVA_OPTS: ${DSPACE_JAVA_OPTS:--Xmx2g}
-      # Correo saliente (altas de usuarios, avisos): descomentar y fijar en .env si hay servidor SMTP
-      # mail__P__server: ${MAIL_SERVER:-localhost}
-      # mail__P__server__P__port: ${MAIL_PORT:-25}
-      # mail__P__server__P__username: ${MAIL_USERNAME:-}
-      # mail__P__server__P__password: ${MAIL_PASSWORD:-}
-      # mail__P__from__P__address: ${MAIL_FROM:-noreply@example.org}
+      # Correo saliente (altas de usuarios, avisos): se fija en .env
+      mail__P__server: ${MAIL_SERVER:-localhost}
+      mail__P__server__P__port: ${MAIL_PORT:-25}
+      mail__P__server__P__username: ${MAIL_USERNAME:-}
+      mail__P__server__P__password: ${MAIL_PASSWORD:-}
+      mail__P__from__P__address: ${MAIL_FROM:-noreply@example.org}
+      mail__P__extraproperties: ${MAIL_EXTRA_PROPERTIES:-}
     volumes:
       - assetstore:/dspace/assetstore
       # Filtros de búsqueda de OSCRIS: tras cambiarlos hay que reindexar (docs/DESPLIEGUE.md)
