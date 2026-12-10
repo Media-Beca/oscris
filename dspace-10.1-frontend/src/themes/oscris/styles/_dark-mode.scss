@@ -145,17 +145,11 @@
     background-color: rgba(15, 23, 42, 0.8);
   }
 
-  // Control deslizante del filtro de fechas (noUiSlider)
-  .noUi-target {
-    background: #334155;
-    border-color: #475569;
-    box-shadow: none;
-  }
-
-  .noUi-handle {
-    background: #e2e8f0;
-    border-color: #475569;
-    box-shadow: none;
+  // Control deslizante del filtro de fechas (noUiSlider): mismo diseño que en claro (styles/_global-styles.scss),
+  // con línea gris oscura y tramo seleccionado claro para que contraste con el fondo
+  ds-search-range-filter {
+    --oscris-slider-track: #475569;
+    --oscris-slider-range: #e2e8f0;
   }
 
   .btn-close {

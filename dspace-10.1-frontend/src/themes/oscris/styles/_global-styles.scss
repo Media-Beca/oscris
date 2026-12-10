@@ -1063,9 +1063,68 @@ ds-pagination .pagination {
   }
 }
 
-// Control deslizante del filtro de fechas en el teal del tema (por defecto es verde)
-ds-search-filters .noUi-connect {
-  background-color: var(--bs-primary);
+// Control deslizante del filtro de fechas: línea fina gris, tramo seleccionado oscuro y tiradores circulares teal
+// (sustituye la barra gruesa con tiradores cuadrados de noUiSlider). Los colores salen de variables para el modo oscuro.
+ds-search-range-filter {
+  --ds-slider-handle-width: 18px;
+  --oscris-slider-track: #d4d4d4;
+  --oscris-slider-range: #222;
+  --oscris-slider-handle: var(--bs-primary);
+
+  .noUi-target.noUi-horizontal {
+    height: 3px;
+    margin: 1.25rem 1px 1.5rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--oscris-slider-track);
+    box-shadow: none;
+  }
+
+  .noUi-connects {
+    border-radius: 2px;
+  }
+
+  .noUi-connect {
+    background: var(--oscris-slider-range);
+  }
+
+  .noUi-horizontal .noUi-handle {
+    top: calc((3px - var(--ds-slider-handle-width)) / 2);
+    width: var(--ds-slider-handle-width);
+    height: var(--ds-slider-handle-width);
+    border: 0;
+    border-radius: 50%;
+    background: var(--oscris-slider-handle);
+    box-shadow: none;
+    cursor: grab;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    // Sin las rayitas de agarre de noUiSlider
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.3);
+    }
+  }
+
+  .noUi-active.noUi-handle {
+    cursor: grabbing;
+    transform: scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .noUi-horizontal .noUi-handle {
+      transition: none;
+    }
+  }
 }
 
 
