@@ -23,21 +23,57 @@ describe('OscrisThemeModeService', () => {
     document.documentElement.removeAttribute('data-bs-theme');
   });
 
-  it('uses the light mode by default', () => {
+  /** Simula la preferencia del sistema y permite dispararle un cambio */
+  const fakeSystem = (dark: boolean) => {
+    let listener: ((event: MediaQueryListEvent) => void) | undefined;
+    const query = {
+      matches: dark,
+      addEventListener: (_type: string, fn: (event: MediaQueryListEvent) => void) => listener = fn,
+    } as unknown as MediaQueryList;
+    spyOn(window, 'matchMedia').and.returnValue(query);
+    return (nowDark: boolean) => listener?.({ matches: nowDark } as MediaQueryListEvent);
+  };
+
+  it('uses the light mode when the system is light', () => {
+    fakeSystem(false);
     const service = createService();
 
     expect(service.mode()).toBe('light');
     expect(attribute()).toBe('light');
   });
 
-  it('does not follow the system preference, even if the system is dark', () => {
-    spyOn(window, 'matchMedia').and.returnValue({ matches: true } as MediaQueryList);
-
+  it('follows the system preference when there is no stored choice', () => {
+    fakeSystem(true);
     const service = createService();
 
+    expect(service.mode()).toBe('dark');
+    expect(attribute()).toBe('dark');
+  });
+
+  it('follows system changes while there is no explicit choice', () => {
+    const change = fakeSystem(false);
+    const service = createService();
+
+    change(true);
+    expect(service.mode()).toBe('dark');
+    expect(attribute()).toBe('dark');
+  });
+
+  it('ignores system changes after an explicit choice', () => {
+    const change = fakeSystem(false);
+    const service = createService();
+    service.set('light');
+
+    change(true);
     expect(service.mode()).toBe('light');
     expect(attribute()).toBe('light');
-    expect(window.matchMedia).not.toHaveBeenCalled();
+  });
+
+  it('a stored choice wins over the system preference', () => {
+    fakeSystem(true);
+    localStorage.setItem(STORAGE_KEY, 'light');
+
+    expect(createService().mode()).toBe('light');
   });
 
   it('applies and remembers an explicit choice', () => {
@@ -51,6 +87,7 @@ describe('OscrisThemeModeService', () => {
   });
 
   it('toggles between light and dark', () => {
+    fakeSystem(false);
     const service = createService();
 
     service.toggle();
@@ -72,13 +109,15 @@ describe('OscrisThemeModeService', () => {
     expect(attribute()).toBe('dark');
   });
 
-  it('falls back to light with a former "system" stored value', () => {
+  it('treats a former "system" stored value as no choice', () => {
+    fakeSystem(true);
     localStorage.setItem(STORAGE_KEY, 'system');
 
-    expect(createService().mode()).toBe('light');
+    expect(createService().mode()).toBe('dark');
   });
 
   it('still switches when storage is blocked', () => {
+    fakeSystem(false);
     const service = createService();
     spyOn(Storage.prototype, 'setItem').and.throwError('blocked');
 
