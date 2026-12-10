@@ -171,6 +171,7 @@
   // Instituciones (OrgUnit): placeholders del filtro de fundación y opciones de orden que DSpace no traduce
   "search.filters.filter.organizationFoundingDate.min.placeholder": "Minimum Date",
   "search.filters.filter.organizationFoundingDate.max.placeholder": "Maximum Date",
+  "search.filters.search.submit": "Filter",
   "sorting.organization.legalName.ASC": "Name Ascending",
   "sorting.organization.legalName.DESC": "Name Descending",
   "sorting.organization.address.addressCountry.ASC": "Country Ascending",

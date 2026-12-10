@@ -437,6 +437,9 @@ ds-search-filters .facet-filter {
   margin-bottom: 1.5rem !important;
   background-color: transparent;
   border-radius: 0;
+  // search-filter.component.scss pone `:host .facet-filter { border: 1px solid var(--bs-light) }` (encapsulado, más
+  // específico): en claro se ve un recuadro gris dentro del panel; en oscuro no, porque --bs-light es el fondo del panel
+  border: 0 !important;
 
   .filter-name {
     width: 100%;
@@ -1067,6 +1070,12 @@ ds-pagination .pagination {
 // (sustituye la barra gruesa con tiradores cuadrados de noUiSlider). Los colores salen de variables para el modo oscuro.
 ds-search-range-filter {
   --ds-slider-handle-width: 18px;
+
+  // Botón "Filtrar": separado de la lista de rangos y alineado a la derecha
+  .filters > .btn-primary {
+    display: block;
+    margin: 1rem 0 0 auto;
+  }
   --oscris-slider-track: #d4d4d4;
   --oscris-slider-range: #222;
   --oscris-slider-handle: var(--bs-primary);

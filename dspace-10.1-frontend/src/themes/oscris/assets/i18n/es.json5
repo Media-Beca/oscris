@@ -159,6 +159,7 @@
   "search.filters.filter.creativeDatePublished.max.label": "Hasta",
   "search.filters.filter.dateIssued.min.label": "Desde",
   "search.filters.filter.dateIssued.max.label": "Hasta",
+  "search.filters.search.submit": "Filtrar",
 
   // Instituciones (OrgUnit): opciones de orden que DSpace no traduce
   "sorting.organization.legalName.ASC": "Nombre Ascendente",
