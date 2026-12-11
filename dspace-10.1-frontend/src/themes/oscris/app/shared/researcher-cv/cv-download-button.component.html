@@ -1,0 +1,43 @@
+<button type="button" class="oscris-link-chip oscris-cv-button" (click)="onClick()" [disabled]="busy()"
+        [attr.aria-busy]="busy()">
+  <span class="fas" [class.fa-file-arrow-down]="!busy()" [class.fa-spinner]="busy()" [class.fa-spin]="busy()" aria-hidden="true"></span>
+  {{ (busy() ? 'oscris.cv.generating' : 'oscris.cv.download') | translate }}
+</button>
+@if (failed()) {
+  <span class="oscris-cv-error" role="alert">{{ 'oscris.cv.error' | translate }}</span>
+}
+
+<!-- Sin sesión: iniciar sesión o registrarse -->
+<ng-template #loginRequired>
+  <div class="modal-header">
+    <h2 class="modal-title h5" id="oscris-cv-modal-title">
+      <span class="fas fa-lock me-2 text-primary" aria-hidden="true"></span>{{ 'oscris.cv.login.title' | translate }}
+    </h2>
+    <button type="button" class="btn-close" [attr.aria-label]="'oscris.person.output.close' | translate" (click)="close()"></button>
+  </div>
+  <div class="modal-body">
+    <p>{{ 'oscris.cv.login.body' | translate }}</p>
+    <p class="small text-body-secondary mb-0">{{ 'oscris.cv.login.hint' | translate }}</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-primary" (click)="register()">{{ 'oscris.cv.login.register' | translate }}</button>
+    <button type="button" class="btn btn-primary" (click)="login()">{{ 'oscris.cv.login.login' | translate }}</button>
+  </div>
+</ng-template>
+
+<!-- Con sesión pero correo gratuito o desechable -->
+<ng-template #institutionalRequired>
+  <div class="modal-header">
+    <h2 class="modal-title h5" id="oscris-cv-modal-title">
+      <span class="fas fa-building-columns me-2 text-primary" aria-hidden="true"></span>{{ 'oscris.cv.institutional.title' | translate }}
+    </h2>
+    <button type="button" class="btn-close" [attr.aria-label]="'oscris.person.output.close' | translate" (click)="close()"></button>
+  </div>
+  <div class="modal-body">
+    <p>{{ 'oscris.cv.institutional.body' | translate: { domain: blockedDomain() ?? '' } }}</p>
+    <p class="small text-body-secondary mb-0">{{ 'oscris.cv.institutional.hint' | translate }}</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="close()">{{ 'oscris.cv.institutional.ok' | translate }}</button>
+  </div>
+</ng-template>

@@ -18,6 +18,8 @@ import { ThemedResultsBackButtonComponent } from '../../../../../../../app/share
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
 import { OscrisAuthorOutputChartComponent } from '../../../../shared/author-output/author-output-chart.component';
 import { OscrisRelatedListComponent } from '../../../../shared/related-list/related-list.component';
+import { OscrisCvDownloadButtonComponent } from '../../../../shared/researcher-cv/cv-download-button.component';
+import { CvPersonInput } from '../../../../shared/researcher-cv/researcher-cv.service';
 import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.component';
 
 /**
@@ -35,6 +37,7 @@ import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.
     AsyncPipe,
     DsoEditMenuComponent,
     OscrisAuthorOutputChartComponent,
+    OscrisCvDownloadButtonComponent,
     OscrisRelatedListComponent,
     OscrisStatCardComponent,
     RouterLink,
@@ -67,6 +70,9 @@ export class PersonComponent extends BaseComponent implements OnInit {
   projectsCount: number;
   institutionsCount: number;
 
+  /** Datos de la ficha para el CV en PDF */
+  cvPerson: CvPersonInput;
+
   ngOnInit(): void {
     super.ngOnInit();
     this.name = this.nameService.getName(this.object);
@@ -89,5 +95,20 @@ export class PersonComponent extends BaseComponent implements OnInit {
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfAuthor').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfPerson').length;
     this.institutionsCount = this.object.allMetadataValues('relation.isOrgUnitOfPerson').length;
+
+    this.cvPerson = {
+      item: this.object,
+      name: this.name,
+      jobTitle: this.jobTitle,
+      orcid: this.orcid,
+      // En el CV solo el perfil de Google Scholar, no la búsqueda por nombre
+      scholarUrl: this.scholarId ? this.scholarUrl : null,
+      email: this.email,
+      description: this.description,
+      keywords: this.keywords,
+      documentsCount: this.documentsCount,
+      openalexId: this.openalexId,
+      profileUrl: this.object.firstMetadataValue('dc.identifier.uri') ?? '',
+    };
   }
 }

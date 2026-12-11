@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Mismo aspecto que los enlaces ORCID / Google Scholar (.oscris-link-chip), sobre un <button>
+.oscris-cv-button {
+  border: 0;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.8;
+  }
+}
+
+.oscris-cv-error {
+  font-size: 0.8125rem;
+  color: var(--bs-danger-text-emphasis);
+}

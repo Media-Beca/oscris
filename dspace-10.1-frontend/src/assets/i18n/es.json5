@@ -8032,6 +8032,54 @@
 
   "oscris.person.output.close": "Cerrar",
 
+  "oscris.cv.download": "Descargar CV",
+
+  "oscris.cv.generating": "Generando CV…",
+
+  "oscris.cv.error": "No se pudo generar el CV. Inténtalo de nuevo.",
+
+  "oscris.cv.login.title": "Inicia sesión para descargar el CV",
+
+  "oscris.cv.login.body": "La descarga de CV está disponible para usuarios registrados en OSCRIS con un correo institucional verificado.",
+
+  "oscris.cv.login.hint": "Al registrarte recibirás un enlace en tu correo para verificarlo. Usa el correo de tu universidad o institución.",
+
+  "oscris.cv.login.login": "Iniciar sesión",
+
+  "oscris.cv.login.register": "Registrarse",
+
+  "oscris.cv.institutional.title": "Se requiere un correo institucional",
+
+  "oscris.cv.institutional.body": "Tu cuenta usa un correo de un proveedor gratuito o temporal ({{domain}}). Para descargar CV necesitas una cuenta con el correo de tu universidad, centro de investigación u organismo.",
+
+  "oscris.cv.institutional.hint": "Puedes registrar una cuenta nueva con tu correo institucional o pedir al equipo de OSCRIS que actualice el correo de tu cuenta.",
+
+  "oscris.cv.institutional.ok": "Entendido",
+
+  "oscris.cv.pdf.title": "Currículum de investigación · OSCRIS",
+
+  "oscris.cv.pdf.profile": "Perfil",
+
+  "oscris.cv.pdf.keywords": "Áreas y palabras clave",
+
+  "oscris.cv.pdf.affiliations": "Afiliaciones",
+
+  "oscris.cv.pdf.identifiers": "Identificadores y contacto",
+
+  "oscris.cv.pdf.indicators": "Indicadores",
+
+  "oscris.cv.pdf.documents": "Documentos en OSCRIS",
+
+  "oscris.cv.pdf.publications": "Publicaciones",
+
+  "oscris.cv.pdf.truncated": "Se incluyen las {{shown}} publicaciones más recientes de {{total}}.",
+
+  "oscris.cv.pdf.footer": "Generado por OSCRIS (oscris.oscaribbean.org) el {{date}} con datos públicos del perfil.",
+
+  "oscris.cv.pdf.page": "Página",
+
+  "oscris.cv.pdf.no-date": "s. f.",
+
   "oscris.person.projects": "Proyectos actuales",
 
   "oscris.person.documents": "Documentos destacados",
