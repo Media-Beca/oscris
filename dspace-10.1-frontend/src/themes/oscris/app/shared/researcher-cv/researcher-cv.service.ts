@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   inject,
   Injectable,
@@ -29,6 +30,7 @@ import {
   OscrisAffiliationsService,
 } from '../affiliations/affiliations.service';
 import { OscrisAuthorOutputService } from '../author-output/author-output.service';
+import { OscrisOpenAccessService } from '../document-metrics/open-access.service';
 import {
   CvAffiliation,
   CvData,
@@ -37,6 +39,24 @@ import {
   CvPublication,
   renderCvPdf,
 } from './cv-pdf';
+import {
+  buildOcv,
+  OCV_VERSION,
+  ocvFileName,
+  OcvInput,
+  serializeOcv,
+} from './ocv';
+
+/** Formatos de descarga: PDF para leer e imprimir; OCV (JSON-LD) para que lo lean otros sistemas */
+export type CvFormat = 'pdf' | 'ocv';
+
+/** Datos reunidos para generar cualquiera de los dos formatos */
+interface Collected {
+  publications: CvPublication[];
+  total: number;
+  affiliations: Affiliation[] | null;
+  output: CvData['output'];
+}
 
 /** Publicaciones por página al pedirlas a DSpace */
 const PAGE_SIZE = 100;
@@ -62,7 +82,8 @@ export interface CvPersonInput {
 }
 
 /**
- * Genera y descarga el CV en PDF de un investigador con los datos de su ficha y sus publicaciones en OSCRIS.
+ * Genera y descarga el CV de un investigador (OSCRIS OCV — Open Curriculum Vitae) con los datos de su ficha, su
+ * trayectoria y sus publicaciones en OSCRIS: en PDF o en JSON-LD (ver ocv.ts y docs/ocv/README.md).
  * Quién puede descargarlo lo decide el botón (OscrisCvDownloadButtonComponent).
  */
 @Injectable({ providedIn: 'root' })
@@ -73,20 +94,50 @@ export class OscrisResearcherCvService {
   private readonly translate = inject(TranslateService);
   private readonly authorOutput = inject(OscrisAuthorOutputService);
   private readonly affiliationsService = inject(OscrisAffiliationsService);
+  private readonly openAccess = inject(OscrisOpenAccessService);
+  private readonly document = inject(DOCUMENT);
 
-  /** Arma el PDF y lo descarga en el navegador */
-  async download(person: CvPersonInput): Promise<void> {
-    const [{ items, total }, output, affiliations, { jsPDF }] = await Promise.all([
+  /** Arma el CV en el formato pedido y lo descarga en el navegador */
+  async download(person: CvPersonInput, format: CvFormat = 'pdf'): Promise<void> {
+    if (format === 'ocv') {
+      const collected = await this.collect(person);
+      const document = buildOcv(this.ocvInput(person, collected));
+      this.save(new Blob([serializeOcv(document)], { type: 'application/ld+json' }), ocvFileName(person.name));
+      return;
+    }
+    const [collected, { jsPDF }] = await Promise.all([this.collect(person), import('jspdf')]);
+    renderCvPdf(jsPDF, this.cvData(person, collected)).save(cvFileName(person.name));
+  }
+
+  /** Reúne publicaciones (con su acceso abierto), indicadores y trayectoria */
+  private async collect(person: CvPersonInput): Promise<Collected> {
+    const [{ items, total }, output, affiliations] = await Promise.all([
       firstValueFrom(this.publications(person.item.uuid)),
       firstValueFrom(this.authorOutput.byYear$(person.openalexId).pipe(timeout(8000), catchError(() => of(null)))),
       firstValueFrom(this.affiliationsService.byPerson$(person.orcid, person.openalexId).pipe(timeout(8000), catchError(() => of(null)))),
-      import('jspdf'),
     ]);
-    const shown = items.length;
-    const data: CvData = {
+    const access = await Promise.all(items.map((pub) => firstValueFrom(
+      this.openAccess.isOpen$(pub.openalexId).pipe(timeout(10000), catchError(() => of(null))),
+    )));
+    return {
+      publications: items.map((pub, i) => ({ ...pub, openAccess: access[i] })),
+      total,
+      affiliations,
+      output: output?.length ? {
+        open: output.reduce((sum, d) => sum + d.open, 0),
+        subscription: output.reduce((sum, d) => sum + d.subscription, 0),
+        from: output[0].year,
+        to: output[output.length - 1].year,
+      } : null,
+    };
+  }
+
+  private cvData(person: CvPersonInput, collected: Collected): CvData {
+    const shown = collected.publications.length;
+    return {
       name: person.name,
       jobTitle: person.jobTitle,
-      affiliations: this.cvAffiliations(affiliations, person.affiliationNames),
+      affiliations: this.cvAffiliations(collected.affiliations, person.affiliationNames),
       orcid: person.orcid,
       scholarUrl: person.scholarUrl,
       profileUrl: person.profileUrl,
@@ -94,18 +145,60 @@ export class OscrisResearcherCvService {
       description: person.description,
       keywords: person.keywords,
       documentsCount: person.documentsCount,
-      output: output?.length ? {
-        open: output.reduce((sum, d) => sum + d.open, 0),
-        subscription: output.reduce((sum, d) => sum + d.subscription, 0),
-        from: output[0].year,
-        to: output[output.length - 1].year,
-      } : null,
-      publications: items,
-      publicationsTotal: Math.max(total, shown),
+      output: collected.output,
+      publications: collected.publications,
+      publicationsTotal: Math.max(collected.total, shown),
       generatedAt: new Date(),
-      labels: this.labels(shown, total, affiliations?.[0]?.source ?? null),
+      labels: this.labels(shown, collected.total, collected.affiliations?.[0]?.source ?? null),
     };
-    renderCvPdf(jsPDF, data).save(cvFileName(person.name));
+  }
+
+  private ocvInput(person: CvPersonInput, collected: Collected): OcvInput {
+    const affiliations = collected.affiliations?.length
+      ? collected.affiliations
+      : unique(person.affiliationNames).map((name) => ({ name, role: null, start: null, end: null, current: false }));
+    return {
+      name: person.name,
+      givenName: person.item.firstMetadataValue('person.givenName') ?? null,
+      familyName: person.item.firstMetadataValue('person.familyName') ?? null,
+      jobTitle: person.jobTitle,
+      description: person.description,
+      keywords: person.keywords,
+      email: person.email,
+      orcid: person.orcid,
+      scholarId: person.scholarUrl?.match(/user=([\w-]{12})/)?.[1] ?? null,
+      openalexId: person.openalexId,
+      profileUrl: person.profileUrl,
+      affiliations,
+      affiliationsSource: collected.affiliations?.length ? collected.affiliations[0].source : (affiliations.length ? 'oscris' : null),
+      works: collected.publications.map((pub) => ({
+        title: pub.title,
+        year: pub.year,
+        authors: pub.authors,
+        source: pub.source,
+        doi: pub.doi,
+        openalexId: pub.openalexId ?? null,
+        openAccess: pub.openAccess ?? null,
+        url: pub.url ?? null,
+      })),
+      worksTotal: Math.max(collected.total, collected.publications.length),
+      documentsCount: person.documentsCount,
+      output: collected.output,
+      generatedAt: new Date(),
+      language: this.translate.currentLang || 'es',
+    };
+  }
+
+  private save(blob: Blob, fileName: string): void {
+    const view = this.document.defaultView;
+    const url = view.URL.createObjectURL(blob);
+    const link = this.document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    this.document.body.appendChild(link);
+    link.click();
+    link.remove();
+    view.setTimeout(() => view.URL.revokeObjectURL(url), 1000);
   }
 
   /** Publicaciones del investigador en OSCRIS, de la más reciente a la más antigua (como mucho MAX_PUBLICATIONS) */
@@ -155,6 +248,8 @@ export class OscrisResearcherCvService {
       authors: dso.allMetadataValues('dc.contributor.author'),
       source: dso.firstMetadataValue('journal.title') ?? dso.firstMetadataValue('dc.relation.ispartof') ?? dso.firstMetadataValue('dc.publisher') ?? null,
       doi: dso.firstMetadataValue('dc.identifier.doi') ?? null,
+      openalexId: dso.firstMetadataValue('dc.identifier.openalex')?.match(/W\d+/)?.[0] ?? null,
+      url: dso.firstMetadataValue('dc.identifier.uri') ?? null,
     };
   }
 
@@ -187,6 +282,9 @@ export class OscrisResearcherCvService {
       noDate: t('pdf.no-date'),
       outputSource: 'OpenAlex',
       affiliationsSource: affiliationsSource ? this.translate.instant(`oscris.person.affiliations.source.${affiliationsSource}`) : '',
+      motto: this.translate.instant('oscris.ocv.motto'),
+      openAccessTag: this.translate.instant('oscris.person.output.open'),
+      ocvNote: t('pdf.ocv-note', { version: OCV_VERSION }),
     };
   }
 }

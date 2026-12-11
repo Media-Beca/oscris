@@ -1,0 +1,151 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "ocv": "https://github.com/Media-Beca/oscris/blob/main/docs/ocv/README.md#"
+    }
+  ],
+  "@type": "Person",
+  "@id": "https://orcid.org/0000-0000-0000-0000",
+  "ocv:version": "0.1",
+  "ocv:conformsTo": "https://github.com/Media-Beca/oscris/blob/main/docs/ocv/README.md",
+  "name": "Ana María Pérez Rosario",
+  "givenName": "Ana María",
+  "familyName": "Pérez Rosario",
+  "jobTitle": "Profesora investigadora",
+  "description": "Investigadora en ecología de arrecifes coralinos del Caribe.",
+  "knowsAbout": [
+    "Arrecifes coralinos",
+    "Cambio climático",
+    "Caribe"
+  ],
+  "url": "https://oscris.oscaribbean.org/entities/person/00000000-0000-0000-0000-000000000000",
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "ORCID",
+      "value": "0000-0000-0000-0000",
+      "url": "https://orcid.org/0000-0000-0000-0000"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "OpenAlex",
+      "value": "A0000000000",
+      "url": "https://openalex.org/A0000000000"
+    }
+  ],
+  "sameAs": [
+    "https://orcid.org/0000-0000-0000-0000",
+    "https://openalex.org/A0000000000"
+  ],
+  "worksFor": [
+    {
+      "@type": "EmployeeRole",
+      "roleName": "Profesora investigadora",
+      "startDate": "2019",
+      "ocv:current": true,
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://ror.org/000000000",
+        "name": "Universidad Ejemplo del Caribe",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "DO"
+        },
+        "identifier": [
+          {
+            "@type": "PropertyValue",
+            "propertyID": "ROR",
+            "value": "https://ror.org/000000000"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "EmployeeRole",
+      "roleName": "Investigadora posdoctoral",
+      "startDate": "2015",
+      "endDate": "2019",
+      "ocv:current": false,
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Instituto Ejemplo de Ciencias del Mar",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "JM"
+        }
+      }
+    }
+  ],
+  "ocv:affiliationsSource": "orcid",
+  "ocv:works": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.0000/example.2025.001",
+      "name": "Coral reef recovery after bleaching events in the Caribbean",
+      "datePublished": "2025",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ana María Pérez Rosario"
+        },
+        {
+          "@type": "Person",
+          "name": "John Example"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of Caribbean Marine Science"
+      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.0000/example.2025.001"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "OpenAlex",
+          "value": "W0000000001"
+        }
+      ],
+      "isAccessibleForFree": true,
+      "ocv:accessRights": "http://purl.org/coar/access_right/c_abf2"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://oscris.oscaribbean.org/handle/123456789/0",
+      "name": "Monitoreo de pastos marinos en la costa sur",
+      "datePublished": "2021",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ana María Pérez Rosario"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Revista Ejemplo de Ciencias del Mar"
+      },
+      "url": "https://oscris.oscaribbean.org/handle/123456789/0",
+      "isAccessibleForFree": false,
+      "ocv:accessRights": "http://purl.org/coar/access_right/c_14cb"
+    }
+  ],
+  "ocv:worksTotal": 2,
+  "ocv:indicators": {
+    "ocv:documentsInOscris": 2,
+    "ocv:openAccessWorks": 1,
+    "ocv:subscriptionWorks": 1,
+    "ocv:period": "2021/2025",
+    "ocv:indicatorsSource": "OpenAlex"
+  },
+  "ocv:generatedBy": {
+    "@type": "SoftwareApplication",
+    "name": "OSCRIS",
+    "url": "https://oscris.oscaribbean.org"
+  },
+  "dateCreated": "2026-12-11T12:00:00.000Z",
+  "inLanguage": "es"
+}

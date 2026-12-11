@@ -13,6 +13,8 @@ const labels = {
   identifiers: 'Identificadores', indicators: 'Indicadores', documents: 'Documentos en OSCRIS', openAccess: 'Acceso abierto',
   subscription: 'Por suscripción', publications: 'Publicaciones', truncated: 'Se incluyen 2 de 3.', footer: 'Generado por OSCRIS',
   page: 'Página', noDate: 's. f.', outputSource: 'OpenAlex', affiliationsSource: 'Fechas: ORCID',
+  motto: 'Un currículum. Estándares abiertos. Infinitas posibilidades.', openAccessTag: 'Acceso abierto',
+  ocvNote: 'Este currículum sigue el estándar OSCRIS OCV.',
 };
 
 const data = (publications = 2): CvData => ({
@@ -36,6 +38,7 @@ const data = (publications = 2): CvData => ({
     authors: ['Jeanette Martina Chaljub Hasbún', 'Otra Autora'],
     source: 'Cuaderno de Pedagogía Universitaria',
     doi: '10.29197/cpu.v14i28.327',
+    openAccess: i === 0,
   })),
   publicationsTotal: publications,
   generatedAt: new Date(2026, 11, 11),
@@ -48,6 +51,7 @@ const pdfText = (doc: jsPDF) => doc.output();
 describe('cv-pdf', () => {
   it('should replace typographic characters and drop the ones that standard fonts cannot draw', () => {
     expect(pdfSafe('“Coral” — reef’s…')).toBe('"Coral" - reef\'s...');
+    expect(pdfSafe('OCV · lema')).toBe('OCV · lema');
     expect(pdfSafe('Educación\n  y   ñandú')).toBe('Educación y ñandú');
     expect(pdfSafe('研究 Study')).toBe('Study');
   });
@@ -70,6 +74,12 @@ describe('cv-pdf', () => {
     expect(text).toContain('(2020 - actualidad) Tj');
     expect(text).toContain('Coordinadora Acad');
     expect(text).toContain('Fechas: ORCID');
+    // Marca y lema de OCV, nota con enlace a la especificación, acceso abierto marcado solo donde corresponde
+    expect(text).toContain('(OSCRIS OCV) Tj');
+    expect(text).toContain('Open Curriculum Vitae');
+    expect(text).toContain('OCV · Un currículum. Estándares abiertos. Infinitas posibilidades.');
+    expect(text).toContain('/URI (https://github.com/Media-Beca/oscris/blob/main/docs/ocv/README.md)');
+    expect(text.match(/\[Acceso abierto\]/g)?.length).toBe(1);
     // jsPDF escapa los paréntesis del texto
     expect(text).toContain('PUBLICACIONES \\(2\\)');
     expect(text).toContain('Generado por OSCRIS');

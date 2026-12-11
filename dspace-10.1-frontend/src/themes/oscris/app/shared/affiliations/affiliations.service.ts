@@ -26,6 +26,12 @@ export interface Affiliation {
   /** Vigente: sin fecha de fin en ORCID, o institución actual en OpenAlex */
   current: boolean;
   source: 'orcid' | 'openalex';
+  /** Identificador ROR completo (https://ror.org/...), si se conoce */
+  ror?: string | null;
+  /** Identificador Ringgold, si lo da ORCID */
+  ringgold?: string | null;
+  /** País ISO 3166-1 alfa-2 */
+  country?: string | null;
 }
 
 const ORCID_API = 'https://pub.orcid.org/v3.0';
@@ -71,6 +77,14 @@ export class OscrisAffiliationsService {
       try {
         const fromOrcid = await this.orcid(orcid);
         if (fromOrcid.length) {
+          // ORCID suele identificar las instituciones con Ringgold: el ROR se toma de OpenAlex si coinciden nombre y país
+          if (authorId) {
+            try {
+              return sortAffiliations(addRor(fromOrcid, await this.openalex(authorId)));
+            } catch {
+              // Sin ROR: no impide mostrar la trayectoria
+            }
+          }
           return sortAffiliations(fromOrcid);
         }
       } catch {
@@ -125,7 +139,15 @@ export function parseOrcidEmployments(body: any): Affiliation[] {
         continue;
       }
       seen.add(key);
-      result.push({ name, role, start, end, current: !s['end-date'], source: 'orcid' });
+      const disambiguated = s.organization['disambiguated-organization'];
+      const sourceId = String(disambiguated?.['disambiguation-source'] ?? '').toUpperCase();
+      const orgId = String(disambiguated?.['disambiguated-organization-identifier'] ?? '').trim() || null;
+      result.push({
+        name, role, start, end, current: !s['end-date'], source: 'orcid',
+        ror: sourceId === 'ROR' && orgId ? normalizeRor(orgId) : null,
+        ringgold: sourceId === 'RINGGOLD' ? orgId : null,
+        country: s.organization.address?.country ?? null,
+      });
     }
   }
   return result;
@@ -141,8 +163,46 @@ export function parseOpenAlexAffiliations(body: any, currentYear: number): Affil
       const start = Math.min(...years);
       const last = Math.max(...years);
       const current = lastKnown.has(a.institution.id) && last >= currentYear - 1;
-      return { name: a.institution.display_name, role: null, start, end: current ? null : last, current, source: 'openalex' as const };
+      return {
+        name: a.institution.display_name, role: null, start, end: current ? null : last, current, source: 'openalex' as const,
+        ror: a.institution.ror ? normalizeRor(a.institution.ror) : null,
+        ringgold: null,
+        country: a.institution.country_code ?? null,
+      };
     });
+}
+
+/** Nombre comparable: sin acentos, signos ni mayúsculas */
+function comparableName(name: string): string {
+  return name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/**
+ * Añade a las afiliaciones de ORCID sin ROR el de la institución de OpenAlex con el mismo país y el mismo nombre
+ * (o un nombre que empiece igual, p. ej. "... Madre y Maestra - Campus Santo Domingo"). Si hay varias candidatas no
+ * se asigna ninguna, para no inventar.
+ */
+export function addRor(orcidList: Affiliation[], openalexList: Affiliation[]): Affiliation[] {
+  return orcidList.map((a) => {
+    if (a.ror || !a.country) {
+      return a;
+    }
+    const name = comparableName(a.name);
+    const candidates = openalexList.filter((o) => {
+      if (!o.ror || o.country !== a.country) {
+        return false;
+      }
+      const other = comparableName(o.name);
+      return other === name || name.startsWith(`${other} `) || other.startsWith(`${name} `);
+    });
+    const rors = Array.from(new Set(candidates.map((c) => c.ror)));
+    return rors.length === 1 ? { ...a, ror: rors[0] } : a;
+  });
+}
+
+function normalizeRor(value: string): string {
+  const id = value.trim().replace(/^https?:\/\/ror\.org\//i, '');
+  return `https://ror.org/${id}`;
 }
 
 /** Vigentes primero; después de la más reciente a la más antigua */

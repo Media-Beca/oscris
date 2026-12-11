@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Media-Beca/oscris/blob/main/docs/ocv/ocv-0.1.schema.json",
+  "title": "OSCRIS OCV — Open Curriculum Vitae 0.1",
+  "description": "Estructura mínima de un documento OCV 0.1 en JSON-LD (schema.org Person). Valida la forma del documento; el significado de cada campo está en README.md.",
+  "type": "object",
+  "required": ["@context", "@type", "@id", "ocv:version", "name", "url", "dateCreated"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "https://schema.org" },
+        {
+          "type": "object",
+          "required": ["ocv"],
+          "properties": { "ocv": { "type": "string", "format": "uri" } }
+        }
+      ],
+      "minItems": 2
+    },
+    "@type": { "const": "Person" },
+    "@id": { "type": "string", "format": "uri", "description": "ORCID (https://orcid.org/...) si existe; si no, la URL del perfil." },
+    "ocv:version": { "const": "0.1" },
+    "ocv:conformsTo": { "type": "string", "format": "uri" },
+    "name": { "type": "string", "minLength": 1 },
+    "givenName": { "type": "string" },
+    "familyName": { "type": "string" },
+    "jobTitle": { "type": "string" },
+    "description": { "type": "string" },
+    "email": { "type": "string" },
+    "knowsAbout": { "type": "array", "items": { "type": "string" } },
+    "url": { "type": "string", "format": "uri" },
+    "identifier": { "type": "array", "items": { "$ref": "#/$defs/propertyValue" } },
+    "sameAs": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "worksFor": { "type": "array", "items": { "$ref": "#/$defs/employeeRole" } },
+    "ocv:affiliationsSource": { "enum": ["orcid", "openalex", "oscris"] },
+    "ocv:works": { "type": "array", "items": { "$ref": "#/$defs/work" } },
+    "ocv:worksTotal": { "type": "integer", "minimum": 0 },
+    "ocv:indicators": {
+      "type": "object",
+      "properties": {
+        "ocv:documentsInOscris": { "type": "integer", "minimum": 0 },
+        "ocv:openAccessWorks": { "type": "integer", "minimum": 0 },
+        "ocv:subscriptionWorks": { "type": "integer", "minimum": 0 },
+        "ocv:period": { "type": "string", "pattern": "^\\d{4}/\\d{4}$" },
+        "ocv:indicatorsSource": { "type": "string" }
+      }
+    },
+    "ocv:generatedBy": { "type": "object" },
+    "dateCreated": { "type": "string", "format": "date-time" },
+    "inLanguage": { "type": "string" }
+  },
+  "$defs": {
+    "year": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+    "propertyValue": {
+      "type": "object",
+      "required": ["@type", "propertyID", "value"],
+      "properties": {
+        "@type": { "const": "PropertyValue" },
+        "propertyID": { "enum": ["ORCID", "OpenAlex", "GoogleScholar", "ROR", "Ringgold", "DOI", "ISNI", "Scopus", "WoS"] },
+        "value": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "employeeRole": {
+      "type": "object",
+      "required": ["@type", "worksFor", "ocv:current"],
+      "properties": {
+        "@type": { "const": "EmployeeRole" },
+        "roleName": { "type": "string" },
+        "startDate": { "$ref": "#/$defs/year" },
+        "endDate": { "$ref": "#/$defs/year" },
+        "ocv:current": { "type": "boolean" },
+        "worksFor": {
+          "type": "object",
+          "required": ["@type", "name"],
+          "properties": {
+            "@type": { "const": "Organization" },
+            "@id": { "type": "string", "pattern": "^https://ror\\.org/[0-9a-z]{9}$" },
+            "name": { "type": "string", "minLength": 1 },
+            "address": {
+              "type": "object",
+              "properties": { "addressCountry": { "type": "string", "pattern": "^[A-Z]{2}$" } }
+            },
+            "identifier": { "type": "array", "items": { "$ref": "#/$defs/propertyValue" } }
+          }
+        }
+      },
+      "if": { "properties": { "ocv:current": { "const": true } } },
+      "then": { "not": { "required": ["endDate"] } }
+    },
+    "work": {
+      "type": "object",
+      "required": ["@type", "name"],
+      "properties": {
+        "@type": { "type": "string" },
+        "@id": { "type": "string", "format": "uri" },
+        "name": { "type": "string", "minLength": 1 },
+        "datePublished": { "$ref": "#/$defs/year" },
+        "author": {
+          "type": "array",
+          "items": { "type": "object", "required": ["@type", "name"], "properties": { "@type": { "const": "Person" }, "name": { "type": "string" } } }
+        },
+        "isPartOf": { "type": "object", "required": ["name"] },
+        "identifier": { "type": "array", "items": { "$ref": "#/$defs/propertyValue" } },
+        "url": { "type": "string", "format": "uri" },
+        "isAccessibleForFree": { "type": "boolean" },
+        "ocv:accessRights": {
+          "enum": [
+            "http://purl.org/coar/access_right/c_abf2",
+            "http://purl.org/coar/access_right/c_14cb",
+            "http://purl.org/coar/access_right/c_16ec",
+            "http://purl.org/coar/access_right/c_f1cf"
+          ]
+        }
+      }
+    }
+  }
+}

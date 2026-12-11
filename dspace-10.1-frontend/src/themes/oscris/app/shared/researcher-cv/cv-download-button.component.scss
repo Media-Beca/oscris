@@ -16,6 +16,61 @@
   }
 }
 
+.oscris-cv-menu {
+  min-width: 18rem;
+  padding: 0.5rem;
+  border-color: var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+}
+
+.oscris-cv-menu-brand {
+  display: block;
+  padding: 0.25rem 0.5rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bs-primary);
+}
+
+.oscris-cv-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  white-space: normal;
+  border-radius: var(--bs-border-radius);
+
+  > .fas {
+    width: 1.25rem;
+    margin-top: 0.125rem;
+    font-size: 1.125rem;
+    text-align: center;
+    color: var(--bs-primary);
+  }
+
+  strong {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  small {
+    display: block;
+    color: var(--bs-secondary-color);
+  }
+}
+
+.oscris-cv-menu-motto {
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--bs-secondary-color);
+  border-top: 1px solid var(--bs-border-color);
+}
+
 .oscris-cv-error {
   font-size: 0.8125rem;
   color: var(--bs-danger-text-emphasis);

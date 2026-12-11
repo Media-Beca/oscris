@@ -7,6 +7,7 @@ import {
 import { NativeWindowService } from '@dspace/core/services/window.service';
 
 import {
+  addRor,
   Affiliation,
   formatPeriod,
   OscrisAffiliationsService,
@@ -48,21 +49,54 @@ const response = (body: any, ok = true) => Promise.resolve({ ok, status: ok ? 20
 describe('affiliations parsing', () => {
   it('should read ORCID employments with role, start and end, open-ended as current', () => {
     expect(parseOrcidEmployments(orcidBody)).toEqual([
-      { name: 'Instituto Tecnológico de Santo Domingo', role: 'Coordinadora Académica', start: 2020, end: null, current: true, source: 'orcid' },
-      { name: 'Universidad del Caribe', role: 'Vicerrectora', start: 2017, end: 2020, current: false, source: 'orcid' },
-      { name: 'Universidad Iberoamericana', role: 'Docente', start: 2010, end: 2016, current: false, source: 'orcid' },
+      jasmine.objectContaining({ name: 'Instituto Tecnológico de Santo Domingo', role: 'Coordinadora Académica', start: 2020, end: null, current: true, source: 'orcid' }),
+      jasmine.objectContaining({ name: 'Universidad del Caribe', role: 'Vicerrectora', start: 2017, end: 2020, current: false, source: 'orcid' }),
+      jasmine.objectContaining({ name: 'Universidad Iberoamericana', role: 'Docente', start: 2010, end: 2016, current: false, source: 'orcid' }),
     ]);
   });
 
   it('should derive OpenAlex periods from the publication years and mark the last known institution as current', () => {
     expect(parseOpenAlexAffiliations(openalexBody, 2026)).toEqual([
-      { name: 'INTEC', role: null, start: 2021, end: null, current: true, source: 'openalex' },
-      { name: 'PUCMM', role: null, start: 2015, end: 2017, current: false, source: 'openalex' },
+      jasmine.objectContaining({ name: 'INTEC', role: null, start: 2021, end: null, current: true, source: 'openalex' }),
+      jasmine.objectContaining({ name: 'PUCMM', role: null, start: 2015, end: 2017, current: false, source: 'openalex' }),
     ]);
   });
 
   it('should not call current an institution with old publications even if it is the last known', () => {
     expect(parseOpenAlexAffiliations(openalexBody, 2030)[0]).toEqual(jasmine.objectContaining({ current: false, end: 2026 }));
+  });
+
+  it('should add the ROR from OpenAlex only with the same country and a matching name', () => {
+    const fromOrcid: Affiliation[] = [
+      { name: 'Instituto Tecnológico de Santo Domingo', role: null, start: 2020, end: null, current: true, source: 'orcid', country: 'DO' },
+      { name: 'Universidad del Caribe', role: null, start: 2017, end: 2020, current: false, source: 'orcid', country: 'DO' },
+      { name: 'Pontificia Universidad Catolica Madre y Maestra - Campus Santo Domingo', role: null, start: 2014, end: 2017, current: false, source: 'orcid', country: 'DO' },
+      { name: 'Universidad Iberoamericana', role: null, start: 2010, end: 2016, current: false, source: 'orcid', country: 'DO' },
+    ];
+    const fromOpenAlex: Affiliation[] = [
+      { name: 'Instituto Tecnológico de Santo Domingo', role: null, start: 2021, end: null, current: true, source: 'openalex', ror: 'https://ror.org/047st1n79', country: 'DO' },
+      { name: 'Universidad del Caribe (UNICARIBE)', role: null, start: 2018, end: 2021, current: false, source: 'openalex', ror: 'https://ror.org/008syg534', country: 'DO' },
+      { name: 'Universidad del Caribe', role: null, start: 2019, end: 2020, current: false, source: 'openalex', ror: 'https://ror.org/04hm3y828', country: 'MX' },
+      { name: 'Pontificia Universidad Católica Madre y Maestra', role: null, start: 2015, end: 2017, current: false, source: 'openalex', ror: 'https://ror.org/02m457w49', country: 'DO' },
+    ];
+
+    expect(addRor(fromOrcid, fromOpenAlex).map((a) => a.ror ?? null)).toEqual([
+      'https://ror.org/047st1n79', 'https://ror.org/008syg534', 'https://ror.org/02m457w49', null,
+    ]);
+  });
+
+  it('should read the ORCID disambiguated organization (Ringgold or ROR) and country', () => {
+    const body = { 'affiliation-group': [{ summaries: [{ 'employment-summary': {
+      organization: { name: 'INTEC', address: { country: 'DO' }, 'disambiguated-organization': { 'disambiguation-source': 'RINGGOLD', 'disambiguated-organization-identifier': '37543' } },
+      'start-date': { year: { value: '2020' } }, 'end-date': null,
+    } }] }, { summaries: [{ 'employment-summary': {
+      organization: { name: 'Other', 'disambiguated-organization': { 'disambiguation-source': 'ROR', 'disambiguated-organization-identifier': 'https://ror.org/abc123' } },
+      'start-date': { year: { value: '2010' } }, 'end-date': { year: { value: '2012' } },
+    } }] }] };
+
+    const [intec, other] = parseOrcidEmployments(body);
+    expect(intec).toEqual(jasmine.objectContaining({ ringgold: '37543', ror: null, country: 'DO' }));
+    expect(other).toEqual(jasmine.objectContaining({ ror: 'https://ror.org/abc123', ringgold: null }));
   });
 
   it('should put current affiliations first, then the most recent', () => {
@@ -107,13 +141,20 @@ describe('OscrisAffiliationsService', () => {
     fetchSpy = jasmine.createSpy('fetch').and.callFake((url: string) => response(url.includes('orcid') ? orcidBody : openalexBody));
   });
 
-  it('should prefer ORCID and not ask OpenAlex when ORCID has employments', fakeAsync(() => {
+  it('should prefer ORCID and use OpenAlex only to complete the ROR', fakeAsync(() => {
     const result = run(createService(), '0000-0002-3778-9039', 'A1');
 
     expect(result.map((a) => a.source)).toEqual(['orcid', 'orcid', 'orcid']);
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
     expect(fetchSpy.calls.first().args[0]).toBe('https://pub.orcid.org/v3.0/0000-0002-3778-9039/employments');
     expect(fetchSpy.calls.first().args[1]).toEqual({ credentials: 'omit', headers: { Accept: 'application/json' } });
+  }));
+
+  it('should keep the ORCID career when OpenAlex fails', fakeAsync(() => {
+    fetchSpy.and.callFake((url: string) => url.includes('orcid') ? response(orcidBody) : response({}, false));
+    const result = run(createService(), '0000-0002-3778-9039', 'A1');
+
+    expect(result.length).toBe(3);
   }));
 
   it('should fall back to OpenAlex when ORCID has no employments or fails', fakeAsync(() => {

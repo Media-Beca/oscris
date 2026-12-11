@@ -9,6 +9,10 @@ import {
 import { Router } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import {
+  NgbDropdown,
+  NgbDropdownItem,
+  NgbDropdownMenu,
+  NgbDropdownToggle,
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
@@ -25,12 +29,14 @@ import {
   isInstitutionalEmail,
 } from './free-email-domains';
 import {
+  CvFormat,
   CvPersonInput,
   OscrisResearcherCvService,
 } from './researcher-cv.service';
 
 /**
- * Botón "Descargar CV" de la ficha de investigador. Solo descarga para usuarios con sesión iniciada cuya cuenta tenga
+ * Botón "Descargar CV" (OSCRIS OCV) de la ficha de investigador, con dos formatos: PDF y OCV en JSON-LD.
+ * Solo descarga para usuarios con sesión iniciada cuya cuenta tenga
  * correo institucional (cualquier dominio que no sea de un proveedor gratuito o desechable). Las cuentas de DSpace
  * se crean confirmando el correo con un enlace, así que el correo de la sesión ya está verificado.
  * Sin sesión, ofrece iniciarla o registrarse y vuelve a esta ficha; con correo gratuito, explica el motivo.
@@ -42,6 +48,10 @@ import {
   templateUrl: './cv-download-button.component.html',
   styleUrls: ['./cv-download-button.component.scss'],
   imports: [
+    NgbDropdown,
+    NgbDropdownItem,
+    NgbDropdownMenu,
+    NgbDropdownToggle,
     TranslateModule,
   ],
 })
@@ -63,7 +73,7 @@ export class OscrisCvDownloadButtonComponent {
   private readonly institutionalTemplate = viewChild.required<TemplateRef<unknown>>('institutionalRequired');
   private openModal: NgbModalRef | null = null;
 
-  async onClick(): Promise<void> {
+  async onClick(format: CvFormat = 'pdf'): Promise<void> {
     if (this.busy()) {
       return;
     }
@@ -81,7 +91,7 @@ export class OscrisCvDownloadButtonComponent {
     }
     this.busy.set(true);
     try {
-      await this.cv.download(this.person());
+      await this.cv.download(this.person(), format);
     } catch {
       this.failed.set(true);
     } finally {

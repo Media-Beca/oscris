@@ -22,10 +22,14 @@ describe('OscrisCvDownloadButtonComponent', () => {
   let email: string | null;
 
   const person: any = { name: 'Ana', item: { uuid: 'p1' } };
-  const dialog = () => document.querySelector('ngb-modal-window') as HTMLElement | null;
+  /** La última ventana abierta (las de pruebas anteriores pueden seguir cerrándose) */
+  const dialog = () => Array.from(document.querySelectorAll('ngb-modal-window')).pop() as HTMLElement | undefined;
 
-  const click = () => {
-    (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
+  /** Abre el menú del botón y elige un formato (0 = PDF, 1 = OCV) */
+  const click = (option = 0) => {
+    (fixture.nativeElement.querySelector('.oscris-cv-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelectorAll('.oscris-cv-option')[option] as HTMLButtonElement).click();
     flush();
     fixture.detectChanges();
     flush();
@@ -54,7 +58,7 @@ describe('OscrisCvDownloadButtonComponent', () => {
   });
 
   afterEach(() => {
-    (dialog()?.querySelector('.btn-close') as HTMLElement)?.click();
+    TestBed.inject(NgbModal).dismissAll();
   });
 
   it('should ask anonymous visitors to log in or register, and come back to the profile', fakeAsync(() => {
@@ -92,8 +96,23 @@ describe('OscrisCvDownloadButtonComponent', () => {
     const open = spyOn(TestBed.inject(NgbModal), 'open').and.callThrough();
     click();
 
-    expect(cv.download).toHaveBeenCalledWith(person);
+    expect(cv.download).toHaveBeenCalledWith(person, 'pdf');
     expect(open).not.toHaveBeenCalled();
+  }));
+
+  it('should download the OCV (JSON-LD) version too', fakeAsync(() => {
+    authenticated = true;
+    email = 'ana@intec.edu.do';
+    click(1);
+
+    expect(cv.download).toHaveBeenCalledWith(person, 'ocv');
+  }));
+
+  it('should apply the same rules to the OCV version', fakeAsync(() => {
+    click(1);
+
+    expect(cv.download).not.toHaveBeenCalled();
+    expect(dialog().textContent).toContain('oscris.cv.login.title');
   }));
 
   it('should show an error when the CV cannot be generated', fakeAsync(() => {

@@ -1,5 +1,10 @@
 import type { jsPDF } from 'jspdf';
 
+import {
+  OCV_SPEC_URL,
+  OCV_VERSION,
+} from './ocv';
+
 /** Una publicación del CV */
 export interface CvPublication {
   title: string;
@@ -7,6 +12,12 @@ export interface CvPublication {
   authors: string[];
   source: string | null;
   doi: string | null;
+  /** dc.identifier.openalex de la obra ("W123"), si consta */
+  openalexId?: string | null;
+  /** true acceso abierto, false por suscripción, null o ausente si no se sabe */
+  openAccess?: boolean | null;
+  /** Ficha del documento en OSCRIS */
+  url?: string | null;
 }
 
 /** Una etapa de la trayectoria institucional, con el periodo ya formateado ("2020 – actualidad") o vacío */
@@ -36,6 +47,12 @@ export interface CvLabels {
   outputSource: string;
   /** Nota de la fuente de las fechas de la trayectoria ("Fuente: ORCID"), vacía si no hay fechas */
   affiliationsSource: string;
+  /** Lema de OCV en el idioma de la interfaz */
+  motto: string;
+  /** Etiqueta que se añade a las publicaciones de acceso abierto ("Acceso abierto") */
+  openAccessTag: string;
+  /** Nota final sobre el estándar OCV y su versión legible por máquinas */
+  ocvNote: string;
 }
 
 export interface CvData {
@@ -75,7 +92,7 @@ export function pdfSafe(text: string | null | undefined): string {
     .replace(/[“”„″]/g, '"')
     .replace(/[–—−]/g, '-')
     .replace(/…/g, '...')
-    .replace(/[•·]/g, '-')
+    .replace(/•/g, '-')
     .replace(/[\s  -​ ]+/g, ' ')
     .normalize('NFC')
     .replace(/[^ -ÿ]/g, (char) => char.normalize('NFKD').replace(/[^ -ÿ]/g, ''))
@@ -83,8 +100,8 @@ export function pdfSafe(text: string | null | undefined): string {
     .trim();
 }
 
-/** Referencia de una publicación: Autores (Año). Título. Fuente. DOI */
-export function formatPublication(pub: CvPublication, noDate: string): string {
+/** Referencia de una publicación: Autores (Año). Título. Fuente. DOI [Acceso abierto] */
+export function formatPublication(pub: CvPublication, noDate: string, openAccessTag = ''): string {
   const authors = pub.authors.length > 6 ? `${pub.authors.slice(0, 6).join('; ')}; et al.` : pub.authors.join('; ');
   const parts = [
     authors ? `${authors} (${pub.year ?? noDate}).` : `(${pub.year ?? noDate}).`,
@@ -95,6 +112,9 @@ export function formatPublication(pub: CvPublication, noDate: string): string {
   }
   if (pub.doi) {
     parts.push(`https://doi.org/${pub.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '')}`);
+  }
+  if (pub.openAccess && openAccessTag) {
+    parts.push(`[${openAccessTag}]`);
   }
   return parts.join(' ');
 }
@@ -138,10 +158,18 @@ export function renderCvPdf(JsPdf: typeof jsPDF, data: CvData): jsPDF {
     y += 3;
   };
 
-  // Cabecera
+  // Cabecera: franja con la marca OCV
   doc.setFillColor(...TEAL);
-  doc.rect(0, 0, PAGE.width, 4, 'F');
-  y += 2;
+  doc.rect(0, 0, PAGE.width, 11, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(255, 255, 255);
+  doc.text('OSCRIS OCV', PAGE.margin, 7);
+  doc.setFont('helvetica', 'normal');
+  doc.text(' ·  Open Curriculum Vitae', PAGE.margin + doc.getTextWidth('OSCRIS OCV'), 7);
+  doc.setFontSize(8);
+  doc.text(`v${OCV_VERSION}`, PAGE.width - PAGE.margin, 7, { align: 'right' });
+  y += 8;
   write(data.name, { size: 20, bold: true, gap: 1 });
   const subtitle = [data.jobTitle, data.affiliations[0]?.name].filter(Boolean).join(', ');
   if (subtitle) {
@@ -209,8 +237,25 @@ export function renderCvPdf(JsPdf: typeof jsPDF, data: CvData): jsPDF {
       ensure(5);
       doc.setTextColor(...TEAL);
       doc.text(number, PAGE.margin, y + 3.5);
-      write(formatPublication(pub, labels.noDate), { size: 9.5, indent: 8, gap: 1.8 });
+      write(formatPublication(pub, labels.noDate, labels.openAccessTag), { size: 9.5, indent: 8, gap: 1.8 });
     });
+  }
+
+  // Nota sobre el estándar, con enlace a la especificación
+  if (labels.ocvNote) {
+    ensure(16);
+    y += 4;
+    doc.setDrawColor(226, 232, 240);
+    doc.setLineWidth(0.3);
+    doc.line(PAGE.margin, y, PAGE.margin + width, y);
+    y += 3;
+    write(labels.ocvNote, { size: 8, color: MUTED, gap: 0.5 });
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...TEAL);
+    ensure(4);
+    doc.textWithLink(OCV_SPEC_URL, PAGE.margin, y + 2.8, { url: OCV_SPEC_URL });
+    y += 5;
   }
 
   // Pie en todas las páginas
@@ -225,6 +270,11 @@ export function renderCvPdf(JsPdf: typeof jsPDF, data: CvData): jsPDF {
     doc.setTextColor(...MUTED);
     doc.text(pdfSafe(labels.footer), PAGE.margin, PAGE.height - PAGE.margin + 6);
     doc.text(pdfSafe(`${labels.page} ${page}/${pages}`), PAGE.width - PAGE.margin, PAGE.height - PAGE.margin + 6, { align: 'right' });
+    if (labels.motto) {
+      doc.setFont('helvetica', 'italic');
+      doc.setTextColor(...TEAL);
+      doc.text(pdfSafe(`OCV · ${labels.motto}`), PAGE.margin, PAGE.height - PAGE.margin + 10);
+    }
   }
   return doc;
 }

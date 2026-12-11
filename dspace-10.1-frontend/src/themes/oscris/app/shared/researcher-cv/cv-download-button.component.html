@@ -1,8 +1,28 @@
-<button type="button" class="oscris-link-chip oscris-cv-button" (click)="onClick()" [disabled]="busy()"
-        [attr.aria-busy]="busy()">
-  <span class="fas" [class.fa-file-arrow-down]="!busy()" [class.fa-spinner]="busy()" [class.fa-spin]="busy()" aria-hidden="true"></span>
-  {{ (busy() ? 'oscris.cv.generating' : 'oscris.cv.download') | translate }}
-</button>
+<div ngbDropdown class="d-inline-block" placement="bottom-start bottom-end">
+  <button type="button" ngbDropdownToggle class="oscris-link-chip oscris-cv-button" [disabled]="busy()"
+          [attr.aria-busy]="busy()">
+    <span class="fas" [class.fa-file-arrow-down]="!busy()" [class.fa-spinner]="busy()" [class.fa-spin]="busy()" aria-hidden="true"></span>
+    {{ (busy() ? 'oscris.cv.generating' : 'oscris.cv.download') | translate }}
+  </button>
+  <div ngbDropdownMenu class="oscris-cv-menu">
+    <span class="oscris-cv-menu-brand" aria-hidden="true">OSCRIS OCV · Open Curriculum Vitae</span>
+    <button type="button" ngbDropdownItem class="oscris-cv-option" (click)="onClick('pdf')">
+      <span class="fas fa-file-pdf" aria-hidden="true"></span>
+      <span>
+        <strong>{{ 'oscris.cv.format.pdf' | translate }}</strong>
+        <small>{{ 'oscris.cv.format.pdf-hint' | translate }}</small>
+      </span>
+    </button>
+    <button type="button" ngbDropdownItem class="oscris-cv-option" (click)="onClick('ocv')">
+      <span class="fas fa-code" aria-hidden="true"></span>
+      <span>
+        <strong>{{ 'oscris.cv.format.ocv' | translate }}</strong>
+        <small>{{ 'oscris.cv.format.ocv-hint' | translate }}</small>
+      </span>
+    </button>
+    <span class="oscris-cv-menu-motto">{{ 'oscris.ocv.motto' | translate }}</span>
+  </div>
+</div>
 @if (failed()) {
   <span class="oscris-cv-error" role="alert">{{ 'oscris.cv.error' | translate }}</span>
 }
