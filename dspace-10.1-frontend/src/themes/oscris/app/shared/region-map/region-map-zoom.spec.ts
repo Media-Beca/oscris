@@ -1,5 +1,6 @@
 import {
   clampZoom,
+  fitZoom,
   MAX_ZOOM,
   NO_ZOOM,
   panBy,
@@ -27,9 +28,32 @@ describe('region map zoom', () => {
     expect(zoomed.y + zoomed.k * 200).toBeCloseTo(200);
   });
 
-  it('does not zoom out beyond the whole map nor in beyond the maximum', () => {
-    expect(zoomAt(NO_ZOOM, 0.5, 800, 200, area, 1600, 400)).toEqual(NO_ZOOM);
+  it('zooms out until the whole map fits, and not beyond, nor in beyond the maximum', () => {
+    // 1440 / 1600 = 0.9: con ese zoom cabe todo el ancho del lienzo
+    expect(fitZoom(area, 1600, 400)).toBeCloseTo(0.9);
+    const out = zoomAt(NO_ZOOM, 0.5, 800, 200, area, 1600, 400);
+    expect(out.k).toBeCloseTo(0.9);
+    // Todo el mapa dentro de la zona visible, centrado en el eje que sobra
+    expect(out.x).toBeCloseTo(area.left);
+    expect(out.x + 1600 * out.k).toBeCloseTo(area.right);
+    expect(out.y + (400 * out.k) / 2).toBeCloseTo((area.top + area.bottom) / 2);
+    expect(zoomAt(out, 0.5, 800, 200, area, 1600, 400).k).toBeCloseTo(0.9);
     expect(zoomAt({ k: MAX_ZOOM, x: -2000, y: -500 }, 3, 800, 200, area, 1600, 400).k).toBe(MAX_ZOOM);
+  });
+
+  it('shows the south on wide screens: a short box can zoom out to see the whole height', () => {
+    // Recuadro muy ancho y bajo: en la vista inicial se recorta el alto
+    const wide = visibleArea(1920, 300, 1600, 400);
+    expect(wide.bottom - wide.top).toBeLessThan(400);
+    const fit = zoomAt(NO_ZOOM, 0.1, 800, 200, wide, 1600, 400);
+    expect(fit.y).toBeGreaterThanOrEqual(wide.top - 1e-6);
+    expect(fit.y + 400 * fit.k).toBeLessThanOrEqual(wide.bottom + 1e-6);
+  });
+
+  it('stops at the initial view when crossing it in either direction', () => {
+    const out = zoomAt(NO_ZOOM, 0.5, 800, 200, area, 1600, 400);
+    expect(zoomAt(out, 1.6, 800, 200, area, 1600, 400)).toEqual(NO_ZOOM);
+    expect(zoomAt({ k: 1.2, x: -100, y: -40 }, 0.5, 800, 200, area, 1600, 400)).toEqual(NO_ZOOM);
   });
 
   it('never shows anything outside the map', () => {

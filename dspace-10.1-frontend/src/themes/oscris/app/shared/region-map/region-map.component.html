@@ -3,7 +3,7 @@
   <h2 id="oscris-map-title" class="visually-hidden">{{ 'oscris.map.title' | translate }}</h2>
 
   @let model = model$ | async;
-  <div #canvas class="oscris-map-canvas" [class.zoomed]="zoom().k > 1" [style.--oscris-map-scale]="scale"
+  <div #canvas class="oscris-map-canvas" [class.zoomed]="zoom().k !== 1" [class.expanded]="expanded()" [style.--oscris-map-scale]="scale"
          (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
          (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)" (mouseleave)="hovered.set(null)">
     <!-- Zoom: solo con los botones (o el pellizco en pantallas táctiles); la rueda del ratón desplaza la página -->
@@ -17,10 +17,16 @@
                 [attr.aria-label]="'oscris.map.zoom-out' | translate" [title]="'oscris.map.zoom-out' | translate">
           <span class="fas fa-minus" aria-hidden="true"></span>
         </button>
-        @if (zoom().k > 1) {
+        @if (zoom().k !== 1) {
           <button type="button" class="oscris-map-zoom-button" (click)="resetZoom()"
                   [attr.aria-label]="'oscris.map.zoom-reset' | translate" [title]="'oscris.map.zoom-reset' | translate">
             <span class="fas fa-rotate-left" aria-hidden="true"></span>
+          </button>
+        }
+        @if (!expanded()) {
+          <button type="button" class="oscris-map-zoom-button oscris-map-expand" (click)="expand.emit()"
+                  [attr.aria-label]="'oscris.map.expand' | translate" [title]="'oscris.map.expand' | translate">
+            <span class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></span>
           </button>
         }
       </div>

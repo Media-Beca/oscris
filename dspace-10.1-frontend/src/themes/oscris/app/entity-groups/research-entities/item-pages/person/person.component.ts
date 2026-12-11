@@ -74,6 +74,11 @@ export class PersonComponent extends BaseComponent implements OnInit {
   /** Nombres de las instituciones del perfil en OSCRIS (sin fechas) */
   affiliationNames: string[];
 
+  /** Búsquedas con la lista completa de cada indicador (las abren las tarjetas) */
+  documentsParams: Record<string, string>;
+  projectsParams: Record<string, string>;
+  institutionsParams: Record<string, string>;
+
   /** Datos de la ficha para el CV en PDF */
   cvPerson: CvPersonInput;
 
@@ -99,6 +104,12 @@ export class PersonComponent extends BaseComponent implements OnInit {
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfAuthor').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfPerson').length;
     this.institutionsCount = this.object.allMetadataValues('relation.isOrgUnitOfPerson').length;
+    // El título de la búsqueda es el nombre del investigador (entityTitle, como en "Ver todos" de los documentos)
+    const uuid = this.object.uuid;
+    this.documentsParams = { 'configuration': 'default-relationships', 'f.isAuthorOfPublication': `${uuid},equals`, 'entityTitle': this.name };
+    this.projectsParams = { 'configuration': 'project-relationships', 'f.isPersonOfProject': `${uuid},equals`, 'entityTitle': this.name };
+    this.institutionsParams = { 'configuration': 'orgunit', 'f.isPersonOfOrgUnit': `${uuid},equals`, 'entityTitle': this.name };
+
     this.affiliationNames = Array.from(new Set([
       this.affiliation,
       ...this.object.allMetadataValues('person.contributor.other'),

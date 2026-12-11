@@ -1,5 +1,10 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject,
+  TemplateRef,
+} from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown-viewer.component';
 
@@ -37,4 +42,11 @@ import { OscrisTopInstitutionsComponent } from '../shared/top-institutions/top-i
   ],
 })
 export class HomePageComponent extends BaseComponent {
+
+  private readonly modal = inject(NgbModal);
+
+  /** Abre el mapa de la red regional en una ventana flotante grande */
+  openMap(template: TemplateRef<unknown>): void {
+    this.modal.open(template, { size: 'xl', centered: true, scrollable: false, ariaLabelledBy: 'oscris-map-modal-title' });
+  }
 }

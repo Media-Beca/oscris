@@ -8092,6 +8092,48 @@
 
   "oscris.ocv.motto": "Un currículum. Estándares abiertos. Infinitas posibilidades.",
 
+  "oscris.map.expand": "Ver mapa ampliado",
+
+  "oscris.person.affiliations.view-all": "Ver todas las instituciones del perfil",
+
+  "oscris.person.affiliations.not-in-oscris": "Esta institución aún no está en OSCRIS",
+
+  "oscris.register.step": "Paso {{current}} de {{total}}",
+
+  "oscris.register.title": "Crea tu cuenta",
+
+  "oscris.register.lead": "Escribe tu correo y te enviaremos un enlace para verificarlo y completar tu registro.",
+
+  "oscris.register.email.placeholder": "nombre@institucion.edu",
+
+  "oscris.register.institutional": "Usa tu correo institucional (universidad, centro de investigación u organismo): es necesario para descargar CV de los investigadores.",
+
+  "oscris.register.submit": "Continuar",
+
+  "oscris.register.have-account": "¿Ya tienes una cuenta?",
+
+  "oscris.register.login": "Inicia sesión",
+
+  "oscris.register.aside.title": "Únete a la red de ciencia abierta del Caribe",
+
+  "oscris.register.aside.cv": "Descarga CV de investigadores en PDF y en formato OCV",
+
+  "oscris.register.aside.alerts": "Suscríbete a colecciones y recibe las novedades por correo",
+
+  "oscris.register.aside.submit": "Envía y gestiona tus documentos en el repositorio",
+
+  "oscris.register.aside.verified": "Cuentas con correo verificado, sin bots",
+
+  "oscris.register.profile.aside.title": "Ya casi está",
+
+  "oscris.register.profile.aside.text": "Tu correo está verificado. Completa tus datos y crea tu contraseña para activar la cuenta.",
+
+  "oscris.forgot.aside.title": "Recupera el acceso",
+
+  "oscris.forgot.aside.text": "Te enviaremos un enlace a tu correo para que crees una contraseña nueva.",
+
+  "oscris.forgot.back": "Volver a iniciar sesión",
+
   "oscris.cv.format.pdf": "PDF",
 
   "oscris.cv.format.pdf-hint": "Para leer, imprimir y adjuntar",

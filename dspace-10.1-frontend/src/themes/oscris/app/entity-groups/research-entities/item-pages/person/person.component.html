@@ -72,11 +72,16 @@
           <span class="fas fa-chart-line" aria-hidden="true"></span> {{ 'oscris.person.metrics' | translate }}
         </h2>
         <div class="oscris-stats-grid">
-          <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
-          <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
+          <!-- Cada indicador abre la lista completa de sus elementos -->
+          <a class="oscris-stat-link" routerLink="/search" [queryParams]="documentsParams">
+            <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
+          </a>
+          <a class="oscris-stat-link" routerLink="/search" [queryParams]="projectsParams">
+            <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
+          </a>
           <div class="oscris-stats-wide">
             <!-- Instituciones con su trayectoria desde-hasta (ORCID u OpenAlex) -->
-            <ds-oscris-affiliations-card [orcid]="orcid" [openalexId]="openalexId"
+            <ds-oscris-affiliations-card [orcid]="orcid" [openalexId]="openalexId" [listParams]="institutionsParams"
                                          [fallbackNames]="affiliationNames" [fallbackCount]="institutionsCount"></ds-oscris-affiliations-card>
           </div>
         </div>

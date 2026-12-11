@@ -1,0 +1,113 @@
+@let isRegister = typeRequest === TYPE_REQUEST_REGISTER;
+<!-- Registro y "¿Olvidaste tu contraseña?" de OSCRIS: tarjeta en dos paneles sobre fondo punteado (como el inicio de
+     sesión). La lógica (validación, dominios permitidos, reCAPTCHA y cookies) es la del formulario de DSpace. -->
+<div class="oscris-auth">
+  <div class="oscris-auth-card">
+    <aside class="oscris-auth-aside">
+      <a class="oscris-auth-brand" routerLink="/">OSCRIS</a>
+      @if (isRegister) {
+        <h2 class="oscris-auth-aside-title">{{ 'oscris.register.aside.title' | translate }}</h2>
+        <ul class="oscris-auth-benefits">
+          <li><span class="fas fa-file-arrow-down" aria-hidden="true"></span>{{ 'oscris.register.aside.cv' | translate }}</li>
+          <li><span class="fas fa-bell" aria-hidden="true"></span>{{ 'oscris.register.aside.alerts' | translate }}</li>
+          <li><span class="fas fa-cloud-arrow-up" aria-hidden="true"></span>{{ 'oscris.register.aside.submit' | translate }}</li>
+          <li><span class="fas fa-shield-halved" aria-hidden="true"></span>{{ 'oscris.register.aside.verified' | translate }}</li>
+        </ul>
+      } @else {
+        <h2 class="oscris-auth-aside-title">{{ 'oscris.forgot.aside.title' | translate }}</h2>
+        <p class="oscris-auth-aside-text">{{ 'oscris.forgot.aside.text' | translate }}</p>
+      }
+      <p class="oscris-auth-motto">{{ 'oscris.ocv.motto' | translate }}</p>
+    </aside>
+
+    <div class="oscris-auth-main">
+      @if (isRegister) {
+        <span class="oscris-auth-step">{{ 'oscris.register.step' | translate: { current: 1, total: 2 } }}</span>
+        <h1 class="oscris-auth-title">{{ 'oscris.register.title' | translate }}</h1>
+        <p class="oscris-auth-lead">{{ 'oscris.register.lead' | translate }}</p>
+      } @else {
+        <h1 class="oscris-auth-title">{{ MESSAGE_PREFIX + '.header' | translate }}</h1>
+        <p class="oscris-auth-lead">{{ MESSAGE_PREFIX + '.info' | translate }}</p>
+      }
+
+      @if (validMailDomains.length !== 0 && isRegister) {
+        <p class="oscris-auth-note">
+          <span class="fas fa-circle-info" aria-hidden="true"></span>
+          {{ MESSAGE_PREFIX + '.info.maildomain' | translate }} {{ validMailDomains.join(', ') }}
+        </p>
+      }
+
+      <!-- Como en DSpace, los botones son de envío: Enter en el campo de correo pulsa el primero -->
+      <form [class]="'ng-invalid'" [formGroup]="form">
+        <label class="form-label oscris-auth-label" for="email">{{ MESSAGE_PREFIX + '.email' | translate }}</label>
+        <div class="oscris-auth-field">
+          <span class="fas fa-envelope oscris-auth-field-icon" aria-hidden="true"></span>
+          <input [className]="(email.invalid) && (email.dirty || email.touched) ? 'form-control is-invalid' :'form-control'"
+                 type="email" id="email" formControlName="email" autocomplete="email"
+                 [placeholder]="'oscris.register.email.placeholder' | translate"
+                 [attr.aria-label]="MESSAGE_PREFIX + '.aria.label' | translate"
+                 [attr.aria-describedby]="(!email.errors) ? 'email-hint' : (email.errors.required ? 'email-errors-required' : 'email-error-not-valid')"
+                 [attr.aria-invalid]="email.invalid"/>
+        </div>
+        @if (email.invalid && (email.dirty || email.touched)) {
+          <div class="invalid-feedback show-feedback">
+            @if (email.errors && email.errors.required) {
+              <span id="email-errors-required">{{ MESSAGE_PREFIX + '.email.error.required' | translate }}</span>
+            }
+            @if (email.errors && ((email.errors.pattern && isRegister) || email.errors.email)) {
+              <span id="email-error-not-valid">
+                {{ MESSAGE_PREFIX + '.email.error.not-email-form' | translate }}
+                @if (validMailDomains.length > 0) {
+                  {{ MESSAGE_PREFIX + '.email.error.not-valid-domain' | translate: { domains: validMailDomains.join(', ') } }}
+                }
+              </span>
+            }
+          </div>
+        }
+        <p class="oscris-auth-hint" id="email-hint">{{ MESSAGE_PREFIX + '.email.hint' | translate }}</p>
+
+        @if (isRegister) {
+          <p class="oscris-auth-note">
+            <span class="fas fa-building-columns" aria-hidden="true"></span>
+            {{ 'oscris.register.institutional' | translate }}
+          </p>
+        }
+
+        @if (registrationVerification && !isRecaptchaCookieAccepted()) {
+          <ds-alert [type]="AlertTypeEnum.Warning">
+            <p class="m-0" [innerHTML]="MESSAGE_PREFIX + '.google-recaptcha.must-accept-cookies' | translate"></p>
+            <p class="m-0"><a href="javascript:void(0);" (click)="this.orejimeService.showSettings()">{{ MESSAGE_PREFIX + '.google-recaptcha.open-cookie-settings' | translate }}</a></p>
+          </ds-alert>
+        }
+
+        @if (isRecaptchaCookieAccepted() && (captchaVersion$ | async) === 'v2') {
+          <div class="my-3">
+            <ds-google-recaptcha [captchaMode]="(captchaMode$ | async)"
+              (executeRecaptcha)="register($event)" (checkboxChecked)="onCheckboxChecked($event)"
+              (showNotification)="showNotification($event)"></ds-google-recaptcha>
+          </div>
+        }
+
+        @if ((!registrationVerification || ((captchaVersion$ | async) !== 'v2' && (captchaMode$ | async) === 'invisible'))) {
+          <button type="submit" class="btn btn-primary oscris-auth-submit"
+                  [dsBtnDisabled]="form.invalid || registrationVerification && !isRecaptchaCookieAccepted() || disableUntilChecked" (click)="register()">
+            {{ (isRegister ? 'oscris.register.submit' : MESSAGE_PREFIX + '.submit') | translate }}
+            <span class="fas fa-arrow-right" aria-hidden="true"></span>
+          </button>
+        } @else {
+          <button type="submit" class="btn btn-primary oscris-auth-submit" [dsBtnDisabled]="form.invalid" (click)="executeRecaptcha()">
+            {{ (isRegister ? 'oscris.register.submit' : MESSAGE_PREFIX + '.submit') | translate }}
+            <span class="fas fa-arrow-right" aria-hidden="true"></span>
+          </button>
+        }
+      </form>
+
+      <p class="oscris-auth-switch">
+        @if (isRegister) {
+          {{ 'oscris.register.have-account' | translate }}
+        }
+        <a routerLink="/login">{{ (isRegister ? 'oscris.register.login' : 'oscris.forgot.back') | translate }}</a>
+      </p>
+    </div>
+  </div>
+</div>

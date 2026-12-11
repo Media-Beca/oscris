@@ -1,0 +1,86 @@
+@if ((registration$ | async); as registration) {
+  <!-- Paso 2 del registro de OSCRIS (después de verificar el correo): datos y contraseña, con el mismo diseño que el
+       paso 1. La lógica y las validaciones son las del formulario de DSpace. -->
+  <div class="oscris-auth">
+    <div class="oscris-auth-card">
+      <aside class="oscris-auth-aside">
+        <a class="oscris-auth-brand" routerLink="/">OSCRIS</a>
+        <h2 class="oscris-auth-aside-title">{{ 'oscris.register.profile.aside.title' | translate }}</h2>
+        <p class="oscris-auth-aside-text">{{ 'oscris.register.profile.aside.text' | translate }}</p>
+        <div class="oscris-auth-verified">
+          <span class="fas fa-circle-check" aria-hidden="true"></span>
+          <span>
+            <small>{{ 'register-page.create-profile.identification.email' | translate }}</small>
+            <strong id="email">{{ registration.email }}</strong>
+          </span>
+        </div>
+        <p class="oscris-auth-motto">{{ 'oscris.ocv.motto' | translate }}</p>
+      </aside>
+
+      <div class="oscris-auth-main">
+        <span class="oscris-auth-step">{{ 'oscris.register.step' | translate: { current: 2, total: 2 } }}</span>
+        <h1 class="oscris-auth-title">{{ 'register-page.create-profile.header' | translate }}</h1>
+
+        <h2 class="oscris-auth-section">{{ 'register-page.create-profile.identification.header' | translate }}</h2>
+        <form [class]="'ng-invalid'" [formGroup]="userInfoForm" (ngSubmit)="submitEperson()">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="firstName" class="form-label oscris-auth-label">{{ 'register-page.create-profile.identification.first-name' | translate }}</label>
+              <input [className]="(firstName.invalid) && (firstName.dirty || firstName.touched) ? 'form-control is-invalid' :'form-control'"
+                     type="text" id="firstName" formControlName="firstName" autocomplete="given-name"/>
+              @if (firstName.invalid && (firstName.dirty || firstName.touched)) {
+                <div class="invalid-feedback show-feedback">
+                  @if (firstName.errors && firstName.errors.required) {
+                    <span>{{ 'register-page.create-profile.identification.first-name.error' | translate }}</span>
+                  }
+                </div>
+              }
+            </div>
+            <div class="col-sm-6">
+              <label for="lastName" class="form-label oscris-auth-label">{{ 'register-page.create-profile.identification.last-name' | translate }}</label>
+              <input [className]="(lastName.invalid) && (lastName.dirty || lastName.touched) ? 'form-control is-invalid' :'form-control'"
+                     id="lastName" formControlName="lastName" autocomplete="family-name">
+              @if (lastName.invalid && (lastName.dirty || lastName.touched)) {
+                <div class="invalid-feedback show-feedback">
+                  @if (lastName.errors && lastName.errors.required) {
+                    <span>{{ 'register-page.create-profile.identification.last-name.error' | translate }}</span>
+                  }
+                </div>
+              }
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label oscris-auth-label" for="contactPhone">{{ 'register-page.create-profile.identification.contact' | translate }}</label>
+              <input class="form-control" id="contactPhone" formControlName="contactPhone" autocomplete="tel">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label oscris-auth-label" for="language">{{ 'register-page.create-profile.identification.language' | translate }}</label>
+              <select id="language" formControlName="language" class="form-select">
+                <option [value]="''"></option>
+                @for (lang of activeLangs; track lang) {
+                  <option [value]="lang.code">{{ lang.label }}</option>
+                }
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <h2 class="oscris-auth-section">{{ 'register-page.create-profile.security.header' | translate }}</h2>
+        <div class="oscris-auth-security">
+          <ds-profile-page-security-form
+            [passwordCanBeEmpty]="false"
+            [FORM_PREFIX]="'register-page.create-profile.security.'"
+            (isInvalid)="setInValid($event)"
+            (passwordValue)="setPasswordValue($event)"
+          ></ds-profile-page-security-form>
+        </div>
+
+        <button type="button" class="btn btn-primary oscris-auth-submit"
+                [dsBtnDisabled]="isInValidPassword || userInfoForm.invalid"
+                (click)="submitEperson()">
+          {{ 'register-page.create-profile.submit' | translate }}
+          <span class="fas fa-arrow-right" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

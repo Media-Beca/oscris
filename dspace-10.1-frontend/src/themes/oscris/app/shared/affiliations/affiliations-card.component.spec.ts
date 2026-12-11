@@ -2,6 +2,7 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import {
   Observable,
@@ -13,6 +14,7 @@ import {
   Affiliation,
   OscrisAffiliationsService,
 } from './affiliations.service';
+import { OscrisOrgUnitLookupService } from './orgunit-lookup.service';
 
 describe('OscrisAffiliationsCardComponent', () => {
   let fixture: ComponentFixture<OscrisAffiliationsCardComponent>;
@@ -40,8 +42,32 @@ describe('OscrisAffiliationsCardComponent', () => {
     ]);
     await TestBed.configureTestingModule({
       imports: [OscrisAffiliationsCardComponent, TranslateModule.forRoot()],
-      providers: [{ provide: OscrisAffiliationsService, useValue: { byPerson$: () => data$ } }],
+      providers: [
+        provideRouter([]),
+        { provide: OscrisAffiliationsService, useValue: { byPerson$: () => data$ } },
+        // Solo INTEC y PUCMM están en OSCRIS
+        { provide: OscrisOrgUnitLookupService, useValue: { route$: (org: { name: string }) =>
+          of(({ INTEC: '/entities/orgunit/intec', PUCMM: '/entities/orgunit/pucmm' } as Record<string, string>)[org.name] ?? null) } },
+      ],
     }).compileComponents();
+  });
+
+  it('should link the institutions that are in OSCRIS and leave the others unlinked', () => {
+    render();
+
+    const links = Array.from(fixture.nativeElement.querySelectorAll('a.oscris-affiliation-name')) as HTMLAnchorElement[];
+    expect(links.map((a) => a.textContent.trim())).toEqual(['INTEC', 'PUCMM']);
+    expect(links[0].getAttribute('href')).toBe('/entities/orgunit/intec');
+    expect(text('.oscris-affiliation.unlinked .oscris-affiliation-name')).toEqual(['UNICARIBE', 'UNIBE']);
+  });
+
+  it('should link the count to the list of institutions of the profile', () => {
+    fixture = TestBed.createComponent(OscrisAffiliationsCardComponent);
+    fixture.componentRef.setInput('listParams', { 'configuration': 'orgunit', 'f.isPersonOfOrgUnit': 'p1,equals' });
+    fixture.detectChanges();
+
+    const head = fixture.nativeElement.querySelector('a.oscris-affiliations-head') as HTMLAnchorElement;
+    expect(head.getAttribute('href')).toBe('/search?configuration=orgunit&f.isPersonOfOrgUnit=p1,equals');
   });
 
   it('should list institutions with their periods, the current one marked', () => {

@@ -17,7 +17,18 @@
   <ds-oscris-kpi-cards></ds-oscris-kpi-cards>
 
   <!-- El mapa de la red regional ocupa todo el ancho, bajo las tarjetas de estadísticas -->
-  <ds-oscris-region-map></ds-oscris-region-map>
+  <ds-oscris-region-map (expand)="openMap(mapModal)"></ds-oscris-region-map>
+
+  <!-- Mapa ampliado en ventana flotante: más alto, con todo el zoom; se cierra al abrir un país o una conexión -->
+  <ng-template #mapModal let-modal>
+    <div class="modal-header">
+      <h2 class="modal-title h5" id="oscris-map-modal-title">{{ 'oscris.map.title' | translate }}</h2>
+      <button type="button" class="btn-close" [attr.aria-label]="'oscris.person.output.close' | translate" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body p-0">
+      <ds-oscris-region-map [expanded]="true" (navigating)="modal.close()"></ds-oscris-region-map>
+    </div>
+  </ng-template>
 
   <div class="row gx-lg-5 gy-5 oscris-home-main">
     <div class="col-12 oscris-home-content">

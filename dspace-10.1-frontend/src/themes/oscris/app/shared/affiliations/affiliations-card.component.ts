@@ -9,14 +9,21 @@ import {
   toObservable,
   toSignal,
 } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { switchMap } from 'rxjs';
+import {
+  combineLatest,
+  of,
+  startWith,
+  switchMap,
+} from 'rxjs';
 
 import {
   Affiliation,
   formatPeriod,
   OscrisAffiliationsService,
 } from './affiliations.service';
+import { OscrisOrgUnitLookupService } from './orgunit-lookup.service';
 
 /** Instituciones que se ven antes de "Ver todas" */
 const VISIBLE = 4;
@@ -30,12 +37,17 @@ const VISIBLE = 4;
   templateUrl: './affiliations-card.component.html',
   styleUrls: ['./affiliations-card.component.scss'],
   imports: [
+    RouterLink,
     TranslateModule,
   ],
 })
 export class OscrisAffiliationsCardComponent {
 
   private readonly service = inject(OscrisAffiliationsService);
+  private readonly lookup = inject(OscrisOrgUnitLookupService);
+
+  /** Búsqueda con todas las instituciones del perfil en OSCRIS (la abre el número de la tarjeta) */
+  readonly listParams = input<Record<string, string> | null>(null);
 
   readonly orcid = input<string | null>(null);
   readonly openalexId = input<string | null>(null);
@@ -64,6 +76,23 @@ export class OscrisAffiliationsCardComponent {
     const list = this.affiliations();
     return list?.length ? new Set(list.map((a) => a.name)).size : this.fallbackCount();
   });
+
+  /**
+   * Ruta de la ficha en OSCRIS de cada institución de la lista (en el mismo orden), o null si no está en la plataforma
+   * (se muestra sin enlace). Mientras se busca, todas son null.
+   */
+  protected readonly routes = toSignal(
+    toObservable(this.items).pipe(switchMap((items) => items.length
+      ? combineLatest(items.map((a) => this.lookup.route$(a).pipe(startWith(null as string | null))))
+      : of([] as (string | null)[]))),
+    { initialValue: [] as (string | null)[] },
+  );
+
+  /** Ruta de una institución por su posición en la lista completa */
+  routeOf(affiliation: Affiliation): string | null {
+    const index = this.items().indexOf(affiliation);
+    return index >= 0 ? (this.routes()[index] ?? null) : null;
+  }
 
   protected readonly expanded = signal(false);
   protected readonly visible = computed(() => this.expanded() ? this.items() : this.items().slice(0, VISIBLE));

@@ -3,6 +3,8 @@ import {
   Component,
   ElementRef,
   inject,
+  input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -83,6 +85,13 @@ const DRAG_THRESHOLD = 4;
   ],
 })
 export class OscrisRegionMapComponent {
+
+  /** Vista ampliada (dentro de la ventana flotante): más alta y sin el botón de ampliar */
+  readonly expanded = input(false);
+  /** Se pide abrir el mapa en la ventana flotante (la abre la página que contiene el mapa) */
+  readonly expand = output<void>();
+  /** Se ha pulsado un país o una línea y se va a navegar: la ventana flotante debe cerrarse */
+  readonly navigating = output<void>();
 
   readonly width = MAP_WIDTH;
   readonly height = MAP_HEIGHT;
@@ -177,6 +186,7 @@ export class OscrisRegionMapComponent {
     const scope = this.communities.get(link.a.iso2);
     const other = this.communities.get(link.b.iso2);
     if (scope && other) {
+      this.navigating.emit();
       void this.router.navigate(['/search'], {
         queryParams: { configuration: 'publication', scope, query: RegionLinksService.sharedQuery(other) },
       });
@@ -193,6 +203,7 @@ export class OscrisRegionMapComponent {
     }
     const community = this.communities.get(node.country.iso2);
     if (community) {
+      this.navigating.emit();
       void this.router.navigate([getCommunityPageRoute(community)]);
       return;
     }
@@ -204,6 +215,7 @@ export class OscrisRegionMapComponent {
     if (this.dragged) {
       return;
     }
+    this.navigating.emit();
     void this.router.navigate(['/search'], {
       queryParams: { 'configuration': 'orgunit', 'f.organizationAddressCountry': `${value},equals` },
     });
@@ -257,7 +269,8 @@ export class OscrisRegionMapComponent {
       }
     }
     this.dragged = false;
-    if (event.button === 0 && this.zoom().k > NO_ZOOM.k) {
+    // Se puede arrastrar con cualquier zoom distinto de la vista inicial (también alejado, en el eje que no cabe)
+    if (event.button === 0 && this.zoom().k !== NO_ZOOM.k) {
       this.drag = { x: event.clientX, y: event.clientY };
     }
   }
@@ -297,7 +310,7 @@ export class OscrisRegionMapComponent {
       this.pinch = this.touches.size >= 2 ? this.pinchState() : null;
       // Si queda un dedo, sigue arrastrando desde donde está (sin salto)
       const [remaining] = [...this.touches.values()];
-      if (remaining && this.zoom().k > NO_ZOOM.k) {
+      if (remaining && this.zoom().k !== NO_ZOOM.k) {
         this.drag = { ...remaining };
       }
     }

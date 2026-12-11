@@ -36,22 +36,46 @@ export function visibleArea(boxWidth: number, boxHeight: number, mapWidth: numbe
   };
 }
 
-/** Evita que se vea fuera del mapa: el contenido ampliado tiene que seguir cubriendo toda la zona visible */
+/**
+ * Zoom con el que se ve el mapa entero en el recuadro. La vista inicial (zoom 1) lo recorta para llenar el recuadro;
+ * según la proporción del monitor se pierde el sur o los lados, así que se puede alejar hasta este valor (<= 1).
+ */
+export function fitZoom(area: MapArea, mapWidth: number, mapHeight: number): number {
+  return Math.min(MIN_ZOOM, (area.right - area.left) / mapWidth, (area.bottom - area.top) / mapHeight);
+}
+
+/**
+ * Posición del contenido en un eje: si el mapa ampliado es más grande que la zona visible, no puede dejar ver nada fuera
+ * de él; si es más pequeño (alejado más allá de la vista inicial), queda centrado.
+ */
+function clampAxis(value: number, from: number, to: number, size: number): number {
+  const visible = to - from;
+  if (size >= visible - 1e-6) {
+    return Math.min(from, Math.max(to - size, value));
+  }
+  return from + (visible - size) / 2;
+}
+
+/** Ajusta el zoom a sus límites (del mapa entero a MAX_ZOOM) y la posición para no ver fuera del mapa */
 export function clampZoom(zoom: MapZoom, area: MapArea, mapWidth: number, mapHeight: number): MapZoom {
-  const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom.k));
+  const k = Math.min(MAX_ZOOM, Math.max(fitZoom(area, mapWidth, mapHeight), zoom.k));
   if (k === MIN_ZOOM) {
     return NO_ZOOM;
   }
   return {
     k,
-    x: Math.min(area.left, Math.max(area.right - mapWidth * k, zoom.x)),
-    y: Math.min(area.top, Math.max(area.bottom - mapHeight * k, zoom.y)),
+    x: clampAxis(zoom.x, area.left, area.right, mapWidth * k),
+    y: clampAxis(zoom.y, area.top, area.bottom, mapHeight * k),
   };
 }
 
 /** Multiplica el zoom por `factor` dejando fijo el punto (px, py) del lienzo (el que está bajo el cursor) */
 export function zoomAt(zoom: MapZoom, factor: number, px: number, py: number, area: MapArea, mapWidth: number, mapHeight: number): MapZoom {
-  const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom.k * factor));
+  let k = Math.min(MAX_ZOOM, Math.max(fitZoom(area, mapWidth, mapHeight), zoom.k * factor));
+  // Al pasar por la vista inicial se detiene en ella, para poder volver exactamente a como se abre la página
+  if ((zoom.k > MIN_ZOOM && k < MIN_ZOOM) || (zoom.k < MIN_ZOOM && k > MIN_ZOOM)) {
+    k = MIN_ZOOM;
+  }
   // Punto del mapa (sin zoom) que hay bajo (px, py) y dónde tiene que quedar con el nuevo zoom
   const worldX = (px - zoom.x) / zoom.k;
   const worldY = (py - zoom.y) / zoom.k;
