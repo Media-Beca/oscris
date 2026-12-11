@@ -11,6 +11,10 @@ import {
   OnInit,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import {
+  SortDirection,
+  SortOptions,
+} from '@dspace/core/cache/models/sort-options.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { TranslateModule } from '@ngx-translate/core';
@@ -41,13 +45,40 @@ import {
 } from './shared-filter/shared-search.service';
 
 /**
- * Búsqueda de DSpace con un ajuste: cambiar entre lista y mosaico no vuelve a pedir ni a vaciar los resultados.
+ * Orden por defecto cuando no hay texto de búsqueda, por preferencia: el primero que ofrezca la configuración
+ * (documentos: más recientes; investigadores: apellido; instituciones: nombre; proyectos: título).
+ * Cuando existan "Más citado" / "Con más publicaciones" en el backend, irán al principio de esta lista.
+ */
+export const BROWSE_SORTS: [string, SortDirection][] = [
+  ['dc.date.issued', SortDirection.DESC],
+  ['person.familyName', SortDirection.ASC],
+  ['organization.legalName', SortDirection.ASC],
+  ['dc.title', SortDirection.ASC],
+];
+
+/** El primer orden de BROWSE_SORTS que ofrece la configuración, o undefined */
+export function pickBrowseSort(list: SortOptions[]): SortOptions | undefined {
+  return BROWSE_SORTS
+    .map(([field, direction]) => list.find((option) => option.field === field && option.direction === direction))
+    .find((option) => !!option);
+}
+
+/** Hay texto que puntuar (no vacío ni el comodín "*") */
+export function hasSearchText(query: string | null | undefined): boolean {
+  const text = (query ?? '').trim();
+  return text.length > 0 && text !== '*';
+}
+
+/**
+ * Búsqueda de DSpace con dos ajustes. El primero: cambiar entre lista y mosaico no vuelve a pedir ni a vaciar los resultados.
  *
  * En DSpace, al pulsar el botón lista/mosaico `changeViewMode()` vacía los resultados y confía en que el cambio de
  * opciones vuelva a lanzar la consulta. Pero si antes se navegó entre pantallas de búsqueda (p. ej. Investigadores en
  * mosaico → Documentos), las opciones conservan el modo de vista anterior, el cambio no se detecta, la consulta no se
  * relanza y la pantalla se queda cargando para siempre. El modo de vista solo cambia cómo se dibujan los resultados,
  * no cuáles son: aquí no se vacían, y si es lo único que cambia tampoco se vuelve a consultar.
+ *
+ * El segundo: sin texto de búsqueda no se ordena por relevancia, que entonces no significa nada (ver withBrowseSort).
  */
 @Component({
   selector: 'ds-themed-search',
@@ -155,7 +186,8 @@ export class SearchComponent extends BaseComponent implements OnInit {
     // retrieveSearchResults es privado en el componente base: se envuelve en la instancia, antes de que ngOnInit
     // del componente base se suscriba a los cambios de opciones.
     const retrieveSearchResults = (this as any).retrieveSearchResults.bind(this);
-    (this as any).retrieveSearchResults = (searchOptions: any) => {
+    (this as any).retrieveSearchResults = (original: any) => {
+      const searchOptions = this.withBrowseSort(original);
       if (this.onlyViewModeChanged(searchOptions)) {
         // Solo cambia la vista: se guardan las opciones nuevas y se deja el resultado como está
         this.lastSearchOptions = searchOptions;
@@ -165,6 +197,31 @@ export class SearchComponent extends BaseComponent implements OnInit {
     };
     this.showDocumentsOnCommunityPage();
     super.ngOnInit();
+  }
+
+  /**
+   * "Relevancia" (score) es lo bien que encaja cada resultado con el texto buscado: sin texto todos puntúan igual y el
+   * orden es arbitrario. Sin texto, y si el usuario no ha elegido un orden en la dirección, se ordena por el primero
+   * disponible de BROWSE_SORTS (más recientes, apellido, nombre, título) y "Relevancia" no se ofrece en el selector.
+   */
+  private withBrowseSort(searchOptions: PaginatedSearchOptions): PaginatedSearchOptions {
+    const list: SortOptions[] = this.sortOptionsList$.value ?? [];
+    if (hasSearchText(searchOptions?.query)) {
+      return searchOptions;
+    }
+    this.sortOptionsList$.next(list.filter((option) => option.field !== 'score'));
+    const explicit = this.activatedRoute.snapshot.queryParamMap.has(`${this.paginationId}.sf`);
+    if (explicit || searchOptions?.sort?.field !== 'score') {
+      return searchOptions;
+    }
+    const browse = pickBrowseSort(list);
+    if (!browse) {
+      return searchOptions;
+    }
+    const adjusted = new PaginatedSearchOptions(Object.assign({}, searchOptions, { sort: browse }));
+    this.currentSortOptions$.next(browse);
+    this.searchOptions$.next(adjusted);
+    return adjusted;
   }
 
   /** Cierto si las opciones nuevas solo difieren de las últimas consultadas en el modo de vista y ya hay resultados */

@@ -5216,37 +5216,37 @@
 
   "sorting.DESC": "Descendente",
 
-  "sorting.dc.title.ASC": "Título Ascendente",
+  "sorting.dc.title.ASC": "Título (A-Z)",
 
-  "sorting.dc.title.DESC": "Título Descendente",
+  "sorting.dc.title.DESC": "Título (Z-A)",
 
   "sorting.score.ASC": "Menos relevante",
 
-  "sorting.score.DESC": "Lo más relevante",
+  "sorting.score.DESC": "Relevancia",
 
-  "sorting.dc.date.issued.ASC": "Fecha de publicación Ascendente",
+  "sorting.dc.date.issued.ASC": "Más antiguos",
 
-  "sorting.dc.date.issued.DESC": "Fecha de publicación Descendente",
+  "sorting.dc.date.issued.DESC": "Más recientes",
 
   "sorting.dc.date.accessioned.ASC": "Fecha de envío Ascendente",
 
-  "sorting.dc.date.accessioned.DESC": "Fecha de envío Descendente",
+  "sorting.dc.date.accessioned.DESC": "Añadidos recientemente",
 
   "sorting.lastModified.ASC": "Última modificación Ascendente",
 
   "sorting.lastModified.DESC": "Última modificación Descendente",
 
-  "sorting.person.familyName.ASC": "Apellido Ascendente",
+  "sorting.person.familyName.ASC": "Apellido (A-Z)",
 
   "sorting.person.familyName.DESC": "Apellido Descendente",
 
-  "sorting.person.givenName.ASC": "Nombre Ascendente",
+  "sorting.person.givenName.ASC": "Nombre (A-Z)",
 
   "sorting.person.givenName.DESC": "Nombre Descendente",
 
   "sorting.person.birthDate.ASC": "Fecha de nacimiento Ascendente",
 
-  "sorting.person.birthDate.DESC": "Fecha de nacimiento Descendente",
+  "sorting.person.birthDate.DESC": "Fecha de nacimiento (más reciente)",
 
   "sorting.ownerselection.ASC": "Owner Relevance Ascending",
 
@@ -8276,21 +8276,21 @@
 
   "search.filters.filter.organizationFoundingDate.max.placeholder": "Fecha máxima",
 
-  "sorting.organization.legalName.ASC": "Nombre Ascendente",
+  "sorting.organization.legalName.ASC": "Nombre (A-Z)",
 
   "sorting.organization.legalName.DESC": "Nombre Descendente",
 
-  "sorting.organization.address.addressCountry.ASC": "País Ascendente",
+  "sorting.organization.address.addressCountry.ASC": "País (A-Z)",
 
   "sorting.organization.address.addressCountry.DESC": "País Descendente",
 
-  "sorting.organization.address.addressLocality.ASC": "Ciudad Ascendente",
+  "sorting.organization.address.addressLocality.ASC": "Ciudad (A-Z)",
 
   "sorting.organization.address.addressLocality.DESC": "Ciudad Descendente",
 
   "sorting.organization.foundingDate.ASC": "Fecha de fundación Ascendente",
 
-  "sorting.organization.foundingDate.DESC": "Fecha de fundación Descendente",
+  "sorting.organization.foundingDate.DESC": "Fundación (más reciente)",
 
   "oscris.admin.title": "Panel OSCRIS",
 

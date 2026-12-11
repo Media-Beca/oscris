@@ -5216,37 +5216,37 @@
 
   "sorting.DESC": "Descending",
 
-  "sorting.dc.title.ASC": "Title Ascending",
+  "sorting.dc.title.ASC": "Title (A-Z)",
 
-  "sorting.dc.title.DESC": "Title Descending",
+  "sorting.dc.title.DESC": "Title (Z-A)",
 
   "sorting.score.ASC": "Least Relevant",
 
-  "sorting.score.DESC": "Most Relevant",
+  "sorting.score.DESC": "Relevance",
 
-  "sorting.dc.date.issued.ASC": "Date Issued Ascending",
+  "sorting.dc.date.issued.ASC": "Oldest",
 
-  "sorting.dc.date.issued.DESC": "Date Issued Descending",
+  "sorting.dc.date.issued.DESC": "Newest",
 
   "sorting.dc.date.accessioned.ASC": "Accessioned Date Ascending",
 
-  "sorting.dc.date.accessioned.DESC": "Accessioned Date Descending",
+  "sorting.dc.date.accessioned.DESC": "Recently added",
 
   "sorting.lastModified.ASC": "Last modified Ascending",
 
   "sorting.lastModified.DESC": "Last modified Descending",
 
-  "sorting.person.familyName.ASC": "Surname Ascending",
+  "sorting.person.familyName.ASC": "Last name (A-Z)",
 
   "sorting.person.familyName.DESC": "Surname Descending",
 
-  "sorting.person.givenName.ASC": "Name Ascending",
+  "sorting.person.givenName.ASC": "First name (A-Z)",
 
   "sorting.person.givenName.DESC": "Name Descending",
 
   "sorting.person.birthDate.ASC": "Birth Date Ascending",
 
-  "sorting.person.birthDate.DESC": "Birth Date Descending",
+  "sorting.person.birthDate.DESC": "Date of birth (newest)",
 
   "sorting.ownerselection.ASC": "Owner Relevance Ascending",
 
@@ -8276,21 +8276,21 @@
 
   "search.filters.filter.organizationFoundingDate.max.placeholder": "Maximum Date",
 
-  "sorting.organization.legalName.ASC": "Name Ascending",
+  "sorting.organization.legalName.ASC": "Name (A-Z)",
 
   "sorting.organization.legalName.DESC": "Name Descending",
 
-  "sorting.organization.address.addressCountry.ASC": "Country Ascending",
+  "sorting.organization.address.addressCountry.ASC": "Country (A-Z)",
 
   "sorting.organization.address.addressCountry.DESC": "Country Descending",
 
-  "sorting.organization.address.addressLocality.ASC": "City Ascending",
+  "sorting.organization.address.addressLocality.ASC": "City (A-Z)",
 
   "sorting.organization.address.addressLocality.DESC": "City Descending",
 
   "sorting.organization.foundingDate.ASC": "Date Founded Ascending",
 
-  "sorting.organization.foundingDate.DESC": "Date Founded Descending",
+  "sorting.organization.foundingDate.DESC": "Founded (newest)",
 
   "oscris.admin.title": "OSCRIS Panel",
 
