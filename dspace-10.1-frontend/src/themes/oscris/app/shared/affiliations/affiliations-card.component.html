@@ -1,0 +1,40 @@
+@let present = 'oscris.person.affiliations.present' | translate;
+<section class="oscris-affiliations">
+  <div class="oscris-affiliations-head">
+    <span class="oscris-affiliations-label">{{ 'oscris.stat.institutions' | translate }}</span>
+    <span class="oscris-affiliations-count">{{ count() }}</span>
+  </div>
+  <span class="fas fa-building-columns oscris-affiliations-icon" aria-hidden="true"></span>
+
+  @if (items().length) {
+    <ul class="oscris-affiliations-list">
+      @for (affiliation of visible(); track affiliation.name + affiliation.role + affiliation.start) {
+        <li class="oscris-affiliation" [class.current]="affiliation.current">
+          <span class="oscris-affiliation-name">{{ affiliation.name }}</span>
+          @if (affiliation.role) {
+            <span class="oscris-affiliation-role">{{ affiliation.role }}</span>
+          }
+          @if (period(affiliation, present); as text) {
+            <span class="oscris-affiliation-period">
+              @if (affiliation.current) {
+                <span class="oscris-affiliation-dot" aria-hidden="true"></span>
+              }
+              {{ text }}
+            </span>
+          }
+        </li>
+      }
+    </ul>
+    @if (hidden()) {
+      <button type="button" class="btn btn-link btn-sm oscris-affiliations-more" (click)="expanded.set(!expanded())"
+              [attr.aria-expanded]="expanded()">
+        {{ (expanded() ? 'oscris.person.affiliations.less' : 'oscris.person.affiliations.more') | translate: { count: hidden() } }}
+      </button>
+    }
+    @if (hasDates()) {
+      <p class="oscris-affiliations-source">
+        {{ (source() === 'orcid' ? 'oscris.person.affiliations.source.orcid' : 'oscris.person.affiliations.source.openalex') | translate }}
+      </p>
+    }
+  }
+</section>

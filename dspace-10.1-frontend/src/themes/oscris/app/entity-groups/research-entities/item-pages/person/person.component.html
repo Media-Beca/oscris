@@ -75,8 +75,9 @@
           <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"></ds-oscris-stat-card>
           <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"></ds-oscris-stat-card>
           <div class="oscris-stats-wide">
-            <ds-oscris-stat-card [label]="'oscris.stat.institutions' | translate" [value]="institutionsCount"
-                                 [dark]="true" icon="fa-building-columns"></ds-oscris-stat-card>
+            <!-- Instituciones con su trayectoria desde-hasta (ORCID u OpenAlex) -->
+            <ds-oscris-affiliations-card [orcid]="orcid" [openalexId]="openalexId"
+                                         [fallbackNames]="affiliationNames" [fallbackCount]="institutionsCount"></ds-oscris-affiliations-card>
           </div>
         </div>
         @if (openalexId) {

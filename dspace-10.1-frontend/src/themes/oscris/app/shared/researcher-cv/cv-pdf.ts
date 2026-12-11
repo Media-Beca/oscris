@@ -9,6 +9,13 @@ export interface CvPublication {
   doi: string | null;
 }
 
+/** Una etapa de la trayectoria institucional, con el periodo ya formateado ("2020 – actualidad") o vacío */
+export interface CvAffiliation {
+  name: string;
+  role: string | null;
+  period: string;
+}
+
 /** Textos del CV, ya traducidos al idioma de la interfaz */
 export interface CvLabels {
   title: string;
@@ -27,12 +34,15 @@ export interface CvLabels {
   page: string;
   noDate: string;
   outputSource: string;
+  /** Nota de la fuente de las fechas de la trayectoria ("Fuente: ORCID"), vacía si no hay fechas */
+  affiliationsSource: string;
 }
 
 export interface CvData {
   name: string;
   jobTitle: string | null;
-  affiliations: string[];
+  /** Trayectoria institucional, las vigentes primero */
+  affiliations: CvAffiliation[];
   orcid: string | null;
   scholarUrl: string | null;
   profileUrl: string;
@@ -133,7 +143,7 @@ export function renderCvPdf(JsPdf: typeof jsPDF, data: CvData): jsPDF {
   doc.rect(0, 0, PAGE.width, 4, 'F');
   y += 2;
   write(data.name, { size: 20, bold: true, gap: 1 });
-  const subtitle = [data.jobTitle, data.affiliations[0]].filter(Boolean).join(', ');
+  const subtitle = [data.jobTitle, data.affiliations[0]?.name].filter(Boolean).join(', ');
   if (subtitle) {
     write(subtitle, { size: 11, color: MUTED, gap: 1 });
   }
@@ -156,7 +166,23 @@ export function renderCvPdf(JsPdf: typeof jsPDF, data: CvData): jsPDF {
 
   if (data.affiliations.length) {
     section(labels.affiliations);
-    data.affiliations.forEach((affiliation) => write(`- ${affiliation}`, { size: 10, gap: 0.5 }));
+    const periodWidth = data.affiliations.some((a) => a.period) ? 34 : 0;
+    data.affiliations.forEach((affiliation) => {
+      if (periodWidth) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        ensure(5);
+        doc.setTextColor(...TEAL);
+        doc.text(pdfSafe(affiliation.period), PAGE.margin, y + 3.5);
+      }
+      write(affiliation.name, { size: 10, bold: true, indent: periodWidth, gap: affiliation.role ? 0 : 1.5 });
+      if (affiliation.role) {
+        write(affiliation.role, { size: 9, color: MUTED, indent: periodWidth, gap: 1.5 });
+      }
+    });
+    if (labels.affiliationsSource) {
+      write(labels.affiliationsSource, { size: 8, color: MUTED });
+    }
   }
 
   if (data.keywords.length) {

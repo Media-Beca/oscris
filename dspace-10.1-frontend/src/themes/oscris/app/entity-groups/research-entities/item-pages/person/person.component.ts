@@ -16,6 +16,7 @@ import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/d
 import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
+import { OscrisAffiliationsCardComponent } from '../../../../shared/affiliations/affiliations-card.component';
 import { OscrisAuthorOutputChartComponent } from '../../../../shared/author-output/author-output-chart.component';
 import { OscrisRelatedListComponent } from '../../../../shared/related-list/related-list.component';
 import { OscrisCvDownloadButtonComponent } from '../../../../shared/researcher-cv/cv-download-button.component';
@@ -36,6 +37,7 @@ import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.
   imports: [
     AsyncPipe,
     DsoEditMenuComponent,
+    OscrisAffiliationsCardComponent,
     OscrisAuthorOutputChartComponent,
     OscrisCvDownloadButtonComponent,
     OscrisRelatedListComponent,
@@ -69,6 +71,8 @@ export class PersonComponent extends BaseComponent implements OnInit {
   documentsCount: number;
   projectsCount: number;
   institutionsCount: number;
+  /** Nombres de las instituciones del perfil en OSCRIS (sin fechas) */
+  affiliationNames: string[];
 
   /** Datos de la ficha para el CV en PDF */
   cvPerson: CvPersonInput;
@@ -95,6 +99,10 @@ export class PersonComponent extends BaseComponent implements OnInit {
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfAuthor').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfPerson').length;
     this.institutionsCount = this.object.allMetadataValues('relation.isOrgUnitOfPerson').length;
+    this.affiliationNames = Array.from(new Set([
+      this.affiliation,
+      ...this.object.allMetadataValues('person.contributor.other'),
+    ].map((name) => name?.trim()).filter((name): name is string => !!name)));
 
     this.cvPerson = {
       item: this.object,
@@ -108,6 +116,7 @@ export class PersonComponent extends BaseComponent implements OnInit {
       keywords: this.keywords,
       documentsCount: this.documentsCount,
       openalexId: this.openalexId,
+      affiliationNames: this.affiliationNames,
       profileUrl: this.object.firstMetadataValue('dc.identifier.uri') ?? '',
     };
   }

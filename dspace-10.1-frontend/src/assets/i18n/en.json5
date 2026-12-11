@@ -8032,6 +8032,16 @@
 
   "oscris.person.output.close": "Close",
 
+  "oscris.person.affiliations.present": "present",
+
+  "oscris.person.affiliations.more": "Show {{count}} more",
+
+  "oscris.person.affiliations.less": "Show less",
+
+  "oscris.person.affiliations.source.orcid": "Dates: ORCID (declared by the researcher)",
+
+  "oscris.person.affiliations.source.openalex": "Dates: OpenAlex (years with publications)",
+
   "oscris.cv.download": "Download CV",
 
   "oscris.cv.generating": "Generating CV…",
@@ -8062,7 +8072,7 @@
 
   "oscris.cv.pdf.keywords": "Research areas and keywords",
 
-  "oscris.cv.pdf.affiliations": "Affiliations",
+  "oscris.cv.pdf.affiliations": "Institutional career",
 
   "oscris.cv.pdf.identifiers": "Identifiers and contact",
 

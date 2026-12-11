@@ -23,8 +23,14 @@ import {
 } from 'rxjs';
 import { SearchService } from 'src/app/shared/search/search.service';
 
+import {
+  Affiliation,
+  formatPeriod,
+  OscrisAffiliationsService,
+} from '../affiliations/affiliations.service';
 import { OscrisAuthorOutputService } from '../author-output/author-output.service';
 import {
+  CvAffiliation,
   CvData,
   cvFileName,
   CvLabels,
@@ -50,6 +56,8 @@ export interface CvPersonInput {
   keywords: string[];
   documentsCount: number;
   openalexId: string | null;
+  /** Instituciones del perfil en OSCRIS (sin fechas), por si ORCID y OpenAlex no dan la trayectoria */
+  affiliationNames: string[];
   profileUrl: string;
 }
 
@@ -64,22 +72,21 @@ export class OscrisResearcherCvService {
   private readonly nameService = inject(DSONameService);
   private readonly translate = inject(TranslateService);
   private readonly authorOutput = inject(OscrisAuthorOutputService);
+  private readonly affiliationsService = inject(OscrisAffiliationsService);
 
   /** Arma el PDF y lo descarga en el navegador */
   async download(person: CvPersonInput): Promise<void> {
-    const [{ items, total }, output, { jsPDF }] = await Promise.all([
+    const [{ items, total }, output, affiliations, { jsPDF }] = await Promise.all([
       firstValueFrom(this.publications(person.item.uuid)),
       firstValueFrom(this.authorOutput.byYear$(person.openalexId).pipe(timeout(8000), catchError(() => of(null)))),
+      firstValueFrom(this.affiliationsService.byPerson$(person.orcid, person.openalexId).pipe(timeout(8000), catchError(() => of(null)))),
       import('jspdf'),
     ]);
     const shown = items.length;
     const data: CvData = {
       name: person.name,
       jobTitle: person.jobTitle,
-      affiliations: unique([
-        person.item.firstMetadataValue('person.affiliation.name'),
-        ...person.item.allMetadataValues('person.contributor.other'),
-      ]),
+      affiliations: this.cvAffiliations(affiliations, person.affiliationNames),
       orcid: person.orcid,
       scholarUrl: person.scholarUrl,
       profileUrl: person.profileUrl,
@@ -96,7 +103,7 @@ export class OscrisResearcherCvService {
       publications: items,
       publicationsTotal: Math.max(total, shown),
       generatedAt: new Date(),
-      labels: this.labels(shown, total),
+      labels: this.labels(shown, total, affiliations?.[0]?.source ?? null),
     };
     renderCvPdf(jsPDF, data).save(cvFileName(person.name));
   }
@@ -151,7 +158,16 @@ export class OscrisResearcherCvService {
     };
   }
 
-  private labels(shown: number, total: number): CvLabels {
+  /** Trayectoria con fechas (ORCID u OpenAlex) o, si no hay, las instituciones de OSCRIS sin fechas */
+  private cvAffiliations(list: Affiliation[] | null, fallback: string[]): CvAffiliation[] {
+    if (list?.length) {
+      const present = this.translate.instant('oscris.person.affiliations.present');
+      return list.map((a) => ({ name: a.name, role: a.role, period: formatPeriod(a, present) }));
+    }
+    return unique(fallback).map((name) => ({ name, role: null, period: '' }));
+  }
+
+  private labels(shown: number, total: number, affiliationsSource: 'orcid' | 'openalex' | null): CvLabels {
     const t = (key: string, params?: object) => this.translate.instant(`oscris.cv.${key}`, params);
     const date = new Date().toLocaleDateString(this.translate.currentLang || 'es', { year: 'numeric', month: 'long', day: 'numeric' });
     return {
@@ -170,6 +186,7 @@ export class OscrisResearcherCvService {
       page: t('pdf.page'),
       noDate: t('pdf.no-date'),
       outputSource: 'OpenAlex',
+      affiliationsSource: affiliationsSource ? this.translate.instant(`oscris.person.affiliations.source.${affiliationsSource}`) : '',
     };
   }
 }

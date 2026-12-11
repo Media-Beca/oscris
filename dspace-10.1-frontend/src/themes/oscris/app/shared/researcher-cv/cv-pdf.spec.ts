@@ -12,13 +12,16 @@ const labels = {
   title: 'Currículum de investigación', profile: 'Perfil', keywords: 'Palabras clave', affiliations: 'Afiliaciones',
   identifiers: 'Identificadores', indicators: 'Indicadores', documents: 'Documentos en OSCRIS', openAccess: 'Acceso abierto',
   subscription: 'Por suscripción', publications: 'Publicaciones', truncated: 'Se incluyen 2 de 3.', footer: 'Generado por OSCRIS',
-  page: 'Página', noDate: 's. f.', outputSource: 'OpenAlex',
+  page: 'Página', noDate: 's. f.', outputSource: 'OpenAlex', affiliationsSource: 'Fechas: ORCID',
 };
 
 const data = (publications = 2): CvData => ({
   name: 'Jeanette Martina Chaljub Hasbún',
   jobTitle: 'Profesora',
-  affiliations: ['Pontificia Universidad Católica Madre y Maestra', 'Instituto Tecnológico de Santo Domingo'],
+  affiliations: [
+    { name: 'Instituto Tecnológico de Santo Domingo', role: 'Coordinadora Académica', period: '2020 – actualidad' },
+    { name: 'Pontificia Universidad Católica Madre y Maestra', role: null, period: '2014 – 2017' },
+  ],
   orcid: '0000-0002-3778-9039',
   scholarUrl: 'https://scholar.google.com/citations?user=Lx3bgJgAAAAJ',
   profileUrl: 'https://oscris.oscaribbean.org/handle/123456789/2648',
@@ -64,6 +67,9 @@ describe('cv-pdf', () => {
     expect(text).toContain('Jeanette Martina Chaljub Hasbún');
     expect(text).toContain('ORCID: https://orcid.org/0000-0002-3778-9039');
     expect(text).toContain('Documentos en OSCRIS: 19');
+    expect(text).toContain('(2020 - actualidad) Tj');
+    expect(text).toContain('Coordinadora Acad');
+    expect(text).toContain('Fechas: ORCID');
     // jsPDF escapa los paréntesis del texto
     expect(text).toContain('PUBLICACIONES \\(2\\)');
     expect(text).toContain('Generado por OSCRIS');
