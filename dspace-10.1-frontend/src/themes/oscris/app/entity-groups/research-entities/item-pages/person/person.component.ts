@@ -16,6 +16,7 @@ import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/d
 import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
+import { OscrisAuthorOutputChartComponent } from '../../../../shared/author-output/author-output-chart.component';
 import { OscrisRelatedListComponent } from '../../../../shared/related-list/related-list.component';
 import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.component';
 
@@ -33,6 +34,7 @@ import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.
   imports: [
     AsyncPipe,
     DsoEditMenuComponent,
+    OscrisAuthorOutputChartComponent,
     OscrisRelatedListComponent,
     OscrisStatCardComponent,
     RouterLink,
@@ -58,6 +60,8 @@ export class PersonComponent extends BaseComponent implements OnInit {
   scholarId: string | null;
   /** Perfil de Google Scholar o, si no consta, la búsqueda del autor por su nombre */
   scholarUrl: string | null;
+  /** Identificador de autor de OpenAlex (dc.identifier.openalex, "A123..."), para el gráfico de publicaciones por año */
+  openalexId: string | null;
 
   documentsCount: number;
   projectsCount: number;
@@ -79,6 +83,8 @@ export class PersonComponent extends BaseComponent implements OnInit {
       ? `https://scholar.google.com/citations?user=${this.scholarId}`
       // Sin el operador author:"…": con el nombre a secas Google Académico muestra arriba el bloque «Perfiles de usuario» si existe
       : this.name ? `https://scholar.google.com/scholar?q=${encodeURIComponent(this.name)}` : null;
+
+    this.openalexId = this.object.firstMetadataValue('dc.identifier.openalex')?.match(/A\d+/)?.[0] ?? null;
 
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfAuthor').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfPerson').length;

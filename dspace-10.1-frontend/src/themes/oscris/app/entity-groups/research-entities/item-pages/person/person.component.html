@@ -77,6 +77,10 @@
                                  [dark]="true" icon="fa-building-columns"></ds-oscris-stat-card>
           </div>
         </div>
+        @if (openalexId) {
+          <!-- Publicaciones por año (acceso abierto / por suscripción) según OpenAlex -->
+          <ds-oscris-author-output-chart class="d-block mt-3" [openalexId]="openalexId"></ds-oscris-author-output-chart>
+        }
       </section>
 
       @if (projectsCount) {

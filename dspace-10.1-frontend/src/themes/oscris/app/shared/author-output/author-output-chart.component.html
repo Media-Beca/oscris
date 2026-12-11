@@ -1,0 +1,85 @@
+@if (data() === undefined && openalexId()) {
+  <div class="oscris-output-card is-loading" aria-hidden="true"></div>
+} @else {
+  @let chart = model();
+  @if (chart) {
+    @let open = chart.series[0];
+    @let subscription = chart.series[1];
+    <section class="oscris-output-card">
+      <header class="oscris-output-header">
+        <h3 class="oscris-output-title">{{ 'oscris.person.output.title' | translate }}</h3>
+        <p class="oscris-output-totals">
+          <span class="total-open">{{ totals().open }}</span> {{ 'oscris.person.output.open' | translate | lowercase }}
+          · <span class="total-subscription">{{ totals().subscription }}</span> {{ 'oscris.person.output.subscription' | translate | lowercase }}
+        </p>
+      </header>
+
+      <div class="oscris-chart-canvas" (mouseleave)="hovered.set(null)">
+        <svg class="oscris-chart-svg" [attr.viewBox]="'0 0 ' + chart.size.width + ' ' + chart.size.height"
+             role="img" [attr.aria-label]="'oscris.person.output.description' | translate">
+          @for (tick of chart.yTicks; track tick.position) {
+            <line class="grid-line" [attr.x1]="chart.size.margin.left" [attr.x2]="chart.size.width - chart.size.margin.right"
+                  [attr.y1]="tick.position" [attr.y2]="tick.position"></line>
+            <text class="axis-label" text-anchor="end" [attr.x]="chart.size.margin.left - 8" [attr.y]="tick.position" dy="0.32em">{{ tick.label }}</text>
+          }
+          @for (tick of chart.xTicks; track tick.position; let i = $index, count = $count) {
+            @if (showLabel(i, count)) {
+              <text class="axis-label" text-anchor="middle" [attr.x]="tick.position" [attr.y]="chart.size.height - chart.size.margin.bottom + 18">{{ tick.label }}</text>
+            }
+          }
+
+          @let index = hovered();
+          @if (index !== null) {
+            <line class="cursor-line" [attr.x1]="open.points[index].x" [attr.x2]="open.points[index].x"
+                  [attr.y1]="chart.size.margin.top" [attr.y2]="chart.size.height - chart.size.margin.bottom"></line>
+          }
+
+          <path class="series-line subscription" [attr.d]="subscription.linePath"></path>
+          <path class="series-line open" [attr.d]="open.linePath"></path>
+
+          @for (series of chart.series; track series.key) {
+            @for (point of series.points; track point.year; let i = $index) {
+              <circle class="series-point" [class]="series.key" [class.active]="index === i"
+                      [attr.cx]="point.x" [attr.cy]="point.y" [attr.r]="index === i ? 4.5 : 3"></circle>
+            }
+          }
+
+          @for (point of open.points; track point.year; let i = $index) {
+            <rect class="hover-band" [attr.x]="point.x - chart.bandWidth / 2" [attr.width]="chart.bandWidth"
+                  [attr.y]="chart.size.margin.top" [attr.height]="chart.size.height - chart.size.margin.top - chart.size.margin.bottom"
+                  (mouseenter)="hovered.set(i)"></rect>
+          }
+        </svg>
+
+        @if (index !== null) {
+          @let top = open.points[index].y < subscription.points[index].y ? open.points[index] : subscription.points[index];
+          <div class="oscris-chart-tooltip" role="presentation"
+               [style.left.%]="percent(top.x, chart.size.width)" [style.top.%]="percent(top.y, chart.size.height)">
+            <strong>{{ top.year }}</strong>
+            <span><span class="tooltip-dot open"></span>{{ 'oscris.person.output.open' | translate }}: <strong>{{ open.points[index].count }}</strong></span>
+            <span><span class="tooltip-dot subscription"></span>{{ 'oscris.person.output.subscription' | translate }}: <strong>{{ subscription.points[index].count }}</strong></span>
+          </div>
+        }
+
+        <table class="visually-hidden">
+          <caption>{{ 'oscris.person.output.description' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'oscris.person.output.year' | translate }}</th>
+              <th scope="col">{{ 'oscris.person.output.open' | translate }}</th>
+              <th scope="col">{{ 'oscris.person.output.subscription' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (point of open.points; track point.year; let i = $index) {
+              <tr><th scope="row">{{ point.year }}</th><td>{{ point.count }}</td><td>{{ subscription.points[i].count }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <ds-oscris-chart-legend [items]="legendItems"></ds-oscris-chart-legend>
+      <p class="oscris-output-source">{{ 'oscris.person.output.source' | translate }}</p>
+    </section>
+  }
+}

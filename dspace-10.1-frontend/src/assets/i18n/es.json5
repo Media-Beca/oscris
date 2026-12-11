@@ -8016,6 +8016,18 @@
 
   "oscris.person.metrics": "Resumen de investigación",
 
+  "oscris.person.output.title": "Publicaciones por año",
+
+  "oscris.person.output.open": "Acceso abierto",
+
+  "oscris.person.output.subscription": "Por suscripción",
+
+  "oscris.person.output.year": "Año",
+
+  "oscris.person.output.description": "Publicaciones por año del investigador: acceso abierto y por suscripción",
+
+  "oscris.person.output.source": "Fuente: OpenAlex",
+
   "oscris.person.projects": "Proyectos actuales",
 
   "oscris.person.documents": "Documentos destacados",

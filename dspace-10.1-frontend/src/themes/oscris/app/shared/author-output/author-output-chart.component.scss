@@ -1,0 +1,113 @@
+// Colores de las dos series con la paleta de la plataforma: teal (acceso abierto) y naranja (por suscripción).
+// En oscuro se aclaran para que contrasten con la superficie de la tarjeta.
+:host {
+  --oscris-chart-open: var(--oscris-color-groups);
+  --oscris-chart-subscription: var(--oscris-color-documents);
+  --oscris-legend-margin-top: 0.75rem;
+  --oscris-legend-font-size: 0.75rem;
+  --oscris-legend-swatch-size: 0.625rem;
+}
+
+:host-context([data-bs-theme="dark"]) {
+  --oscris-chart-open: #2dd4bf;
+  --oscris-chart-subscription: #fb923c;
+}
+
+// Misma tarjeta que las de "Resumen de investigación" (stat-card)
+.oscris-output-card {
+  padding: 1.25rem;
+  background-color: var(--oscris-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+
+  &.is-loading {
+    min-height: 18rem;
+    background-image: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.12), transparent);
+    background-size: 200% 100%;
+    animation: oscris-output-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes oscris-output-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oscris-output-card.is-loading {
+    animation: none;
+  }
+}
+
+.oscris-output-header {
+  margin-bottom: 0.75rem;
+}
+
+.oscris-output-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+
+.oscris-output-totals {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+
+  .total-open,
+  .total-subscription {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .total-open {
+    color: var(--oscris-chart-open);
+  }
+
+  .total-subscription {
+    color: var(--oscris-chart-subscription);
+  }
+}
+
+.oscris-chart-svg {
+  .series-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &.open { stroke: var(--oscris-chart-open); }
+    &.subscription { stroke: var(--oscris-chart-subscription); }
+  }
+
+  .series-point {
+    stroke: var(--oscris-surface);
+    stroke-width: 1.5;
+    transition: r 0.15s ease;
+
+    &.open { fill: var(--oscris-chart-open); }
+    &.subscription { fill: var(--oscris-chart-subscription); }
+  }
+}
+
+.tooltip-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.375rem;
+  border-radius: 50%;
+
+  &.open { background-color: var(--oscris-chart-open); }
+  &.subscription { background-color: var(--oscris-chart-subscription); }
+}
+
+.oscris-output-source {
+  margin: 0.5rem 0 0;
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--bs-secondary-color);
+}
