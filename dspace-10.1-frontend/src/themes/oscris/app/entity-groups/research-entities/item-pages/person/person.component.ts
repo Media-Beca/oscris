@@ -10,6 +10,11 @@ import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { Context } from '@dspace/core/shared/context.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { TranslateModule } from '@ngx-translate/core';
+import {
+  map,
+  Observable,
+  startWith,
+} from 'rxjs';
 
 import { PersonComponent as BaseComponent } from '../../../../../../../app/entity-groups/research-entities/item-pages/person/person.component';
 import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
@@ -17,7 +22,9 @@ import { listableObjectComponent } from '../../../../../../../app/shared/object-
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
 import { OscrisAffiliationsCardComponent } from '../../../../shared/affiliations/affiliations-card.component';
+import { OscrisAffiliationsService } from '../../../../shared/affiliations/affiliations.service';
 import { OscrisAuthorOutputChartComponent } from '../../../../shared/author-output/author-output-chart.component';
+import { OscrisCitationsCardComponent } from '../../../../shared/citations/citations-card.component';
 import { OscrisRelatedListComponent } from '../../../../shared/related-list/related-list.component';
 import { OscrisCvDownloadButtonComponent } from '../../../../shared/researcher-cv/cv-download-button.component';
 import { CvPersonInput } from '../../../../shared/researcher-cv/researcher-cv.service';
@@ -39,6 +46,7 @@ import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.
     DsoEditMenuComponent,
     OscrisAffiliationsCardComponent,
     OscrisAuthorOutputChartComponent,
+    OscrisCitationsCardComponent,
     OscrisCvDownloadButtonComponent,
     OscrisRelatedListComponent,
     OscrisStatCardComponent,
@@ -51,6 +59,13 @@ import { OscrisStatCardComponent } from '../../../../shared/stat-card/stat-card.
 export class PersonComponent extends BaseComponent implements OnInit {
 
   protected nameService = inject(DSONameService);
+  private readonly affiliationsService = inject(OscrisAffiliationsService);
+
+  /**
+   * Institución actual de la cabecera: la primera vigente de la trayectoria (ORCID u OpenAlex); si ninguna fuente la da,
+   * la de OSCRIS (person.affiliation.name). Empieza con la de OSCRIS (también en SSR) y se actualiza al conocerse.
+   */
+  currentAffiliation$: Observable<string | null>;
 
   name: string;
   jobTitle: string | null;
@@ -100,6 +115,10 @@ export class PersonComponent extends BaseComponent implements OnInit {
       : this.name ? `https://scholar.google.com/scholar?q=${encodeURIComponent(this.name)}` : null;
 
     this.openalexId = this.object.firstMetadataValue('dc.identifier.openalex')?.match(/A\d+/)?.[0] ?? null;
+    this.currentAffiliation$ = this.affiliationsService.byPerson$(this.orcid, this.openalexId).pipe(
+      map((list) => list?.find((a) => a.current)?.name ?? this.affiliation),
+      startWith(this.affiliation),
+    );
 
     this.documentsCount = this.object.allMetadataValues('relation.isPublicationOfAuthor').length;
     this.projectsCount = this.object.allMetadataValues('relation.isProjectOfPerson').length;

@@ -1,0 +1,49 @@
+@if (metrics() === undefined && openalexId()) {
+  <div class="oscris-citations is-loading" aria-hidden="true"></div>
+} @else if (metrics(); as m) {
+  <section class="oscris-citations" aria-labelledby="oscris-citations-title">
+    <header class="oscris-citations-header">
+      <h3 class="oscris-citations-title" id="oscris-citations-title">{{ 'oscris.citations.title' | translate }}</h3>
+      @if (scholarUrl(); as url) {
+        <a class="oscris-citations-scholar" [href]="url" target="_blank" rel="noopener">
+          <img src="assets/images/google-scholar.logo.icon.png" width="14" height="14" alt="" aria-hidden="true">
+          {{ 'oscris.citations.scholar' | translate }}
+          <span class="fas fa-arrow-up-right-from-square" aria-hidden="true"></span>
+        </a>
+      }
+    </header>
+
+    <table class="oscris-citations-table">
+      <thead>
+        <tr>
+          <th scope="col"><span class="visually-hidden">{{ 'oscris.citations.metric' | translate }}</span></th>
+          <th scope="col">{{ 'oscris.citations.total' | translate }}</th>
+          <th scope="col">{{ 'oscris.citations.since' | translate: { year: m.since } }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.key) {
+          <tr>
+            <th scope="row">{{ row.key | translate }}</th>
+            <td>{{ row.total | number }}</td>
+            <td>{{ row.recent | number }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (chart(); as model) {
+      <div class="oscris-citations-chart">
+        <ds-oscris-column-chart [model]="model" [description]="'oscris.citations.chart' | translate"
+                                valueKey="oscris.citations.citations"></ds-oscris-column-chart>
+      </div>
+    }
+
+    <p class="oscris-citations-source">
+      {{ 'oscris.citations.source' | translate }}
+      @if (approximate()) {
+        · {{ 'oscris.citations.approximate' | translate: { count: m.worksConsidered } }}
+      }
+    </p>
+  </section>
+}

@@ -17,8 +17,10 @@
 
     <div class="oscris-profile-summary">
       <h1 class="oscris-profile-name dont-break-out">{{ name }}</h1>
-      @if (jobTitle || affiliation) {
-        <p class="oscris-profile-job">{{ jobTitle }}@if (jobTitle && affiliation) {, }{{ affiliation }}</p>
+      <!-- Institución actual según la trayectoria (ORCID u OpenAlex); si no se conoce, la de OSCRIS -->
+      @let institution = (currentAffiliation$ | async) ?? affiliation;
+      @if (jobTitle || institution) {
+        <p class="oscris-profile-job">{{ jobTitle }}@if (jobTitle && institution) {, }{{ institution }}</p>
       }
       <div class="oscris-profile-links">
         @if (orcid) {
@@ -88,6 +90,9 @@
         @if (openalexId) {
           <!-- Publicaciones por año (acceso abierto / por suscripción) según OpenAlex -->
           <ds-oscris-author-output-chart class="d-block mt-3" [openalexId]="openalexId"></ds-oscris-author-output-chart>
+          <!-- Citado por: citas e índices h / i10 (OpenAlex, misma definición que Google Scholar) -->
+          <ds-oscris-citations-card class="d-block mt-3" [openalexId]="openalexId"
+                                    [scholarUrl]="scholarId ? scholarUrl : null"></ds-oscris-citations-card>
         }
       </section>
 
