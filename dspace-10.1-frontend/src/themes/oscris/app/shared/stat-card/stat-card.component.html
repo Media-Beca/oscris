@@ -1,4 +1,4 @@
-<div class="oscris-stat" [class.dark]="dark">
+<div class="oscris-stat" [class.dark]="dark" [style.--oscris-stat-color]="colorVar">
   <span class="oscris-stat-label">{{ label }}</span>
   <span class="oscris-stat-value" [class.text]="text">
     @if (icon && !dark) {

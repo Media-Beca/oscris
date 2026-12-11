@@ -29,6 +29,13 @@ export class OscrisStatCardComponent {
 
   @Input() dark = false;
 
+  /** Color de entidad del icono (documents | institutions | researchers | groups), el mismo que en las tarjetas KPI de la portada */
+  @Input() color?: 'documents' | 'institutions' | 'researchers' | 'groups';
+
+  get colorVar(): string | null {
+    return this.color ? `var(--oscris-color-${this.color})` : null;
+  }
+
   /** Texto pequeño bajo el valor cuando la tarjeta es un enlace ("Ver investigadores") */
   @Input() hint?: string;
 

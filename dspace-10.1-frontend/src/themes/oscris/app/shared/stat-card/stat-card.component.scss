@@ -59,9 +59,11 @@
   }
 }
 
+// Color de la entidad, como en las tarjetas KPI de la portada (--oscris-color-documents, -institutions, -groups...);
+// sin color, el teal de la plataforma. Antes era el rojo de error (--bs-danger), que no corresponde a ninguna entidad.
 .oscris-stat-value-icon {
   margin-right: 0.5rem;
-  color: var(--bs-danger);
+  color: var(--oscris-stat-color, var(--bs-primary));
 }
 
 .dark .oscris-stat-value {

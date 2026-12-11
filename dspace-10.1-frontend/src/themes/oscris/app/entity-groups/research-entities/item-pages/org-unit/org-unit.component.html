@@ -61,8 +61,9 @@
       </h2>
       <div class="oscris-stats-grid four">
         <a class="oscris-stat-link" routerLink="/search" [queryParams]="documentsParams">
+          <!-- Colores de entidad de las tarjetas KPI de la portada: documentos naranja, tesis azul, proyectos teal -->
           <ds-oscris-stat-card [label]="'oscris.stat.documents' | translate" [value]="documentsCount"
-                               icon="fa-file-lines"></ds-oscris-stat-card>
+                               icon="fa-file-lines" color="documents"></ds-oscris-stat-card>
         </a>
         <!-- Los perfiles no se listan en la ficha: la tarjeta abre su búsqueda -->
         <a class="oscris-stat-link" routerLink="/search" [queryParams]="profilesParams">
@@ -72,11 +73,11 @@
         </a>
         <a class="oscris-stat-link" routerLink="/search" [queryParams]="thesesParams">
           <ds-oscris-stat-card [label]="'oscris.stat.theses' | translate" [value]="thesesCount$ | async"
-                               icon="fa-graduation-cap"></ds-oscris-stat-card>
+                               icon="fa-graduation-cap" color="institutions"></ds-oscris-stat-card>
         </a>
         <a class="oscris-stat-link" routerLink="/search" [queryParams]="projectsParams">
           <ds-oscris-stat-card [label]="'oscris.stat.projects' | translate" [value]="projectsCount"
-                               icon="fa-diagram-project"></ds-oscris-stat-card>
+                               icon="fa-diagram-project" color="groups"></ds-oscris-stat-card>
         </a>
       </div>
     </section>
