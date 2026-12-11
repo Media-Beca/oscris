@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Relleno de logo de institución del tema OSCRIS: edificio con columnas en el teal de la plataforma y sin fondo. El
+     fondo lo pone la caja del logo (superficie de tarjeta), así se ve igual en modo claro y oscuro. Sustituye al
+     orgunit-placeholder.svg de DSpace (cuadro blanco con un diagrama gris). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" focusable="false" aria-hidden="true">
+  <g fill="#059994">
+    <!-- Frontón -->
+    <path d="M100 24 L176 64 L176 76 L24 76 L24 64 Z"/>
+    <!-- Columnas -->
+    <rect x="38" y="86" width="16" height="66" rx="3"/>
+    <rect x="74" y="86" width="16" height="66" rx="3"/>
+    <rect x="110" y="86" width="16" height="66" rx="3"/>
+    <rect x="146" y="86" width="16" height="66" rx="3"/>
+    <!-- Base escalonada -->
+    <rect x="28" y="158" width="144" height="10" rx="3"/>
+    <rect x="18" y="172" width="164" height="12" rx="3"/>
+  </g>
+  <!-- Óculo del frontón -->
+  <circle cx="100" cy="56" r="7" fill="#ffffff" fill-opacity="0.9"/>
+</svg>
