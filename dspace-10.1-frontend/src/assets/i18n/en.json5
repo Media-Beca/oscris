@@ -8092,6 +8092,10 @@
 
   "oscris.ocv.motto": "One CV. Open Standards. Endless Possibilities.",
 
+  "sorting.oscris.citations.DESC": "Most cited",
+
+  "sorting.oscris.works.DESC": "Most publications",
+
   "oscris.citations.title": "Cited by",
 
   "oscris.citations.scholar": "View on Google Scholar",

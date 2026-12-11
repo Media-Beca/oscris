@@ -133,6 +133,8 @@
   "oscris.cv.pdf.page": "Page",
   "oscris.cv.pdf.no-date": "n.d.",
   "oscris.ocv.motto": "One CV. Open Standards. Endless Possibilities.",
+  "sorting.oscris.citations.DESC": "Most cited",
+  "sorting.oscris.works.DESC": "Most publications",
   "sorting.score.DESC": "Relevance",
   "sorting.dc.date.issued.DESC": "Newest",
   "sorting.dc.date.issued.ASC": "Oldest",

@@ -44,23 +44,61 @@ import {
   SharedSearch,
 } from './shared-filter/shared-search.service';
 
+/** Campos de orden que se añadirán al backend (citas de OpenAlex y documentos en OSCRIS); aparecen cuando existan */
+export const SORT_CITATIONS = 'oscris.citations';
+export const SORT_WORKS = 'oscris.works';
+
 /**
- * Orden por defecto cuando no hay texto de búsqueda, por preferencia: el primero que ofrezca la configuración
- * (documentos: más recientes; investigadores: apellido; instituciones: nombre; proyectos: título).
- * Cuando existan "Más citado" / "Con más publicaciones" en el backend, irán al principio de esta lista.
+ * Opciones del selector "Ordenar por", en orden de utilidad para la cienciometría. Cada página muestra solo las que su
+ * configuración del backend admite (por campo; la dirección la fija esta lista). Quedan fuera, aunque el backend las
+ * ofrezca, las que no sirven al usuario: "Añadidos recientemente" (fecha de carga en OSCRIS, que solo refleja los
+ * lotes de importación) y las fechas de nacimiento y de fundación (sin datos).
+ *   Documentos:     Relevancia* · Más recientes · Más antiguos · Más citados · Título (A-Z)
+ *   Investigadores: Relevancia* · Con más publicaciones · Más citados · Apellido (A-Z) · Nombre (A-Z)
+ *   Instituciones:  Relevancia* · Con más publicaciones · Nombre (A-Z) · País (A-Z) · Ciudad (A-Z)
+ *   (* solo cuando hay texto de búsqueda)
+ */
+export const CURATED_SORTS: [string, SortDirection][] = [
+  ['score', SortDirection.DESC],
+  [SORT_WORKS, SortDirection.DESC],
+  ['dc.date.issued', SortDirection.DESC],
+  ['dc.date.issued', SortDirection.ASC],
+  [SORT_CITATIONS, SortDirection.DESC],
+  ['person.familyName', SortDirection.ASC],
+  ['person.givenName', SortDirection.ASC],
+  ['organization.legalName', SortDirection.ASC],
+  ['organization.address.addressCountry', SortDirection.ASC],
+  ['organization.address.addressLocality', SortDirection.ASC],
+  ['dc.title', SortDirection.ASC],
+];
+
+/**
+ * Orden por defecto sin texto de búsqueda, por preferencia: el primero que admita la configuración. Hoy: documentos,
+ * más recientes; investigadores, apellido; instituciones, nombre; proyectos, título. Con los campos nuevos: documentos,
+ * más citados; investigadores e instituciones, con más publicaciones.
  */
 export const BROWSE_SORTS: [string, SortDirection][] = [
+  [SORT_WORKS, SortDirection.DESC],
+  [SORT_CITATIONS, SortDirection.DESC],
   ['dc.date.issued', SortDirection.DESC],
   ['person.familyName', SortDirection.ASC],
   ['organization.legalName', SortDirection.ASC],
   ['dc.title', SortDirection.ASC],
 ];
 
-/** El primer orden de BROWSE_SORTS que ofrece la configuración, o undefined */
-export function pickBrowseSort(list: SortOptions[]): SortOptions | undefined {
-  return BROWSE_SORTS
-    .map(([field, direction]) => list.find((option) => option.field === field && option.direction === direction))
-    .find((option) => !!option);
+/** Opciones del selector: las de CURATED_SORTS que admite la configuración; Relevancia solo con texto de búsqueda */
+export function curateSortOptions(available: SortOptions[], withText: boolean): SortOptions[] {
+  const fields = new Set((available ?? []).map((option) => option.field));
+  return CURATED_SORTS
+    .filter(([field]) => fields.has(field) && (field !== 'score' || withText))
+    .map(([field, direction]) => new SortOptions(field, direction));
+}
+
+/** El primer orden de BROWSE_SORTS que admite la configuración, o undefined */
+export function pickBrowseSort(available: SortOptions[]): SortOptions | undefined {
+  const fields = new Set((available ?? []).map((option) => option.field));
+  const found = BROWSE_SORTS.find(([field]) => fields.has(field));
+  return found ? new SortOptions(found[0], found[1]) : undefined;
 }
 
 /** Hay texto que puntuar (no vacío ni el comodín "*") */
@@ -205,11 +243,13 @@ export class SearchComponent extends BaseComponent implements OnInit {
    * disponible de BROWSE_SORTS (más recientes, apellido, nombre, título) y "Relevancia" no se ofrece en el selector.
    */
   private withBrowseSort(searchOptions: PaginatedSearchOptions): PaginatedSearchOptions {
+    // Lo que admite la configuración (el componente base acaba de publicarlo); el selector muestra la lista curada
     const list: SortOptions[] = this.sortOptionsList$.value ?? [];
-    if (hasSearchText(searchOptions?.query)) {
+    const withText = hasSearchText(searchOptions?.query);
+    this.sortOptionsList$.next(curateSortOptions(list, withText));
+    if (withText) {
       return searchOptions;
     }
-    this.sortOptionsList$.next(list.filter((option) => option.field !== 'score'));
     const explicit = this.activatedRoute.snapshot.queryParamMap.has(`${this.paginationId}.sf`);
     if (explicit || searchOptions?.sort?.field !== 'score') {
       return searchOptions;

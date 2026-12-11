@@ -4,33 +4,58 @@ import {
 } from '@dspace/core/cache/models/sort-options.model';
 
 import {
+  curateSortOptions,
   hasSearchText,
   pickBrowseSort,
+  SORT_CITATIONS,
+  SORT_WORKS,
 } from './search.component';
 
-const sort = (field: string, direction: SortDirection) => new SortOptions(field, direction);
+const sort = (field: string, direction = SortDirection.DESC) => new SortOptions(field, direction);
+const labels = (list: SortOptions[]) => list.map((o) => `${o.field} ${o.direction}`);
 
-describe('browse sort (orden sin texto de búsqueda)', () => {
+// Lo que ofrece hoy el backend en cada configuración
+const publication = [sort('score'), sort('dc.title', SortDirection.ASC), sort('dc.date.issued'), sort('dc.date.accessioned')];
+const person = [sort('score'), sort('person.familyName', SortDirection.ASC), sort('person.givenName', SortDirection.ASC),
+  sort('person.birthDate'), sort('dc.date.accessioned')];
+const orgunit = [sort('score'), sort('organization.legalName', SortDirection.ASC), sort('organization.address.addressCountry', SortDirection.ASC),
+  sort('organization.address.addressLocality', SortDirection.ASC), sort('organization.foundingDate'), sort('dc.date.accessioned')];
+
+describe('sort options (orden cienciométrico)', () => {
   it('should only consider real text as a search', () => {
     expect(hasSearchText('coral')).toBeTrue();
     expect(hasSearchText('  ')).toBeFalse();
     expect(hasSearchText('*')).toBeFalse();
     expect(hasSearchText(null)).toBeFalse();
-    expect(hasSearchText(undefined)).toBeFalse();
   });
 
-  it('should pick the newest first for documents', () => {
-    const list = [sort('score', SortDirection.DESC), sort('dc.title', SortDirection.ASC), sort('dc.date.issued', SortDirection.DESC)];
-    expect(pickBrowseSort(list)).toEqual(sort('dc.date.issued', SortDirection.DESC));
+  it('should offer documents: newest, oldest, title; relevance only with text', () => {
+    expect(labels(curateSortOptions(publication, false))).toEqual(['dc.date.issued DESC', 'dc.date.issued ASC', 'dc.title ASC']);
+    expect(labels(curateSortOptions(publication, true))).toEqual(['score DESC', 'dc.date.issued DESC', 'dc.date.issued ASC', 'dc.title ASC']);
   });
 
-  it('should pick the last name for people, the name for institutions and the title for projects', () => {
-    expect(pickBrowseSort([sort('score', SortDirection.DESC), sort('person.familyName', SortDirection.ASC)]).field).toBe('person.familyName');
-    expect(pickBrowseSort([sort('score', SortDirection.DESC), sort('organization.legalName', SortDirection.ASC)]).field).toBe('organization.legalName');
-    expect(pickBrowseSort([sort('score', SortDirection.DESC), sort('dc.title', SortDirection.ASC)]).field).toBe('dc.title');
+  it('should drop the load date, birth date and founding date', () => {
+    const all = [...labels(curateSortOptions(person, true)), ...labels(curateSortOptions(orgunit, true))];
+    expect(all.some((l) => /accessioned|birthDate|foundingDate/.test(l))).toBeFalse();
+    expect(labels(curateSortOptions(person, false))).toEqual(['person.familyName ASC', 'person.givenName ASC']);
+    expect(labels(curateSortOptions(orgunit, false))).toEqual([
+      'organization.legalName ASC', 'organization.address.addressCountry ASC', 'organization.address.addressLocality ASC',
+    ]);
   });
 
-  it('should keep relevance when there is nothing better', () => {
-    expect(pickBrowseSort([sort('score', SortDirection.DESC)])).toBeUndefined();
+  it('should place citations and works where the scientometric order says once the backend has them', () => {
+    expect(labels(curateSortOptions([...publication, sort(SORT_CITATIONS)], false)))
+      .toEqual(['dc.date.issued DESC', 'dc.date.issued ASC', `${SORT_CITATIONS} DESC`, 'dc.title ASC']);
+    expect(labels(curateSortOptions([...person, sort(SORT_CITATIONS), sort(SORT_WORKS)], false)))
+      .toEqual([`${SORT_WORKS} DESC`, `${SORT_CITATIONS} DESC`, 'person.familyName ASC', 'person.givenName ASC']);
+  });
+
+  it('should pick a sensible default without text', () => {
+    expect(labels([pickBrowseSort(publication)])).toEqual(['dc.date.issued DESC']);
+    expect(labels([pickBrowseSort(person)])).toEqual(['person.familyName ASC']);
+    expect(labels([pickBrowseSort(orgunit)])).toEqual(['organization.legalName ASC']);
+    expect(labels([pickBrowseSort([...publication, sort(SORT_CITATIONS)])])).toEqual([`${SORT_CITATIONS} DESC`]);
+    expect(labels([pickBrowseSort([...person, sort(SORT_WORKS)])])).toEqual([`${SORT_WORKS} DESC`]);
+    expect(pickBrowseSort([sort('score')])).toBeUndefined();
   });
 });
