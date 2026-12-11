@@ -32,6 +32,10 @@ describe('mergeYears', () => {
     expect(years[11]).toEqual({ year: 2026, open: 3, subscription: 0 });
   });
 
+  it('should keep the whole history by default', () => {
+    expect(mergeYears(new Map([[1990, 1], [2026, 3]]), new Map()).length).toBe(37);
+  });
+
   it('should be empty without publications', () => {
     expect(mergeYears(new Map(), new Map())).toEqual([]);
   });

@@ -1,16 +1,10 @@
-// Colores de las dos series con la paleta de la plataforma: teal (acceso abierto) y naranja (por suscripción).
-// En oscuro se aclaran para que contrasten con la superficie de la tarjeta.
+// Los colores de las series (--oscris-chart-open / --oscris-chart-subscription) son globales: ver
+// styles/_theme_css_variable_overrides.scss y styles/_dark-mode.scss. El dibujo está en output-lines.component.
 :host {
-  --oscris-chart-open: var(--oscris-color-groups);
-  --oscris-chart-subscription: var(--oscris-color-documents);
+  display: block;
   --oscris-legend-margin-top: 0.75rem;
   --oscris-legend-font-size: 0.75rem;
   --oscris-legend-swatch-size: 0.625rem;
-}
-
-:host-context([data-bs-theme="dark"]) {
-  --oscris-chart-open: #2dd4bf;
-  --oscris-chart-subscription: #fb923c;
 }
 
 // Misma tarjeta que las de "Resumen de investigación" (stat-card)
@@ -41,7 +35,22 @@
 }
 
 .oscris-output-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 0.75rem;
+}
+
+.oscris-output-expand {
+  flex-shrink: 0;
+  margin: -0.375rem -0.5rem 0 0;
+  color: var(--bs-secondary-color);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bs-primary);
+  }
 }
 
 .oscris-output-title {
@@ -73,36 +82,12 @@
   }
 }
 
-.oscris-chart-svg {
-  .series-line {
-    fill: none;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    &.open { stroke: var(--oscris-chart-open); }
-    &.subscription { stroke: var(--oscris-chart-subscription); }
-  }
-
-  .series-point {
-    stroke: var(--oscris-surface);
-    stroke-width: 1.5;
-    transition: r 0.15s ease;
-
-    &.open { fill: var(--oscris-chart-open); }
-    &.subscription { fill: var(--oscris-chart-subscription); }
-  }
-}
-
-.tooltip-dot {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.375rem;
-  border-radius: 50%;
-
-  &.open { background-color: var(--oscris-chart-open); }
-  &.subscription { background-color: var(--oscris-chart-subscription); }
+// Vista ampliada (se pinta dentro de la ventana, fuera de la tarjeta)
+.oscris-output-expanded {
+  --oscris-legend-margin-top: 1rem;
+  --oscris-legend-font-size: 0.875rem;
+  --oscris-legend-swatch-size: 0.75rem;
+  padding: 1.5rem;
 }
 
 .oscris-output-source {

@@ -16,7 +16,7 @@ import {
 } from 'rxjs';
 
 const OPENALEX_WORKS = 'https://api.openalex.org/works';
-/** Años que se muestran como máximo (los más recientes), para que el gráfico se lea en la columna lateral */
+/** Años que muestra la tarjeta (los más recientes), para que el gráfico se lea en la columna lateral; la vista ampliada los muestra todos */
 export const MAX_YEARS = 12;
 
 /** Publicaciones de un año, separadas por tipo de acceso */
@@ -41,7 +41,7 @@ export class OscrisAuthorOutputService {
   private readonly cache = new Map<string, Observable<AuthorOutputYear[] | null>>();
 
   /**
-   * Emite los años con publicaciones (como mucho los últimos MAX_YEARS), una lista vacía si no tiene ninguna,
+   * Emite todos los años desde la primera hasta la última publicación, una lista vacía si no tiene ninguna,
    * o null si no se pudo consultar.
    * @param openalexAuthorId valor de dc.identifier.openalex de la persona ("https://openalex.org/A123" o "A123")
    */
@@ -83,9 +83,10 @@ export class OscrisAuthorOutputService {
 }
 
 /**
- * Une los dos recuentos en años consecutivos (del primero al último con publicaciones, como mucho `maxYears`).
+ * Une los dos recuentos en años consecutivos (del primero al último con publicaciones, como mucho los `maxYears` más
+ * recientes).
  */
-export function mergeYears(open: Map<number, number>, subscription: Map<number, number>, maxYears = MAX_YEARS): AuthorOutputYear[] {
+export function mergeYears(open: Map<number, number>, subscription: Map<number, number>, maxYears = Infinity): AuthorOutputYear[] {
   const years = [...open.keys(), ...subscription.keys()];
   if (!years.length) {
     return [];

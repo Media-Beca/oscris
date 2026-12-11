@@ -8028,6 +8028,10 @@
 
   "oscris.person.output.source": "Fuente: OpenAlex",
 
+  "oscris.person.output.expand": "Ver gráfico ampliado",
+
+  "oscris.person.output.close": "Cerrar",
+
   "oscris.person.projects": "Proyectos actuales",
 
   "oscris.person.documents": "Documentos destacados",

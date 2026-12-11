@@ -90,6 +90,33 @@ describe('OscrisAuthorOutputChartComponent', () => {
     expect(element('svg')).toBeNull();
   });
 
+  it('should show only the last 12 years in the card', () => {
+    data$ = of(Array.from({ length: 20 }, (_, i) => ({ year: 2007 + i, open: 1, subscription: 0 })));
+    render();
+
+    const rows = all('table tbody tr');
+    expect(rows.length).toBe(12);
+    expect(rows[0].children[0].textContent.trim()).toBe('2015');
+    expect(element('.total-open').textContent.trim()).toBe('12');
+  });
+
+  it('should open the whole history in a larger chart', () => {
+    data$ = of(Array.from({ length: 20 }, (_, i) => ({ year: 2007 + i, open: 1, subscription: i % 2 })));
+    render();
+
+    element('.oscris-output-expand').click();
+    fixture.detectChanges();
+
+    const dialog = document.querySelector('ngb-modal-window') as HTMLElement;
+    expect(dialog).toBeTruthy();
+    expect(dialog.querySelectorAll('table tbody tr').length).toBe(20);
+    expect(dialog.querySelector('svg').getAttribute('viewBox')).toBe('0 0 760 360');
+    expect(dialog.querySelector('.modal-header').textContent).toContain('2007–2026');
+
+    (dialog.querySelector('.btn-close') as HTMLElement).click();
+    fixture.detectChanges();
+  });
+
   it('should show nothing without publications or when OpenAlex fails', () => {
     data$ = of([]);
     render();

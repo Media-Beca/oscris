@@ -54,4 +54,9 @@
   --oscris-color-institutions: #5978ab;
   --oscris-color-researchers: #747780;
   --oscris-color-groups: #059994;
+
+  // Gráfico de publicaciones por año del investigador (acceso abierto / por suscripción). Globales porque la vista
+  // ampliada se abre en una ventana fuera de la ficha
+  --oscris-chart-open: var(--oscris-color-groups);
+  --oscris-chart-subscription: var(--oscris-color-documents);
 }

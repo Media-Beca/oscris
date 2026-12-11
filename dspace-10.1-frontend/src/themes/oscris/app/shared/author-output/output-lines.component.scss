@@ -1,0 +1,32 @@
+// Colores de las series: --oscris-chart-open y --oscris-chart-subscription (styles/_theme_css_variable_overrides.scss
+// y su versión aclarada en styles/_dark-mode.scss). Son globales porque la vista ampliada se abre fuera de la ficha.
+.oscris-chart-svg {
+  .series-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &.open { stroke: var(--oscris-chart-open); }
+    &.subscription { stroke: var(--oscris-chart-subscription); }
+  }
+
+  .series-point {
+    stroke: var(--oscris-surface);
+    stroke-width: 1.5;
+
+    &.open { fill: var(--oscris-chart-open); }
+    &.subscription { fill: var(--oscris-chart-subscription); }
+  }
+}
+
+.tooltip-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.375rem;
+  border-radius: 50%;
+
+  &.open { background-color: var(--oscris-chart-open); }
+  &.subscription { background-color: var(--oscris-chart-subscription); }
+}

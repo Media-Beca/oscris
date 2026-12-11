@@ -101,6 +101,8 @@
   "oscris.person.output.year": "Year",
   "oscris.person.output.description": "Researcher's publications per year: open access and subscription",
   "oscris.person.output.source": "Source: OpenAlex",
+  "oscris.person.output.expand": "View larger chart",
+  "oscris.person.output.close": "Close",
   "oscris.person.projects": "Current Projects",
   "oscris.person.documents": "Selected Documents",
   "oscris.orgunit.export": "Export to PDF",
