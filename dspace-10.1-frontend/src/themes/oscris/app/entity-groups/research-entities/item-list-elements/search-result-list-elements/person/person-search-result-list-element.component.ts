@@ -38,7 +38,7 @@ export interface PersonMeta {
 
 /**
  * Resultado de búsqueda de un perfil: tarjeta con avatar, nombre, cargo, una línea con país, institución e índices
- * h e i10 (OpenAlex, pedidos en lote para toda la página) y conteos de documentos, proyectos e instituciones.
+ * h e i10 (OpenAlex, pedidos en lote para toda la página) y el número de documentos.
  */
 @listableObjectComponent('PersonSearchResult', ViewMode.ListElement, Context.Any, 'oscris')
 @listableObjectComponent('PersonSearchResult', ViewMode.GridElement, Context.Any, 'oscris')
@@ -84,14 +84,6 @@ export class PersonSearchResultListElementComponent extends BaseComponent implem
 
   get documents(): number {
     return this.dso.allMetadataValues('relation.isPublicationOfAuthor').length;
-  }
-
-  get projects(): number {
-    return this.dso.allMetadataValues('relation.isProjectOfPerson').length;
-  }
-
-  get institutions(): number {
-    return this.dso.allMetadataValues('relation.isOrgUnitOfPerson').length;
   }
 
   /** Nombre del país en el idioma de la interfaz y bandera si es un país del Caribe de OSCRIS */
