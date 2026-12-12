@@ -1,1 +1,38 @@
-// Los estilos de las tarjetas de resultado viven en styles/_global-styles.scss
+// Los estilos de las tarjetas de resultado viven en styles/_global-styles.scss; aquí solo la línea de datos del perfil
+
+// País, institución e índices h / i10 bajo el nombre, en letra pequeña y separados por puntos
+.oscris-person-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--bs-secondary-color);
+}
+
+.oscris-person-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+
+  .fas {
+    font-size: 0.6875rem;
+    color: var(--bs-primary);
+  }
+}
+
+.oscris-person-flag {
+  flex-shrink: 0;
+  width: 16px;
+  height: 11px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--bs-border-color);
+}
+
+.oscris-person-meta-index strong {
+  color: var(--bs-body-color);
+}

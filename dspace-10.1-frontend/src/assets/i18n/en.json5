@@ -4194,7 +4194,7 @@
 
   "person.page.titleprefix": "Person: ",
 
-  "person.search.results.head": "Researchers",
+  "person.search.results.head": "Profiles",
 
   "person-relationships.search.results.head": "Person Search Results",
 
@@ -7894,7 +7894,7 @@
 
   "oscris.explore.documents": "Documents",
 
-  "oscris.explore.researchers": "Researchers",
+  "oscris.explore.researchers": "Profiles",
 
   "oscris.explore.theses": "Theses",
 
@@ -7920,7 +7920,7 @@
 
   "oscris.suggest.documents": "Documents",
 
-  "oscris.suggest.researchers": "Researchers",
+  "oscris.suggest.researchers": "Profiles",
 
   "oscris.suggest.institutions": "Institutions",
 
@@ -8092,6 +8092,12 @@
 
   "oscris.ocv.motto": "One CV. Open Standards. Endless Possibilities.",
 
+  "oscris.person.meta.h": "h-index",
+
+  "oscris.person.meta.i10": "i10",
+
+  "oscris.person.meta.indexes": "h-index and i10-index (OpenAlex)",
+
   "sorting.oscris.citations.DESC": "Most cited",
 
   "sorting.oscris.works.DESC": "Most publications",
@@ -8184,7 +8190,7 @@
 
   "oscris.orgunit.documents": "Recent Documents",
 
-  "oscris.orgunit.researchers": "Researchers",
+  "oscris.orgunit.researchers": "Profiles",
 
   "oscris.stat.documents": "Documents",
 
@@ -8198,7 +8204,7 @@
 
   "oscris.stat.location": "Location",
 
-  "oscris.stat.researchers": "Researchers",
+  "oscris.stat.researchers": "Profiles",
 
   "oscris.related-list.view-all": "View all",
 
@@ -8206,7 +8212,7 @@
 
   "oscris.search.publication.subtitle": "Browse documents, datasets, and reports across the region.",
 
-  "oscris.search.person.subtitle": "Find researchers and explore their work across the region.",
+  "oscris.search.person.subtitle": "Find researcher profiles and explore their work across the region.",
 
   "oscris.search.project.subtitle": "Explore ongoing and completed scientific initiatives across the region.",
 
@@ -8348,7 +8354,7 @@
 
   "oscris.admin.card.growth.note": "Documents, last full year vs previous",
 
-  "oscris.admin.card.researchers.title": "Researchers",
+  "oscris.admin.card.researchers.title": "Profiles",
 
   "oscris.admin.card.researchers.note": "Researcher profiles",
 
@@ -8396,7 +8402,7 @@
 
   "oscris.admin.card.documents.note-range": "Published in the chosen dates",
 
-  "oscris.chart.researchers": "Researchers",
+  "oscris.chart.researchers": "Profiles",
 
   "oscris.chart.legend": "Chart legend",
 
@@ -8896,7 +8902,7 @@
 
   "oscris.search.type.publication": "Documents",
 
-  "oscris.search.type.person": "Researchers",
+  "oscris.search.type.person": "Profiles",
 
   "oscris.search.type.orgunit": "Institutions",
 

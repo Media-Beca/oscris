@@ -17,6 +17,38 @@
           <span>{{ jobTitle }}</span>
         </p>
       }
+      <!-- País (bandera si es del Caribe), institución e índices h / i10 (OpenAlex) -->
+      @if (meta$ | async; as meta) {
+        @if (meta.country || meta.institution || meta.hIndex !== null) {
+          <p class="oscris-person-meta">
+            @if (meta.country) {
+              <span class="oscris-person-meta-item">
+                @if (meta.flag) {
+                  <img class="oscris-person-flag" [src]="meta.flag" width="16" height="11" alt="" aria-hidden="true">
+                } @else {
+                  <span class="fas fa-earth-americas" aria-hidden="true"></span>
+                }
+                {{ meta.country }}
+              </span>
+            }
+            @if (meta.institution) {
+              <span class="oscris-person-meta-item">
+                <span class="fas fa-building-columns" aria-hidden="true"></span>{{ meta.institution }}
+              </span>
+            }
+            @if (meta.hIndex !== null) {
+              <span class="oscris-person-meta-item oscris-person-meta-index"
+                    [attr.title]="'oscris.person.meta.indexes' | translate">
+                <span class="fas fa-chart-simple" aria-hidden="true"></span>
+                <span>{{ 'oscris.person.meta.h' | translate }} <strong>{{ meta.hIndex }}</strong></span>
+                @if (meta.i10Index !== null) {
+                  <span>· {{ 'oscris.person.meta.i10' | translate }} <strong>{{ meta.i10Index }}</strong></span>
+                }
+              </span>
+            }
+          </p>
+        }
+      }
     </div>
   </div>
 
