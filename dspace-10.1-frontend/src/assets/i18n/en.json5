@@ -5236,7 +5236,7 @@
 
   "sorting.lastModified.DESC": "Last modified Descending",
 
-  "sorting.person.familyName.ASC": "Last name (A-Z)",
+  "sorting.person.familyName.ASC": "Name (A-Z)",
 
   "sorting.person.familyName.DESC": "Surname Descending",
 

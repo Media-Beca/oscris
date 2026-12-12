@@ -144,7 +144,7 @@
   "sorting.dc.title.ASC": "Title (A-Z)",
   "sorting.dc.title.DESC": "Title (Z-A)",
   "sorting.dc.date.accessioned.DESC": "Recently added",
-  "sorting.person.familyName.ASC": "Last name (A-Z)",
+  "sorting.person.familyName.ASC": "Name (A-Z)",
   "sorting.person.givenName.ASC": "First name (A-Z)",
   "sorting.person.birthDate.DESC": "Date of birth (newest)",
   "oscris.citations.title": "Cited by",

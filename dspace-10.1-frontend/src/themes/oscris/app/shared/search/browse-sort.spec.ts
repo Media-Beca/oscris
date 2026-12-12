@@ -37,7 +37,8 @@ describe('sort options (orden cienciométrico)', () => {
   it('should drop the load date, birth date and founding date', () => {
     const all = [...labels(curateSortOptions(person, true)), ...labels(curateSortOptions(orgunit, true))];
     expect(all.some((l) => /accessioned|birthDate|foundingDate/.test(l))).toBeFalse();
-    expect(labels(curateSortOptions(person, false))).toEqual(['person.familyName ASC', 'person.givenName ASC']);
+    // El nombre de pila está vacío en todos los perfiles: no se ofrece
+    expect(labels(curateSortOptions(person, false))).toEqual(['person.familyName ASC']);
     expect(labels(curateSortOptions(orgunit, false))).toEqual([
       'organization.legalName ASC', 'organization.address.addressCountry ASC', 'organization.address.addressLocality ASC',
     ]);
@@ -47,7 +48,7 @@ describe('sort options (orden cienciométrico)', () => {
     expect(labels(curateSortOptions([...publication, sort(SORT_CITATIONS)], false)))
       .toEqual(['dc.date.issued DESC', 'dc.date.issued ASC', `${SORT_CITATIONS} DESC`, 'dc.title ASC']);
     expect(labels(curateSortOptions([...person, sort(SORT_CITATIONS), sort(SORT_WORKS)], false)))
-      .toEqual([`${SORT_WORKS} DESC`, `${SORT_CITATIONS} DESC`, 'person.familyName ASC', 'person.givenName ASC']);
+      .toEqual([`${SORT_WORKS} DESC`, `${SORT_CITATIONS} DESC`, 'person.familyName ASC']);
   });
 
   it('should pick a sensible default without text', () => {

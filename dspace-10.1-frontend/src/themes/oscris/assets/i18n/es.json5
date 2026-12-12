@@ -131,7 +131,7 @@
   "sorting.dc.title.ASC": "Título (A-Z)",
   "sorting.dc.title.DESC": "Título (Z-A)",
   "sorting.dc.date.accessioned.DESC": "Añadidos recientemente",
-  "sorting.person.familyName.ASC": "Apellido (A-Z)",
+  "sorting.person.familyName.ASC": "Nombre (A-Z)",
   "sorting.person.givenName.ASC": "Nombre (A-Z)",
   "sorting.person.birthDate.DESC": "Fecha de nacimiento (más reciente)",
   "oscris.citations.title": "Citado por",

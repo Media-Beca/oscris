@@ -52,9 +52,10 @@ export const SORT_WORKS = 'oscris.works';
  * Opciones del selector "Ordenar por", en orden de utilidad para la cienciometría. Cada página muestra solo las que su
  * configuración del backend admite (por campo; la dirección la fija esta lista). Quedan fuera, aunque el backend las
  * ofrezca, las que no sirven al usuario: "Añadidos recientemente" (fecha de carga en OSCRIS, que solo refleja los
- * lotes de importación) y las fechas de nacimiento y de fundación (sin datos).
+ * lotes de importación), las fechas de nacimiento y de fundación (sin datos) y el nombre de pila (person.givenName,
+ * vacío: la carga de OpenAlex guarda el nombre completo en person.familyName, que por eso se rotula "Nombre (A-Z)").
  *   Documentos:     Relevancia* · Más recientes · Más antiguos · Más citados · Título (A-Z)
- *   Investigadores: Relevancia* · Con más publicaciones · Más citados · Apellido (A-Z) · Nombre (A-Z)
+ *   Perfiles:       Relevancia* · Con más publicaciones · Más citados · Nombre (A-Z)
  *   Instituciones:  Relevancia* · Con más publicaciones · Nombre (A-Z) · País (A-Z) · Ciudad (A-Z)
  *   (* solo cuando hay texto de búsqueda)
  */
@@ -65,7 +66,6 @@ export const CURATED_SORTS: [string, SortDirection][] = [
   ['dc.date.issued', SortDirection.ASC],
   [SORT_CITATIONS, SortDirection.DESC],
   ['person.familyName', SortDirection.ASC],
-  ['person.givenName', SortDirection.ASC],
   ['organization.legalName', SortDirection.ASC],
   ['organization.address.addressCountry', SortDirection.ASC],
   ['organization.address.addressLocality', SortDirection.ASC],
