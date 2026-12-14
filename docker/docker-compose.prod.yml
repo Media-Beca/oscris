@@ -106,6 +106,13 @@ services:
       mail__P__server__P__password: ${MAIL_PASSWORD:-}
       mail__P__from__P__address: ${MAIL_FROM:-noreply@example.org}
       mail__P__extraproperties: ${MAIL_EXTRA_PROPERTIES:-}
+      # reCAPTCHA v2 ("No soy un robot") en el formulario de registro, contra bots. Desactivado salvo que el .env tenga
+      # RECAPTCHA_ENABLED=true y las claves del sitio (consola de Google reCAPTCHA, dominio oscris.oscaribbean.org)
+      registration__P__verification__P__enabled: ${RECAPTCHA_ENABLED:-false}
+      google__P__recaptcha__P__version: v2
+      google__P__recaptcha__P__mode: checkbox
+      google__P__recaptcha__P__key__P__site: ${RECAPTCHA_SITE_KEY:-}
+      google__P__recaptcha__P__key__P__secret: ${RECAPTCHA_SECRET_KEY:-}
     volumes:
       - assetstore:/dspace/assetstore
       # Filtros de búsqueda de OSCRIS: tras cambiarlos hay que reindexar (docs/DESPLIEGUE.md)
