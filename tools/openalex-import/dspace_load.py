@@ -56,21 +56,6 @@ COLLECTIONS = {
 }
 DB_CONTAINER = os.environ.get('DSPACE_DB_CONTAINER', 'oscris-dspacedb')
 DB_HOST = os.environ.get('DSPACE_DB_HOST')  # si existe, `psql` se conecta directo; si no, se usa `docker exec` en DB_CONTAINER
-SKIP_LINKS = os.environ.get('OSCRIS_SKIP_LINKS') == '1'  # carga rápida: omite el segundo paso de enlaces a instituciones
-
-
-def _pause_seconds():
-    value = os.environ.get('OSCRIS_PAUSE_SECONDS', '')
-    pause_file = HERE / 'out' / 'PAUSA'
-    if not value and pause_file.exists():
-        value = pause_file.read_text(encoding='utf-8').strip()
-    try:
-        return max(0, int(value))
-    except ValueError:
-        return 0
-
-
-PAUSE_SECONDS = _pause_seconds()  # pausa entre lotes para dejar respirar a DSpace/PostgreSQL
 
 
 def psql_argv(*options, stdin=False):
@@ -335,7 +320,7 @@ def run_import(csv_path, validate_only, silent):
     source = Path(csv_path)
     fieldnames, rows, pending = pending_rows(source)
     print(f'{source.name}: {len(rows)} filas; {len(rows) - len(pending)} ya existen en DSpace (se omiten); {len(pending)} por cargar')
-    if not pending and (validate_only or SKIP_LINKS or links_done(source)):
+    if not pending and (validate_only or links_done(source)):
         return 0
     dspace = connect()
     if pending:
@@ -363,35 +348,26 @@ def run_import(csv_path, validate_only, silent):
             return 1
     if validate_only:
         return 0
-    if SKIP_LINKS:
-        print('Enlaces a instituciones omitidos (OSCRIS_SKIP_LINKS=1)', flush=True)
-        return 0
     return add_links(source, rows, dspace)
 
 
-BATCH_NAME = re.compile(r'^lote-(\d+)\.csv$')
+BATCH_NAME = re.compile(r'^lote-\d+\.csv$')
 
 
 def batch_pending(file):
     """¿Falta algo por cargar de este lote (filas, o los enlaces a instituciones)?"""
-    return bool(pending_rows(file)[2]) or (not SKIP_LINKS and not links_done(file))
+    return bool(pending_rows(file)[2]) or not links_done(file)
 
 
 def next_batches(directory, count):
     # Solo `lote-NN.csv`: las copias temporales (`*.pendiente.csv`, `*.enlaces.csv`) que deje un corte no son lotes
-    def lote_num(path):
-        match = BATCH_NAME.match(path.name)
-        return int(match.group(1)) if match else 10**9
-    files = sorted((f for f in Path(directory).glob('lote-*.csv') if BATCH_NAME.match(f.name)), key=lote_num)
+    files = sorted(f for f in Path(directory).glob('lote-*.csv') if BATCH_NAME.match(f.name))
     if not files:
         raise SystemExit(f'No hay lotes lote-*.csv en {directory}')
     loaded = 0
     for number, file in enumerate(files, start=1):
         if not batch_pending(file):
             continue
-        if PAUSE_SECONDS:
-            print(f'Pausa de {PAUSE_SECONDS}s antes del lote {number}...', flush=True)
-            time.sleep(PAUSE_SECONDS)
         print(f'=== Lote {number}/{len(files)} ({file.name}) ===', flush=True)
         if run_import(file, validate_only=False, silent=True) != 0:
             print('El lote FALLÓ: no se sigue con los demás. Lo ya guardado (tandas de 100 filas) está completo; '
