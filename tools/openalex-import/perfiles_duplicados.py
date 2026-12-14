@@ -60,7 +60,7 @@ NOT_PERSON = re.compile(
 def copy_rows(query):
     """Filas de una consulta (COPY ... CSV), leídas en streaming para no cargar todo el texto en memoria."""
     process = subprocess.Popen(psql_argv('-q', '-c', f'copy ({query}) to stdout with csv'),
-                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8', newline='')
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
     yield from csv.reader(process.stdout)
     if process.wait() != 0:
         raise SystemExit(f'Error consultando la base de datos: {process.stderr.read()[:300]}')
