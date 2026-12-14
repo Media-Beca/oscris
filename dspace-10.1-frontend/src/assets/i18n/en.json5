@@ -1879,7 +1879,6 @@
   "dso-selector.no-results": "No {{ type }} found",
 
   "dso-selector.placeholder": "Search for {{ type }}",
-
   "dso-selector.placeholder.type.community": "country",
 
   "dso-selector.placeholder.type.collection": "collection",
@@ -4937,9 +4936,7 @@
   "search.filters.filter.creativeDatePublished.label": "Search date published",
 
   "search.filters.filter.creativeDatePublished.min.label": "Start",
-
   "search.filters.filter.creativeDatePublished.max.label": "End",
-
   "search.filters.filter.creativeWorkEditor.head": "Editor",
 
   "search.filters.filter.creativeWorkEditor.placeholder": "Editor",
@@ -4963,11 +4960,9 @@
   "search.filters.filter.dateIssued.max.placeholder": "Maximum Date",
 
   "search.filters.filter.dateIssued.max.label": "End",
-
   "search.filters.filter.dateIssued.min.placeholder": "Minimum Date",
 
   "search.filters.filter.dateIssued.min.label": "Start",
-
   "search.filters.filter.dateSubmitted.head": "Date submitted",
 
   "search.filters.filter.dateSubmitted.placeholder": "Date submitted",
@@ -5051,9 +5046,7 @@
   "search.filters.filter.organizationFoundingDate.label": "Search date founded",
 
   "search.filters.filter.organizationFoundingDate.min.label": "Start",
-
   "search.filters.filter.organizationFoundingDate.max.label": "End",
-
   "search.filters.filter.scope.head": "Scope",
 
   "search.filters.filter.scope.placeholder": "Scope filter",
@@ -8926,4 +8919,51 @@
 
   "oscris.browse.institutions.subtitle": "Total institutions",
 
+  "search.filters.itemtype.Journal Article": "Journal Article",
+
+  "search.filters.itemtype.Review": "Review",
+
+  "search.filters.itemtype.Book Chapter": "Book Chapter",
+
+  "search.filters.itemtype.Conference Paper": "Conference Paper",
+
+  "search.filters.itemtype.Preprint": "Preprint",
+
+  "search.filters.itemtype.Conference Abstract": "Conference Abstract",
+
+  "search.filters.itemtype.Editorial": "Editorial",
+
+  "search.filters.itemtype.Book Review": "Book Review",
+
+  "search.filters.itemtype.Reference Entry": "Reference Entry",
+
+  "search.filters.itemtype.Other": "Other",
+
+  "search.filters.itemtype.Book": "Book",
+
+  "search.filters.itemtype.Dataset": "Dataset",
+
+  "search.filters.itemtype.Letter": "Letter",
+
+  "search.filters.itemtype.Erratum": "Erratum",
+
+  "search.filters.itemtype.Report": "Report",
+
+  "search.filters.itemtype.Paratext": "Paratext",
+
+  "search.filters.itemtype.Peer Review": "Peer Review",
+
+  "search.filters.itemtype.Thesis": "Thesis",
+
+  "search.filters.itemtype.Supplementary Materials": "Supplementary Materials",
+
+  "search.filters.itemtype.Data Paper": "Data Paper",
+
+  "search.filters.itemtype.Standard": "Standard",
+
+  "search.filters.itemtype.Software": "Software",
+
+  "search.filters.itemtype.Retraction": "Retraction",
+
+  "search.filters.itemtype.Software Paper": "Software Paper",
 }

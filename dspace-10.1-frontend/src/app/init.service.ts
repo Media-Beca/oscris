@@ -24,6 +24,7 @@ import { isAuthenticationBlocking } from '@dspace/core/auth/selectors';
 import { CorrelationIdService } from '@dspace/core/correlation-id/correlation-id.service';
 import { LAZY_DATA_SERVICES } from '@dspace/core/data-services-map';
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
+import { HreflangService } from '@dspace/core/locale/hreflang.service';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { HeadTagService } from '@dspace/core/metadata/head-tag.service';
 import { DYNAMIC_FORM_CONTROL_MAP_FN } from '@ng-dynamic-forms/core';
@@ -64,6 +65,9 @@ export abstract class InitService {
    * @protected
    */
   protected static NGRX_STATE = makeStateKey('NGRX_STATE');
+
+  /** OSCRIS: <link rel="alternate" hreflang> tags (es/en/fr) for search engines */
+  protected hreflangService = inject(HreflangService);
 
   protected constructor(
     protected store: Store<AppState>,
@@ -212,6 +216,7 @@ export abstract class InitService {
    */
   protected initRouteListeners(): void {
     this.headTagService.listenForRouteChange();
+    this.hreflangService.listenForRouteChange();
     this.breadcrumbsService.listenForRouteChanges();
     this.themeService.listenForRouteChanges();
   }

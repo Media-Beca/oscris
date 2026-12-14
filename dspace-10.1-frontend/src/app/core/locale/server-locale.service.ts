@@ -49,6 +49,15 @@ export class ServerLocaleService extends LocaleService {
   }
 
   /**
+   * OSCRIS: on the server the query string comes from the Express request
+   */
+  protected currentUrlSearch(): string {
+    const url: string = (this.req as any)?.originalUrl || (this.req as any)?.url || '';
+    const index = url.indexOf('?');
+    return index >= 0 ? url.substring(index) : '';
+  }
+
+  /**
    * Get the languages list of the user in Accept-Language format
    *
    * @returns {Observable<string[]>}

@@ -119,6 +119,29 @@ describe('LocaleService', () => {
     spyOnSet = spyOn(cookieService, 'set');
   });
 
+  describe('language from the URL (?lang=)', () => {
+    it('should accept an active language', () => {
+      expect(serviceAsAny.activeLanguageFromQuery('?lang=fr')).toBe('fr');
+      expect(serviceAsAny.activeLanguageFromQuery('?a=1&lang=DE&b=2')).toBe('de');
+    });
+
+    it('should ignore inactive, unknown or missing languages', () => {
+      expect(serviceAsAny.activeLanguageFromQuery('?lang=disabled')).toBeUndefined();
+      expect(serviceAsAny.activeLanguageFromQuery('?lang=xx')).toBeUndefined();
+      expect(serviceAsAny.activeLanguageFromQuery('?slang=fr')).toBeUndefined();
+      expect(serviceAsAny.activeLanguageFromQuery('')).toBeUndefined();
+    });
+
+    it('should take precedence over the cookie', (done) => {
+      spyOn(serviceAsAny, 'currentUrlSearch').and.returnValue('?lang=fr');
+      spyOnGet.and.returnValue('de');
+      service.getCurrentLanguageCode().subscribe((lang) => {
+        expect(lang).toBe('fr');
+        done();
+      });
+    });
+  });
+
   describe('getCurrentLanguageCode', () => {
     let testScheduler: TestScheduler;
 

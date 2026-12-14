@@ -76,6 +76,11 @@ export class LocaleService implements OnDestroy {
    * @returns {Observable<string>} The language code
    */
   getCurrentLanguageCode(): Observable<string> {
+    // OSCRIS: an explicit ?lang=xx in the URL wins (one URL per language for search engines / hreflang)
+    const urlLang = this.getLanguageCodeFromUrl();
+    if (urlLang) {
+      return of(urlLang);
+    }
     // Attempt to get the language from a cookie
     const lang = this.getLanguageCodeFromCookie();
     if (isEmpty(lang) || this.appConfig.languages.find((langConfig: LangConfig) => langConfig.code === lang && langConfig.active) === undefined) {
@@ -158,6 +163,30 @@ export class LocaleService implements OnDestroy {
   }
 
   /**
+   * OSCRIS: active language requested with the `lang` query parameter of the current URL, if any
+   */
+  getLanguageCodeFromUrl(): string | undefined {
+    return this.activeLanguageFromQuery(this.currentUrlSearch());
+  }
+
+  /**
+   * Query string ("?a=b") of the URL being rendered
+   */
+  protected currentUrlSearch(): string {
+    try {
+      return this.document?.location?.search || '';
+    } catch {
+      return '';
+    }
+  }
+
+  protected activeLanguageFromQuery(search: string): string | undefined {
+    const match = /[?&]lang=([a-zA-Z-]{2,10})(?:&|#|$)/.exec(search || '');
+    const code = match?.[1]?.toLowerCase();
+    return code && this.appConfig.languages.some((l: LangConfig) => l.code === code && l.active) ? code : undefined;
+  }
+
+  /**
    * Set the language currently used
    *
    * @param lang
@@ -174,6 +203,10 @@ export class LocaleService implements OnDestroy {
    *  The language to set, if it's not provided retrieve default one
    */
   setCurrentLanguageCode(lang?: string): void {
+    if (isEmpty(lang) && this.getLanguageCodeFromUrl()) {
+      // OSCRIS: remember the language requested in the URL for the rest of the visit
+      lang = this.getLanguageCodeFromUrl();
+    }
     if (isEmpty(lang)) {
       this.subs.push(this.getCurrentLanguageCode().subscribe(curLang => {
         lang = curLang;
