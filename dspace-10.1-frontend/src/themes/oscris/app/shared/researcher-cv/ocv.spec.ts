@@ -19,7 +19,7 @@ const input = (): OcvInput => ({
   orcid: '0000-0002-3778-9039',
   scholarId: 'Lx3bgJgAAAAJ',
   openalexId: 'A5047882416',
-  profileUrl: 'https://oscris.oscaribbean.org/handle/123456789/2648',
+  profileUrl: 'https://oscris.org/handle/123456789/2648',
   affiliations: [
     { name: 'Instituto Tecnológico de Santo Domingo', role: 'Coordinadora', start: 2020, end: null, current: true,
       ror: 'https://ror.org/047st1n79', ringgold: '37543', country: 'DO' },
@@ -28,7 +28,7 @@ const input = (): OcvInput => ({
   affiliationsSource: 'orcid',
   works: [
     { title: 'Open work', year: 2024, authors: ['A', 'B'], source: 'Journal', doi: 'https://doi.org/10.1/abc', openalexId: 'W1', openAccess: true, url: null },
-    { title: 'Closed work', year: 2019, authors: ['A'], source: null, doi: null, openalexId: null, openAccess: false, url: 'https://oscris.oscaribbean.org/handle/1/2' },
+    { title: 'Closed work', year: 2019, authors: ['A'], source: null, doi: null, openalexId: null, openAccess: false, url: 'https://oscris.org/handle/1/2' },
     { title: 'Unknown', year: null, authors: [], source: null, doi: null, openalexId: null, openAccess: null, url: null },
   ],
   worksTotal: 3,
@@ -76,7 +76,7 @@ describe('OCV (JSON-LD)', () => {
     expect(works[0].identifier[0]).toEqual({ '@type': 'PropertyValue', propertyID: 'DOI', value: '10.1/abc' });
     expect(works[0].isAccessibleForFree).toBeTrue();
     expect(works[0]['ocv:accessRights']).toBe(COAR_ACCESS.open);
-    expect(works[1]['@id']).toBe('https://oscris.oscaribbean.org/handle/1/2');
+    expect(works[1]['@id']).toBe('https://oscris.org/handle/1/2');
     expect(works[1]['ocv:accessRights']).toBe(COAR_ACCESS.metadataOnly);
     expect(works[2]['ocv:accessRights']).toBeUndefined();
     expect(works[2].isAccessibleForFree).toBeUndefined();

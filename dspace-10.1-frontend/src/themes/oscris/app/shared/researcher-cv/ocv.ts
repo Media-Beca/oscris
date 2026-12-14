@@ -141,7 +141,7 @@ export function buildOcv(input: OcvInput): Record<string, unknown> {
         'ocv:indicatorsSource': 'OpenAlex',
       } : {}),
     },
-    'ocv:generatedBy': { '@type': 'SoftwareApplication', name: 'OSCRIS', url: 'https://oscris.oscaribbean.org' },
+    'ocv:generatedBy': { '@type': 'SoftwareApplication', name: 'OSCRIS', url: 'https://oscris.org' },
     dateCreated: input.generatedAt.toISOString(),
     inLanguage: input.language,
   };

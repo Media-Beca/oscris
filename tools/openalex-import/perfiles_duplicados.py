@@ -45,9 +45,9 @@ sys.path.insert(0, str(HERE))
 from dspace_load import psql_argv  # noqa: E402
 from openalex_prepare import name_key  # noqa: E402
 
-SITE = 'https://oscris.oscaribbean.org'
+SITE = 'https://oscris.org'
 ORCID_API = 'https://pub.orcid.org/v3.0'
-USER_AGENT = 'OSCRIS-dedup/0.1 (+https://oscris.oscaribbean.org)'
+USER_AGENT = 'OSCRIS-dedup/0.1 (+https://oscris.org)'
 PARTICLES = {'de', 'del', 'la', 'las', 'los', 'y', 'e', 'da', 'do', 'dos', 'das', 'van', 'von', 'der', 'di', 'le'}
 MAX_BLOCK = 3000  # bloques más grandes (p. ej. "j rodriguez") se recortan: demasiadas parejas sin señal
 NOT_PERSON = re.compile(

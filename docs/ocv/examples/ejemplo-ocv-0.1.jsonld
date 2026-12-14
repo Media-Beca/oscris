@@ -19,7 +19,7 @@
     "Cambio climático",
     "Caribe"
   ],
-  "url": "https://oscris.oscaribbean.org/entities/person/00000000-0000-0000-0000-000000000000",
+  "url": "https://oscris.org/entities/person/00000000-0000-0000-0000-000000000000",
   "identifier": [
     {
       "@type": "PropertyValue",
@@ -115,7 +115,7 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "@id": "https://oscris.oscaribbean.org/handle/123456789/0",
+      "@id": "https://oscris.org/handle/123456789/0",
       "name": "Monitoreo de pastos marinos en la costa sur",
       "datePublished": "2021",
       "author": [
@@ -128,7 +128,7 @@
         "@type": "Periodical",
         "name": "Revista Ejemplo de Ciencias del Mar"
       },
-      "url": "https://oscris.oscaribbean.org/handle/123456789/0",
+      "url": "https://oscris.org/handle/123456789/0",
       "isAccessibleForFree": false,
       "ocv:accessRights": "http://purl.org/coar/access_right/c_14cb"
     }
@@ -144,7 +144,7 @@
   "ocv:generatedBy": {
     "@type": "SoftwareApplication",
     "name": "OSCRIS",
-    "url": "https://oscris.oscaribbean.org"
+    "url": "https://oscris.org"
   },
   "dateCreated": "2026-12-11T12:00:00.000Z",
   "inLanguage": "es"

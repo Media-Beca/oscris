@@ -26,7 +26,7 @@ const data = (publications = 2): CvData => ({
   ],
   orcid: '0000-0002-3778-9039',
   scholarUrl: 'https://scholar.google.com/citations?user=Lx3bgJgAAAAJ',
-  profileUrl: 'https://oscris.oscaribbean.org/handle/123456789/2648',
+  profileUrl: 'https://oscris.org/handle/123456789/2648',
   email: null,
   description: 'Investigadora en educación.',
   keywords: ['Educación', 'Aprendizaje activo'],
