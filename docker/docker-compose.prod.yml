@@ -25,6 +25,7 @@ volumes:
   pgdata:
   solr_data:
   assetstore:
+  sitemaps:
   caddy_data:
   caddy_config:
 
@@ -115,6 +116,8 @@ services:
       google__P__recaptcha__P__key__P__secret: ${RECAPTCHA_SECRET_KEY:-}
     volumes:
       - assetstore:/dspace/assetstore
+      # Sitemaps (DSpace + OSCRIS en tres idiomas): persistentes para no perderlos al recrear el contenedor
+      - sitemaps:/dspace/sitemaps
       # Filtros de búsqueda de OSCRIS: tras cambiarlos hay que reindexar (docs/DESPLIEGUE.md)
       - ./dspace-config/discovery.xml:/dspace/config/spring/api/discovery.xml:ro
     networks: [internal]
