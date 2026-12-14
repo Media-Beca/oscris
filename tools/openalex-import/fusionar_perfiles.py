@@ -35,8 +35,9 @@ AUTHOR, ORG_OF_PUB, ORG_OF_PERSON = 'isAuthorOfPublication', 'isOrgUnitOfPublica
 
 
 def send(dspace, method, path, body=None, content_type='application/json'):
-    """Petición REST con cuerpo arbitrario (uri-list, json-patch); reintenta una vez si DSpace renueva el token CSRF."""
-    for attempt in range(2):
+    """Petición REST con cuerpo arbitrario (uri-list, json-patch). Reintenta si DSpace renueva el token CSRF o si la
+    sesión caducó (401: el token dura ~30 min; se vuelve a iniciar sesión)."""
+    for attempt in range(3):
         headers = {'Authorization': f'Bearer {dspace.token}'}
         if dspace.xsrf:
             headers['X-XSRF-TOKEN'] = dspace.xsrf
@@ -53,7 +54,10 @@ def send(dspace, method, path, body=None, content_type='application/json'):
         except urllib.error.HTTPError as error:
             dspace.xsrf = error.headers.get('DSPACE-XSRF-TOKEN') or dspace.xsrf
             detail = error.read(400).decode('utf-8', 'replace')
-            if error.code == 403 and 'CSRF' in detail.upper() and attempt == 0:
+            if error.code == 403 and 'CSRF' in detail.upper() and attempt < 2:
+                continue
+            if error.code == 401 and attempt < 2:
+                dspace.__dict__.update(connect().__dict__)
                 continue
             raise RuntimeError(f'HTTP {error.code} en {method} {path}: {detail[:200]}')
 
@@ -197,6 +201,9 @@ def main():
                 stats['fusionadas'] += 1
                 log.writerow(['fusionada' if args.aplicar else 'simulada', row['nivel'], names[0], main_, names[1], dup, detail])
             except (RuntimeError, SystemExit) as error:
+                if f'HTTP 404 en GET /core/items/{dup}' in str(error):   # ya fusionado en una ejecución anterior
+                    stats['ya fusionadas antes'] += 1
+                    continue
                 stats['no fusionadas'] += 1
                 log.writerow(['error', row['nivel'], names[0], main_, names[1], dup, str(error)])
             log_handle.flush()
