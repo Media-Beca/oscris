@@ -163,6 +163,11 @@ services:
       # Caché de páginas para bots (SSR): por defecto 1.000 páginas en memoria POR proceso; con Google rastreando el
       # sitemap hacía crecer cada proceso a 3+ GB y el servidor se quedaba sin memoria (15-dic-2026)
       DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: "150"
+      # Caché SSR para visitantes anónimos (desactivada por defecto): la portada tarda ~30 s en renderizarse; con esto
+      # se sirve al instante y sus datos tienen como mucho 10 min de antigüedad. Los usuarios con sesión no la usan.
+      DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: "100"
+      DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_TIMETOLIVE: "600000"
+      DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_ALLOWSTALE: "true"
     # PM2: 3 procesos, máx. ~1 GB de heap y reinicio automático de un proceso si pasa de 1,2 GB (los demás siguen sirviendo)
     volumes:
       - ./dspace-ui.prod.json:/app/dspace-ui.json:ro
