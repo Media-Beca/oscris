@@ -1,0 +1,14 @@
+{
+  "apps": [
+    {
+      "name": "dspace-ui",
+      "cwd": "/app",
+      "script": "dist/server/main.js",
+      "instances": 3,
+      "exec_mode": "cluster",
+      "node_args": "--max-old-space-size=1024",
+      "max_memory_restart": "1200M",
+      "kill_timeout": 5000
+    }
+  ]
+}
