@@ -22,6 +22,38 @@ Disallow: /entities/*?f
 Disallow: /collections/*?f
 Disallow: /communities/*?spc.page
 
+# OSCRIS: duplicate views of the same record (full metadata, signposting linksets) cost a full server-side render
+Disallow: /entities/*/full
+Disallow: /items/*/full
+Disallow: /signposting/
+
+##########################
+# OSCRIS: AI training crawlers are not allowed (15-dic-2026: they saturated the server).
+# Search engines (Googlebot, Bingbot...) and real-time AI search/user agents (OAI-SearchBot, ChatGPT-User) stay allowed.
+##########################
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: meta-externalagent
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: Timpibot
+User-agent: AI2Bot
+User-agent: PetalBot
+Disallow: /
+
 # Optionally uncomment the following line ONLY if sitemaps are working
 # and you have verified that your site is being indexed correctly.
 # Disallow: /browse/*
