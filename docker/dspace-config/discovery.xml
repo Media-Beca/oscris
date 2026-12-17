@@ -313,6 +313,8 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortWorks"/>
+                        <ref bean="sortCitations"/>
                         <ref bean="sortTitle" />
                         <ref bean="sortDateIssued" />
                         <ref bean="sortDateAccessioned"/>
@@ -1591,6 +1593,7 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortCitations"/>
                         <ref bean="sortTitle" />
                         <ref bean="sortDateIssued" />
                         <ref bean="sortDateAccessioned"/>
@@ -1662,6 +1665,7 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortCitations"/>
                         <ref bean="sortTitle" />
                         <ref bean="sortDateIssued" />
                         <ref bean="sortDateAccessioned"/>
@@ -1865,6 +1869,8 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortWorks"/>
+                        <ref bean="sortCitations"/>
                         <ref bean="sortFamilyName"/>
                         <ref bean="sortGivenName"/>
                         <ref bean="sortBirthDate"/>
@@ -1928,6 +1934,8 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortWorks"/>
+                        <ref bean="sortCitations"/>
                         <ref bean="sortFamilyName"/>
                         <ref bean="sortGivenName"/>
                         <ref bean="sortBirthDate"/>
@@ -2102,6 +2110,8 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortWorks"/>
+                        <ref bean="sortCitations"/>
                         <ref bean="sortOrganizationLegalName"/>
                         <ref bean="sortOrganizationAddressCountry"/>
                         <ref bean="sortOrganizationAddressLocality"/>
@@ -2167,6 +2177,8 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
+                        <ref bean="sortWorks"/>
+                        <ref bean="sortCitations"/>
                         <ref bean="sortOrganizationLegalName"/>
                         <ref bean="sortOrganizationAddressCountry"/>
                         <ref bean="sortOrganizationAddressLocality"/>
@@ -4062,6 +4074,16 @@
     </bean>
 
     <!--Sort properties-->
+    <!-- OSCRIS: orden por citas y por número de publicaciones (OpenAlex), en texto con ceros a la izquierda -->
+    <bean id="sortCitations" class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="oscris.citations"/>
+        <property name="defaultSortOrder" value="desc"/>
+    </bean>
+    <bean id="sortWorks" class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="oscris.works"/>
+        <property name="defaultSortOrder" value="desc"/>
+    </bean>
+
     <bean id="sortScore" class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
         <property name="defaultSortOrder" value="desc"/>
     </bean>
