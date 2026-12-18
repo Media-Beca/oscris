@@ -1,10 +1,30 @@
 <div class="oscris-doc-metrics">
+  <!-- Orden: Citado (OpenAlex) · Visto · Descargado · tipo de acceso · altmétricas · Cómo citar -->
+  @let citations = citations$ | async;
+  @if (citations !== null) {
+    <span class="oscris-doc-stat oscris-doc-citations" [title]="'oscris.metrics.citations.source' | translate">
+      <span class="fas fa-quote-left" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ 'oscris.metrics.citations' | translate }}:</span>
+      {{ citations }}
+      <span class="oscris-doc-source">{{ 'oscris.metrics.citations.provider' | translate }}</span>
+    </span>
+  }
+
   @let views = views$ | async;
   @if (views !== null) {
-    <span class="oscris-doc-views" [title]="'oscris.metrics.views' | translate">
+    <span class="oscris-doc-stat oscris-doc-views" [title]="'oscris.metrics.views' | translate">
       <span class="fas fa-eye" aria-hidden="true"></span>
       <span class="visually-hidden">{{ 'oscris.metrics.views' | translate }}:</span>
       {{ views }}
+    </span>
+  }
+
+  @let downloads = downloads$ | async;
+  @if (downloads !== null) {
+    <span class="oscris-doc-stat oscris-doc-downloads" [title]="'oscris.metrics.downloads' | translate">
+      <span class="fas fa-download" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ 'oscris.metrics.downloads' | translate }}:</span>
+      {{ downloads }}
     </span>
   }
 

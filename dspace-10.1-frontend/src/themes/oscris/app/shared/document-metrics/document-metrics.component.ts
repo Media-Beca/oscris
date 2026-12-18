@@ -37,7 +37,10 @@ import { OscrisBadgeWidgetsService } from '../external-widgets/oscris-badge-widg
 import { OscrisConsentService } from '../external-widgets/oscris-consent.service';
 import { citationData } from './citation-formats';
 import { OscrisCiteModalComponent } from './cite-modal.component';
-import { OscrisOpenAccessService } from './open-access.service';
+import {
+  OscrisOpenAccessService,
+  storedCitations,
+} from './open-access.service';
 
 /**
  * Fila pequeña de datos bajo cada documento de una lista: vistas, acceso abierto o cerrado, distintivos de Dimensions,
@@ -57,7 +60,9 @@ export class OscrisDocumentMetricsComponent implements OnInit {
   @Input() item: Item;
 
   doi: string | null = null;
+  citations$: Observable<number | null> = of(null);
   views$: Observable<number | null> = of(null);
+  downloads$: Observable<number | null> = of(null);
   open$: Observable<boolean | null> = of(null);
 
   private readonly injector = inject(Injector);
@@ -89,17 +94,30 @@ export class OscrisDocumentMetricsComponent implements OnInit {
 
   ngOnInit(): void {
     this.doi = extractDoi(this.item.firstMetadataValue('dc.identifier.doi'));
+    // Las citas guardadas en el ítem se ven ya en el HTML del servidor (útil para buscadores)
+    const stored = storedCitations(this.item);
+    this.citations$ = of(stored);
     // En el servidor (SSR) no se piden: son datos secundarios y retrasarían la página
     if (isPlatformBrowser(this.platformId)) {
-      this.views$ = this.usageReports.findById(`${this.item.uuid}_TotalVisits`).pipe(
-        getFirstCompletedRemoteData(),
-        map((rd) => rd.hasSucceeded
-          ? (rd.payload.points ?? []).reduce((total, point) => total + Number((point.values as any)?.views ?? 0), 0)
-          : null),
-        catchError(() => of(null)),
-      );
-      this.open$ = this.openAccess.isOpen$(this.item.firstMetadataValue('dc.identifier.openalex'));
+      const openalexId = this.item.firstMetadataValue('dc.identifier.openalex');
+      if (stored === null) {
+        this.citations$ = this.openAccess.citations$(openalexId);
+      }
+      this.views$ = this.usage('TotalVisits');
+      this.downloads$ = this.usage('TotalDownloads');
+      this.open$ = this.openAccess.isOpen$(openalexId);
     }
+  }
+
+  /** Total de un informe de uso de DSpace, o null si no está disponible */
+  private usage(type: 'TotalVisits' | 'TotalDownloads'): Observable<number | null> {
+    return this.usageReports.findById(`${this.item.uuid}_${type}`).pipe(
+      getFirstCompletedRemoteData(),
+      map((rd) => rd.hasSucceeded
+        ? (rd.payload.points ?? []).reduce((total, point) => total + Number((point.values as any)?.views ?? 0), 0)
+        : null),
+      catchError(() => of(null)),
+    );
   }
 
   cite(): void {

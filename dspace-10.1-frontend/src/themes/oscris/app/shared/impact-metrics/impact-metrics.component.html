@@ -23,6 +23,14 @@
   <ul class="oscris-metric-list">
     <li class="oscris-metric">
       <span class="oscris-metric-label">
+        <span class="fas fa-quote-left oscris-metric-icon citations" aria-hidden="true"></span>
+        {{ 'oscris.metrics.citations' | translate }}
+        <span class="oscris-metric-source" [title]="'oscris.metrics.citations.source' | translate">{{ 'oscris.metrics.citations.provider' | translate }}</span>
+      </span>
+      <span class="oscris-metric-value">{{ (citations$ | async) ?? '-' }}</span>
+    </li>
+    <li class="oscris-metric">
+      <span class="oscris-metric-label">
         <span class="fas fa-eye oscris-metric-icon views" aria-hidden="true"></span>
         {{ 'oscris.metrics.views' | translate }}
       </span>

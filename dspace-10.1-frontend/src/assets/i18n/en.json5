@@ -7985,10 +7985,8 @@
 
   "oscris.metrics.title": "Impact Metrics",
 
-  "oscris.metrics.views": "Views",
-
-  "oscris.metrics.downloads": "Downloads",
-
+  "oscris.metrics.views": "Viewed",
+  "oscris.metrics.downloads": "Downloaded",
   "oscris.metrics.consent": "Dimensions, Altmetric and PlumX metrics are provided by third parties and need your consent to load.",
 
   "oscris.metrics.consent.button": "Cookie settings",
@@ -8966,4 +8964,10 @@
   "search.filters.itemtype.Retraction": "Retraction",
 
   "search.filters.itemtype.Software Paper": "Software Paper",
+
+  "oscris.metrics.citations": "Cited",
+
+  "oscris.metrics.citations.provider": "OpenAlex",
+
+  "oscris.metrics.citations.source": "Citations received according to OpenAlex",
 }

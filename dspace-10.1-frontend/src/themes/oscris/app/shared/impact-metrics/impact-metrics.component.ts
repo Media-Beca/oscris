@@ -1,4 +1,7 @@
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  isPlatformBrowser,
+} from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -9,6 +12,7 @@ import {
   Injector,
   Input,
   OnInit,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -31,6 +35,10 @@ import {
   map,
 } from 'rxjs/operators';
 
+import {
+  OscrisOpenAccessService,
+  storedCitations,
+} from '../document-metrics/open-access.service';
 import { extractDoi } from '../doi.util';
 import { OscrisBadgeWidgetsService } from '../external-widgets/oscris-badge-widgets.service';
 import { OscrisConsentService } from '../external-widgets/oscris-consent.service';
@@ -54,6 +62,7 @@ export class OscrisImpactMetricsComponent implements OnInit {
   @Input() item: Item;
 
   doi: string | null = null;
+  citations$: Observable<number | null>;
   views$: Observable<number | null>;
   downloads$: Observable<number | null>;
 
@@ -64,6 +73,8 @@ export class OscrisImpactMetricsComponent implements OnInit {
   protected consent = inject(OscrisConsentService);
   protected host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected destroyRef = inject(DestroyRef);
+  protected openAccess = inject(OscrisOpenAccessService);
+  protected platformId = inject(PLATFORM_ID);
 
   /** Algún widget de terceros tiene datos y se ve: solo entonces se dibuja la línea que lo separa de Vistas y Descargas */
   readonly widgetsVisible = signal(false);
@@ -109,6 +120,11 @@ export class OscrisImpactMetricsComponent implements OnInit {
 
   ngOnInit(): void {
     this.doi = extractDoi(this.item.firstMetadataValue('dc.identifier.doi'));
+    // Citas: las guardadas en el ítem (oscris.citations); si no las tiene, se piden a OpenAlex desde el navegador
+    const stored = storedCitations(this.item);
+    this.citations$ = stored !== null || !isPlatformBrowser(this.platformId)
+      ? of(stored)
+      : this.openAccess.citations$(this.item.firstMetadataValue('dc.identifier.openalex'));
     this.views$ = this.usage('TotalVisits');
     this.downloads$ = this.usage('TotalDownloads');
   }

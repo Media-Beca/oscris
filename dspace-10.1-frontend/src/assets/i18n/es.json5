@@ -7992,10 +7992,8 @@
 
   "oscris.metrics.title": "Métricas de impacto",
 
-  "oscris.metrics.views": "Vistas",
-
-  "oscris.metrics.downloads": "Descargas",
-
+  "oscris.metrics.views": "Visto",
+  "oscris.metrics.downloads": "Descargado",
   "oscris.metrics.consent": "Las métricas de Dimensions, Altmetric y PlumX las ofrecen terceros y necesitan tu consentimiento para cargarse.",
 
   "oscris.metrics.consent.button": "Configurar cookies",
@@ -8974,4 +8972,9 @@
 
   "oscris.browse.institutions.subtitle": "Total de instituciones",
 
+  "oscris.metrics.citations": "Citado",
+
+  "oscris.metrics.citations.provider": "OpenAlex",
+
+  "oscris.metrics.citations.source": "Citas recibidas según OpenAlex",
 }

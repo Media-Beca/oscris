@@ -77,8 +77,8 @@
 
   // Métricas de impacto y relacionados
   "oscris.metrics.title": "Indicateurs d'impact",
-  "oscris.metrics.views": "Consultations",
-  "oscris.metrics.downloads": "Téléchargements",
+  "oscris.metrics.views": "Vu",
+  "oscris.metrics.downloads": "Téléchargé",
   "oscris.metrics.consent": "Les indicateurs Dimensions, Altmetric et PlumX sont fournis par des tiers et nécessitent votre consentement pour être chargés.",
   "oscris.metrics.consent.button": "Paramètres des cookies",
   "oscris.related.title": "Documents associés",
@@ -494,4 +494,7 @@
   "search.filters.itemtype.Software": "Logiciel",
   "search.filters.itemtype.Retraction": "Rétractation",
   "search.filters.itemtype.Software Paper": "Article de logiciel",
+  "oscris.metrics.citations": "Cité",
+  "oscris.metrics.citations.provider": "OpenAlex",
+  "oscris.metrics.citations.source": "Citations reçues selon OpenAlex",
 }

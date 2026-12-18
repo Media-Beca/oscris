@@ -57,7 +57,7 @@ describe('OscrisDocumentMetricsComponent', () => {
       imports: [OscrisDocumentMetricsComponent, TranslateModule.forRoot()],
       providers: [
         { provide: UsageReportDataService, useValue: usageReports },
-        { provide: OscrisOpenAccessService, useValue: { isOpen$: () => of(open) } },
+        { provide: OscrisOpenAccessService, useValue: { isOpen$: () => of(open), citations$: () => of(42) } },
         { provide: OscrisConsentService, useValue: { consent$: () => of(consent) } },
         { provide: OscrisBadgeWidgetsService, useValue: widgets },
         { provide: NgbModal, useValue: modal },
@@ -71,6 +71,25 @@ describe('OscrisDocumentMetricsComponent', () => {
     expect(usageReports.findById).toHaveBeenCalledWith('item-uuid_TotalVisits');
     expect(element('.oscris-doc-views').textContent).toContain('7');
     expect(element('.oscris-doc-access').textContent).toContain('oscris.metrics.access.open');
+  });
+
+  it('should show citations (with source), views and downloads in this order, before the access type', () => {
+    render();
+
+    expect(usageReports.findById).toHaveBeenCalledWith('item-uuid_TotalDownloads');
+    const order = Array.from(fixture.nativeElement.querySelectorAll('.oscris-doc-metrics > span'))
+      .map((el: HTMLElement) => Array.from(el.classList).find((c) => /^oscris-doc-(citations|views|downloads|access)$/.test(c)));
+    expect(order.slice(0, 4)).toEqual(['oscris-doc-citations', 'oscris-doc-views', 'oscris-doc-downloads', 'oscris-doc-access']);
+    expect(element('.oscris-doc-citations').textContent).toContain('42');
+    expect(element('.oscris-doc-citations').textContent).toContain('oscris.metrics.citations.provider');
+  });
+
+  it('should prefer the citations stored in the item (oscris.citations)', () => {
+    metadata['oscris.citations'] = '000001234';
+    render();
+    delete metadata['oscris.citations'];
+
+    expect(element('.oscris-doc-citations').textContent).toContain('1234');
   });
 
   it('should show closed access, and nothing when it is unknown', () => {

@@ -16,11 +16,18 @@
   color: var(--bs-secondary);
 }
 
-.oscris-doc-views,
+.oscris-doc-stat,
 .oscris-doc-access {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+}
+
+// Fuente de las citas, discreta junto al número
+.oscris-doc-source {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  opacity: 0.8;
 }
 
 .oscris-doc-access.open {
