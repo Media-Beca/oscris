@@ -72,8 +72,22 @@ def publication_ids():
         """).split() if v.strip()}
 
 
+def api_key():
+    """Clave de OpenAlex: variable OPENALEX_API_KEY o línea OPENALEX_API_KEY= de /docker/oscris/.env (nunca en el repo)"""
+    key = os.environ.get('OPENALEX_API_KEY', '')
+    env = Path('/docker/oscris/.env')
+    if not key and env.exists():
+        for line in env.read_text(encoding='utf-8').splitlines():
+            if line.startswith('OPENALEX_API_KEY='):
+                key = line.split('=', 1)[1].strip()
+    return key
+
+
+KEY = api_key()
+
+
 def fetch(ids):
-    url = f"{API}?filter=openalex:{'|'.join(ids)}&per-page=200&select=id,cited_by_count"
+    url = f"{API}?filter=openalex:{'|'.join(ids)}&per-page=200&select=id,cited_by_count" + (f'&api_key={KEY}' if KEY else '')
     for attempt in range(4):
         try:
             request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
@@ -99,11 +113,13 @@ def download(max_requests):
         with gzip.open(path, 'rt', encoding='utf-8') as handle:
             for line in handle:
                 work = json.loads(line)
-                citations.setdefault(short(work.get('id')), work.get('cited_by_count') or 0)
+                # Solo si la descarga trae el campo (las de la carga no lo pidieron: no son un 0 real)
+                if 'cited_by_count' in work:
+                    citations.setdefault(short(work.get('id')), work.get('cited_by_count') or 0)
         print(f'{path.parent.name}: {len(citations) - before} documentos con citas (datos de la carga)', flush=True)
     wanted = sorted(publication_ids() - set(citations))
-    print(f'Documentos de OSCRIS sin citas todavía: {len(wanted)}', flush=True)
-    chunks = [wanted[n:n + 50] for n in range(0, len(wanted), 50)]
+    print(f'Documentos de OSCRIS sin citas todavía: {len(wanted)} (clave de API: {"sí" if KEY else "no"})', flush=True)
+    chunks = [wanted[n:n + 100] for n in range(0, len(wanted), 100)]
     done = 0
     try:
         for chunk in chunks[:max_requests]:
@@ -164,6 +180,9 @@ COMMIT;
 def apply():
     if not OUT.exists():
         sys.exit(f'Falta {OUT}: ejecutar antes "descargar"')
+    values = [int(line.split('\t')[1]) for line in OUT.read_text(encoding='utf-8').splitlines() if line]
+    if not values or sum(1 for v in values if v > 0) < len(values) * 0.05:
+        sys.exit(f'Datos sospechosos: {sum(1 for v in values if v > 0)} de {len(values)} documentos con citas > 0. NO se aplica.')
     with tempfile.NamedTemporaryFile('w', encoding='utf-8', suffix='.xml', delete=False) as handle:
         handle.write(REGISTRY)
     subprocess.run(['docker', 'cp', handle.name, f'{BACKEND}:/tmp/oscris-types.xml'], check=True)
@@ -178,8 +197,11 @@ def apply():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('paso', choices=['descargar', 'aplicar'])
-    parser.add_argument('--max-consultas', type=int, default=900)
+    parser.add_argument('--max-consultas', type=int, default=9000)
+    parser.add_argument('--rehacer', action='store_true', help='Descartar el archivo de métricas anterior')
     args = parser.parse_args()
+    if args.rehacer and OUT.exists():
+        OUT.rename(OUT.with_suffix('.tsv.descartado'))
     download(args.max_consultas) if args.paso == 'descargar' else apply()
 
 

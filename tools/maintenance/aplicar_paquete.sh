@@ -54,7 +54,8 @@ docker cp uri-dominio.sql oscris-db-1:/tmp/ && \
   run docker exec oscris-db-1 psql -U dspace -d dspace -q -v aplicar=1 -f /tmp/uri-dominio.sql
 
 log "6. recreando el backend"
-cd $SRC/docker && run $DC up -d --no-deps dspace
+cd $SRC/docker && run $DC up -d --no-deps --force-recreate dspace   # sin --force-recreate no se reinicia (17-dic)
+sleep 30
 for i in $(seq 1 90); do healthy && break; sleep 10; done
 healthy || { log "ERROR: el backend no arranca; revisar (copia en $BK/dspace-$STAMP.dump)"; exit 1; }
 log "backend sano"
