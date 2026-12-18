@@ -32,6 +32,15 @@ import {
 export class SearchFormComponent extends BaseComponent {
 
   /**
+   * Sin el botón "Países" (selector de ámbito) a la izquierda del buscador: no aporta, el país se filtra en la columna de
+   * filtros. Se ignora lo que pida la página; el ámbito (scope) se sigue respetando al buscar dentro de un país o colección.
+   */
+  ngOnChanges(): void {
+    this.showScopeSelector = false;
+    super.ngOnChanges();
+  }
+
+  /**
    * En las áreas temáticas del encabezado y en la búsqueda de documentos compartidos con otro país el buscador solo enseña lo que escribe el usuario (el filtro
    * va aparte, como etiqueta). Al buscar hay que volver a unir las dos cosas: si no, buscar un texto quitaría el filtro.
    */
