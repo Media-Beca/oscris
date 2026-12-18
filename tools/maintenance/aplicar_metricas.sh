@@ -12,7 +12,13 @@ run() { log "\$ $*"; "$@" >> "$LOG" 2>&1; local rc=$?; log "-> código $rc"; ret
 health() { docker inspect -f '{{.State.Health.Status}}' oscris-dspace-1 2>/dev/null; }
 
 log "1. citas de OpenAlex"
-cd $MNT && run python3 metricas_openalex.py descargar --rehacer || { log "ERROR en la descarga"; exit 1; }
+if [ "${1:-}" != "--sin-descarga" ]; then
+  cd $MNT && run python3 metricas_openalex.py descargar --rehacer || { log "ERROR en la descarga"; exit 1; }
+fi
+cd $MNT
+# Sin este índice, borrar metadatos es lentísimo: cada fila borrada recorre toda la tabla para comprobar la clave
+# parentmetadatavalue (18-dic: más de 1 h para 356.000 valores). Se crea una vez, sin bloquear la tabla.
+run docker exec oscris-db-1 psql -U dspace -d dspace -c "CREATE INDEX CONCURRENTLY IF NOT EXISTS metadatavalue_parent_idx ON metadatavalue (parentmetadatavalue)"
 run python3 metricas_openalex.py aplicar || { log "ERROR al aplicar las métricas: se para aquí"; exit 1; }
 
 log "2. reinicio real del backend"
